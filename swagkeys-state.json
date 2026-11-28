@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-28T19:20:55.634Z",
+  "updatedAt": "2026-11-28T19:37:23.336Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -474,7 +474,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-11-28T19:20:55.618Z",
+    "updatedAt": "2026-11-28T19:37:22.994Z",
     "sources": {
       "reservations": {
         "items": [
