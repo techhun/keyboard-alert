@@ -1,13 +1,14 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-29T14:01:06.696Z",
+  "updatedAt": "2026-11-29T15:01:36.782Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
     "retroguardia": "2026-11-09",
     "moomin": "2026-11-13",
-    "sws:beige": "2026-11-18"
+    "sws:beige": "2026-11-18",
+    "koyo": "2026-11-30"
   },
   "announcement": {
     "heading": "업데이트(26.11.20)",
@@ -474,7 +475,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-11-29T14:01:06.684Z",
+    "updatedAt": "2026-11-29T15:01:35.761Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1451,5 +1452,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-11-29T15:01:35.780Z",
   "fallbackSince": {}
 }
