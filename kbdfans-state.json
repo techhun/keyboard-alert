@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-28T06:01:25.336Z",
+  "updatedAt": "2026-11-29T01:51:05.724Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -194,8 +194,8 @@
       "category": "KEYBOARDS",
       "product": "chien chaud",
       "status": "Ongoing",
-      "eta": "TBD",
-      "progress": 0,
+      "eta": "Dec 2026",
+      "progress": 10,
       "summary": "Group Buy Date: December 22, 2026 – January 22, 2027",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Graphite Project Progress",
@@ -676,6 +676,7 @@
     "120ae387bf20afc19420db9b": "2026-11-28T06:01:24.018Z",
     "8df3ca5960f48e019dded02e": "2026-11-28T06:01:24.210Z",
     "42dc279bd9c947f21f75f17f": "2026-11-28T06:01:24.747Z",
-    "7ed50c3c577f7d5ca636a04d": "2026-11-28T06:01:25.335Z"
+    "7ed50c3c577f7d5ca636a04d": "2026-11-28T06:01:25.335Z",
+    "2fc997053f58c19c721fbffa": "2026-11-29T01:51:05.724Z"
   }
 }
