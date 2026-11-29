@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-29T03:50:56.685Z",
+  "updatedAt": "2026-11-29T04:01:04.907Z",
   "rows": [
     {
       "sourceId": "keyboard",
@@ -1864,7 +1864,5 @@
       "expectedShipping": "Q3 2026"
     }
   ],
-  "fallbackSince": {
-    "keyset": "2026-11-29T03:50:55.098Z"
-  }
+  "fallbackSince": {}
 }
