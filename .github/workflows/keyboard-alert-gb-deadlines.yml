@@ -11,6 +11,11 @@ on:
         required: true
         type: boolean
         default: true
+      primary:
+        description: "Identify the 08:00 production scheduler for its independent heartbeat"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,6 +40,12 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Signal GB primary heartbeat start
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.primary && !inputs.dry_run }}
+        env:
+          HEALTHCHECKS_URL: ${{ secrets.HEALTHCHECKS_GB_URL }}
+        run: node scripts/healthchecks-ping.mjs start
+
       - name: Snapshot verified source schedules from watcher-state
         shell: bash
         run: |
@@ -55,3 +66,21 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
         run: node scripts/check-gb-deadlines.mjs
+
+      - name: Signal GB primary heartbeat success
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.primary && !inputs.dry_run }}
+        env:
+          HEALTHCHECKS_URL: ${{ secrets.HEALTHCHECKS_GB_URL }}
+        run: node scripts/healthchecks-ping.mjs success
+
+      - name: Signal GB primary heartbeat failure
+        if: ${{ failure() && github.event_name == 'workflow_dispatch' && inputs.primary && !inputs.dry_run }}
+        env:
+          HEALTHCHECKS_URL: ${{ secrets.HEALTHCHECKS_GB_URL }}
+        run: node scripts/healthchecks-ping.mjs fail
+
+      - name: Alert on GB workflow failure
+        if: ${{ failure() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) }}
+        env:
+          SYSTEM_DISCORD_WEBHOOK_URL: ${{ secrets.SYSTEM_DISCORD_WEBHOOK_URL }}
+        run: node scripts/system-health.mjs incident 'GB deadline workflow' 'GB 마감 알림 워크플로 실행이 실패했습니다. 실행 로그와 발송 원장을 확인하세요.'
