@@ -20,13 +20,13 @@ after(async () => { await browser?.close(); });
 
 // No network requests to a real shop: the browser receives only a local fixture.
 // Unlike the row mocks, Chromium itself evaluates selectors and DOM ancestry.
-async function parse(html) {
+async function parse(html, productUrl = url) {
   const page = await browser.newPage();
   try {
-    await page.route('**/*', route => route.request().url() === url
-      ? route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html })
+    await page.route('**/*', route => route.request().isNavigationRequest() && route.request().url() === productUrl
+      ? route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', headers: { 'content-security-policy': "default-src 'none'; base-uri 'none'; form-action 'none'" }, body: html })
       : route.abort());
-    await page.goto(url);
+    await page.goto(productUrl);
     return await page.evaluate(code => {
       let value;
       window.RestockBridge = { onResult: json => { value = JSON.parse(json); } };
@@ -116,4 +116,102 @@ test('genuine no-option product still has one default option', async () => {
   const result = await parse('<h1>상품</h1><button>구매하기</button>');
   assert.equal(result.ok, true);
   assert.equal(result.options[0].id, 'default');
+});
+
+ 
+// Partial endpoint feasibility only. Do not enable this path in Android until
+// fresh full-page/partial captures match and product-level sale state is proven.
+async function parsePartial(payload, productUrl = url) {
+  assert.equal(typeof payload?.option_html, 'string', 'missing option_html');
+  assert.ok(payload.option_html.trim(), 'empty option_html');
+  const page = await browser.newPage();
+  try {
+    await page.route('**/*', route => route.request().isNavigationRequest()
+      && route.request().url() === productUrl
+      ? route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8',
+          headers: { 'content-security-policy': "default-src 'none'; base-uri 'none'; form-action 'none'" },
+          body: '<!doctype html><html><body></body></html>' })
+      : route.abort());
+    await page.goto(productUrl);
+    return await page.evaluate(({ code, html }) => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const roots = doc.querySelectorAll('#prod_options');
+      if (roots.length > 1) throw new Error('ambiguous option root');
+      const root = roots[0] || doc.createElement('div');
+      if (!roots.length) {
+        root.id = 'prod_options';
+        root.append(...doc.body.childNodes);
+      }
+      if (!root.querySelector('._form_select_wrap .dropdown-item a._requireOption')) {
+        throw new Error('no verified option rows; full page required');
+      }
+      document.body.replaceChildren(document.importNode(root, true));
+      let value;
+      window.RestockBridge = { onResult: json => { value = JSON.parse(json); } };
+      (0, eval)(code);
+      return value;
+    }, { code: script, html: payload.option_html });
+  } finally {
+    await page.close();
+  }
+}
+
+function optionSnapshot(result) {
+  assert.equal(result?.ok, true, 'inventory parser failed');
+  assert.equal(result.source, 'SWAGKEY_DOM', 'not verified option rows');
+  assert.ok(Array.isArray(result.options) && result.options.length > 0);
+  const ids = new Set();
+  return result.options.map(o => {
+    assert.ok(typeof o.id === 'string' && o.id.startsWith('imweb:') && !ids.has(o.id));
+    ids.add(o.id);
+    assert.equal(typeof o.available, 'boolean');
+    assert.ok(o.stockQuantity === null || (Number.isSafeInteger(o.stockQuantity) && o.stockQuantity >= 0));
+    return [o.id, o.optionName1, o.available, o.stockQuantity];
+  }).sort((a, b) => a[0].localeCompare(b[0]));
+}
+
+test('partial feasibility: unchanged parser agrees for synthetic wrapped and unwrapped option HTML', async () => {
+  const html = wrap(variants.map(v => row(...v)).join(''));
+  const expected = optionSnapshot(await parse(html));
+  const root = html.slice(html.indexOf('<div id="prod_options">'), html.lastIndexOf('<div class="_form_select_wrap">'));
+  const partial = root.replace('<div id="prod_options">', '').slice(0, -6);
+  assert.deepEqual(optionSnapshot(await parsePartial({ option_html: root })), expected);
+  assert.deepEqual(optionSnapshot(await parsePartial({ option_html: partial })), expected);
+  await assert.rejects(parsePartial({ option_html: '' }));
+  await assert.rejects(parsePartial({ option_html: '<button>구매하기</button>' }));
+});
+
+test('partial feasibility: missing rows, stock change and foreign IDs cannot pass parity', async () => {
+  const expected = optionSnapshot(await parse(wrap(variants.map(v => row(...v)).join(''))));
+  const missing = await parsePartial({ option_html: wrap(variants.slice(1).map(v => row(...v)).join('')) });
+  assert.notDeepEqual(optionSnapshot(missing), expected);
+  const changed = await parsePartial({ option_html: wrap(variants.map((v, i) => row(...(i === 1 ? [v[0], true, 2] : v))).join('')) });
+  assert.notDeepEqual(optionSnapshot(changed), expected);
+  const foreign = await parsePartial({ option_html: wrap(row('Grey / WK', true, 2, 9999)) });
+  assert.equal(foreign.ok, false);
+});
+
+// Optional external evidence: captures must be from the same public product,
+// taken close together, with no cookies/headers/secrets saved in these files.
+// This does not issue requests to the shop. No data is committed by the test.
+const liveInputs = [
+  process.env.RESTOCK_SWAGKEY_CAPTURE_URL,
+  process.env.RESTOCK_SWAGKEY_FULL_HTML,
+  process.env.RESTOCK_SWAGKEY_PARTIAL_JSON
+];
+test('partial feasibility: paired live captures (offline)', { skip: !liveInputs.some(Boolean) }, async () => {
+  assert.ok(liveInputs.every(Boolean), 'set all three RESTOCK_SWAGKEY capture variables');
+  const [productUrl, fullPath, partialPath] = liveInputs;
+  const parsed = new URL(productUrl);
+  assert.ok(parsed.protocol === 'https:' && ['swagkey.kr', 'www.swagkey.kr'].includes(parsed.hostname)
+    && !parsed.username && !parsed.password && !parsed.port);
+  assert.ok(/^\d+$/.test(parsed.searchParams.get('idx') || '')
+    || /\/shop_view\/\d+(?:\/|$)/.test(parsed.pathname));
+  const full = readFileSync(fullPath, 'utf8');
+  const partialText = readFileSync(partialPath, 'utf8');
+  const expected = optionSnapshot(await parse(full, productUrl));
+  const actual = optionSnapshot(await parsePartial(JSON.parse(partialText), productUrl));
+  assert.deepEqual(actual, expected, 'option ID/name/availability/quantity mismatch');
+  console.log(JSON.stringify({ options: actual.length, available: actual.filter(o => o[2]).length,
+    fullHtmlBytes: Buffer.byteLength(full), partialJsonBytes: Buffer.byteLength(partialText) }));
 });
