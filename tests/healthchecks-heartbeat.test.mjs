@@ -81,3 +81,27 @@ test('Slow workflow emits start, success, and failure heartbeat signals', () => 
   assert.match(workflow, /Signal slow heartbeat success\n        if: success\(\)/);
   assert.match(workflow, /Signal slow heartbeat failure\n        if: failure\(\)/);
 });
+
+const gbWorkflowPath = fileURLToPath(new URL('../.github/workflows/keyboard-alert-gb-deadlines.yml', import.meta.url));
+const gbWorkflow = fs.readFileSync(gbWorkflowPath, 'utf8');
+
+test('GB heartbeat is opt-in for the primary production dispatch, not backup or dry runs', () => {
+  assert.match(gbWorkflow, /primary:\n[^]*?default: false/);
+  for (const signal of ['start', 'success', 'fail']) {
+    const condition = signal === 'start' ? '' : (signal === 'success' ? 'success() && ' : 'failure() && ');
+    const block = '        if: ${{ ' + condition + "github.event_name == 'workflow_dispatch' && inputs.primary && !inputs.dry_run }}\n" +
+      '        env:\n          HEALTHCHECKS_URL: ${{ secrets.HEALTHCHECKS_GB_URL }}\n' +
+      '        run: node scripts/healthchecks-ping.mjs ' + signal;
+    assert.ok(gbWorkflow.includes(block), signal);
+  }
+  assert.equal((gbWorkflow.match(/HEALTHCHECKS_GB_URL/g) || []).length, 3);
+});
+
+test('GB success heartbeat comes after reminder calculation and failure alerts exclude dry-run', () => {
+  const calculate = gbWorkflow.indexOf('run: node scripts/check-gb-deadlines.mjs');
+  assert.ok(calculate > gbWorkflow.indexOf('run: node scripts/healthchecks-ping.mjs start'));
+  assert.ok(gbWorkflow.indexOf('run: node scripts/healthchecks-ping.mjs success') > calculate);
+  assert.ok(gbWorkflow.includes("if: ${{ failure() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) }}"));
+  assert.match(gbWorkflow, /SYSTEM_DISCORD_WEBHOOK_URL: \$\{\{ secrets\.SYSTEM_DISCORD_WEBHOOK_URL \}\}/);
+  assert.match(gbWorkflow, /system-health\.mjs incident 'GB deadline workflow'/);
+});

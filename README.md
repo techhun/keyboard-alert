@@ -67,7 +67,7 @@ Fast/Slow 수집은 외부 스케줄러 **cron-job.org**를 사용하며 GitHub 
 
 ### 외부 Heartbeat
 
-Fast/Slow workflow는 선택적으로 Healthchecks.io Ping URL에 실행 신호를 보낼 수 있습니다.
+Fast/Slow 및 GB 주 스케줄 workflow는 선택적으로 Healthchecks.io Ping URL에 실행 신호를 보낼 수 있습니다.
 
 - 시작 시 `/start`
 - 정상 완료 시 기본 Ping URL
@@ -82,6 +82,9 @@ Fast/Slow workflow는 선택적으로 Healthchecks.io Ping URL에 실행 신호�
 | --- | ---: | ---: | --- |
 | Fast | 5분 | 5분 | 최근 성공이 약 10분 이상 없을 때 감지 |
 | Slow | 20분 | 15분 | 최근 성공이 약 35분 이상 없을 때 감지 |
+| GB primary | 매일 08:00 KST (Cron `0 8 * * *`) | 30분 | 오전 정규 실행 누락/실패 감지 |
+
+GB의 cron-job.org 08:00 요청 body는 `{"ref":"main","inputs":{"dry_run":false,"primary":true}}`로 설정합니다. 기존 GitHub 예약 및 Pickle 예비 실행은 `primary`를 생략하여 주 실행 누락을 가리지 않도록 합니다. Dry-run은 heartbeat 및 시스템 오류 알림을 보내지 않습니다. 실발송 실행 자체가 실패하면 기존 시스템 Discord에도 오류 알림을 시도합니다. Heartbeat 성공은 workflow 완료 신호이며 개별 소스의 degraded/skipped 경고 또는 실제 Discord 수신을 보장하지 않습니다.
 
 Healthchecks.io Ping URL 자체가 인증 정보 역할을 하므로 저장소 코드나 로그에 직접 남기지 않고 GitHub Actions Secret으로만 관리합니다.
 
@@ -148,6 +151,7 @@ GitHub 저장소의 **Settings → Secrets and variables → Actions**에서 관
 | `SYSTEM_DISCORD_WEBHOOK_URL` | `알림-시스템` 채널의 장애/복구/워크플로 오류/실행 감시 알림 |
 | `HEALTHCHECKS_FAST_URL` | Fast workflow용 Healthchecks.io 기본 Ping URL |
 | `HEALTHCHECKS_SLOW_URL` | Slow workflow용 Healthchecks.io 기본 Ping URL |
+| `HEALTHCHECKS_GB_URL` | GB 08:00 주 스케줄 전용 Healthchecks.io 기본 Ping URL |
 
 각 서비스의 webhook과 heartbeat Ping URL은 서로 분리해 운용하는 것을 기본으로 합니다.
 
