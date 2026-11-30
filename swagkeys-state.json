@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-30T07:31:04.829Z",
+  "updatedAt": "2026-11-30T08:11:10.051Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -475,7 +475,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-11-30T07:31:04.811Z",
+    "updatedAt": "2026-11-30T08:11:09.460Z",
     "sources": {
       "reservations": {
         "items": [
@@ -648,18 +648,6 @@
             "key": "키보드|dia"
           },
           {
-            "product": "[Pre-order] NEO80 Cu",
-            "category": "키보드",
-            "brands": [
-              "NEO STUDIO"
-            ],
-            "status": "공제 중",
-            "saleStart": "2026-11-06",
-            "saleEnd": "2027-02-28",
-            "eta": "27년 3월 말",
-            "key": "키보드|[pre-order] neo80 cu"
-          },
-          {
             "product": "[Raffle] Aria80",
             "category": "키보드",
             "brands": [
@@ -670,6 +658,18 @@
             "saleEnd": "2026-11-29",
             "eta": "26년 12월 말",
             "key": "키보드|[raffle] aria80"
+          },
+          {
+            "product": "[Pre-order] NEO80 Cu",
+            "category": "키보드",
+            "brands": [
+              "NEO STUDIO"
+            ],
+            "status": "공제 중",
+            "saleStart": "2026-11-06",
+            "saleEnd": "2027-02-28",
+            "eta": "27년 3월 말",
+            "key": "키보드|[pre-order] neo80 cu"
           },
           {
             "product": "Bowlttleship",
@@ -688,6 +688,15 @@
             "key": "키보드|pc ccrx"
           },
           {
+            "product": "Ko-Onibi 60%",
+            "category": "키보드",
+            "brands": [
+              "kbdfans"
+            ],
+            "url": "https://kbdfans.com/products/ko-onibi?_pos=3&_sid=339fde010&_ss=r",
+            "key": "키보드|ko-onibi 60%"
+          },
+          {
             "product": "60% Prototype",
             "category": "키보드",
             "brands": [
@@ -704,6 +713,14 @@
             ],
             "status": "샘플링",
             "key": "키보드|b60"
+          },
+          {
+            "product": "Class60 V2",
+            "category": "키보드",
+            "brands": [
+              "MM Studio"
+            ],
+            "key": "키보드|class60 v2"
           },
           {
             "product": "SWG Cadet 4종",
@@ -1464,5 +1481,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-11-30T08:11:09.478Z",
   "fallbackSince": {}
 }
