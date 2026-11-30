@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-30T14:31:30.788Z",
+  "updatedAt": "2026-11-30T14:41:06.328Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -9,6 +9,13 @@
       "status": "Open for orders",
       "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/smurve80-r2"
+    },
+    {
+      "category": "Keyboard",
+      "product": "TOFULL",
+      "status": "Order placed.",
+      "eta": "Q1 2027",
+      "url": "https://novelkeys.com/products/kbdfans-tofull-keyboard"
     },
     {
       "category": "Keyboard",
@@ -411,7 +418,6 @@
     }
   ],
   "sentChanges": {
-    "2c447219bc4ce74d12543f0a": "2026-11-23T14:33:20.549Z",
     "21ec82d35328381e974070ef": "2026-11-23T14:43:28.841Z",
     "e3b53af8e580184f96f90d07": "2026-11-23T16:13:34.473Z",
     "8a52129e30c2217d5e096a2f": "2026-11-23T16:13:34.698Z",
@@ -429,6 +435,7 @@
     "7820d5821568e89fdd1bdb5e": "2026-11-30T14:01:24.900Z",
     "47c99c96fef4ef24d1cf6809": "2026-11-30T14:01:25.074Z",
     "70d15f69712a971ee7792e9c": "2026-11-30T14:01:26.037Z",
-    "0f7233c67cca1611bd23b2ca": "2026-11-30T14:31:30.787Z"
+    "0f7233c67cca1611bd23b2ca": "2026-11-30T14:31:30.787Z",
+    "d94acc7a1ee7e899ff490ce3": "2026-11-30T14:41:06.328Z"
   }
 }
