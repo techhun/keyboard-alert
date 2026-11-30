@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-30T00:00:47.884Z",
+  "updatedAt": "2026-11-30T00:10:31.012Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -51,26 +51,6 @@
       "manufacturer": "Vida",
       "status": "판매 중 / GB on sale",
       "update": "2026. 11. 26",
-      "note": "—"
-    },
-    {
-      "product": "Chamber TKL",
-      "gbStart": "2026. 10. 27",
-      "eta": "2027. 3. 31",
-      "type": "Keyboard",
-      "manufacturer": "KBDfans",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 11. 26",
-      "note": "—"
-    },
-    {
-      "product": "GMK CYL Beige Boogaloo",
-      "gbStart": "2026. 11. 10",
-      "eta": "2027. 3. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 11. 11",
       "note": "—"
     },
     {
@@ -632,6 +612,26 @@
       "status": "제작 중 / In progress",
       "update": "2026. 11. 27",
       "note": "—"
+    },
+    {
+      "product": "Chamber TKL",
+      "gbStart": "2026. 10. 27",
+      "eta": "2027. 3. 31",
+      "type": "Keyboard",
+      "manufacturer": "KBDfans",
+      "status": "제작 중 / In progress",
+      "update": "2026. 11. 30",
+      "note": "—"
+    },
+    {
+      "product": "GMK CYL Beige Boogaloo",
+      "gbStart": "2026. 11. 10",
+      "eta": "2027. 3. 31",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "제작 중 / In progress",
+      "update": "2026. 11. 30",
+      "note": "—"
     }
   ],
   "sentChanges": {
@@ -671,6 +671,8 @@
     "3f6021098eb2e98201d18087": "2026-11-27T07:00:45.399Z",
     "72efed37d99379c23b55357c": "2026-11-30T00:00:47.468Z",
     "3a5a655265ad81670762756f": "2026-11-30T00:00:47.716Z",
-    "2928a5f2a53730cb9336b557": "2026-11-30T00:00:47.883Z"
+    "2928a5f2a53730cb9336b557": "2026-11-30T00:00:47.883Z",
+    "1037db8337cfbbeae5f54894": "2026-11-30T00:10:30.824Z",
+    "1de6d968b904c87e5f7b1678": "2026-11-30T00:10:31.011Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T00:00:47.884Z",
+  "updatedAt": "2026-11-30T00:10:31.012Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3080,6 +3080,38 @@
       "eta": "2026-12-31",
       "status": "제작 중 / In progress",
       "note": "통관 중/ Currently undergoing customs clearance",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "0f7cc2b1e605e2e80c3b3518b935190b",
+      "source": "GEONWORKS",
+      "name": "GMK CYL Beige Boogaloo",
+      "eventType": "status_changed",
+      "before": "판매 중 / GB on sale",
+      "after": "제작 중 / In progress",
+      "occurredAt": "2026-11-30T00:10:31.012Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-11-10",
+      "eta": "2027-03-31",
+      "status": "제작 중 / In progress",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "ed7d810e1cec0997f421754dc19944d4",
+      "source": "GEONWORKS",
+      "name": "Chamber TKL",
+      "eventType": "status_changed",
+      "before": "판매 중 / GB on sale",
+      "after": "제작 중 / In progress",
+      "occurredAt": "2026-11-30T00:10:31.012Z",
+      "categoryHint": "키보드",
+      "maker": "KBDfans",
+      "saleStart": "2026-10-27",
+      "eta": "2027-03-31",
+      "status": "제작 중 / In progress",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
