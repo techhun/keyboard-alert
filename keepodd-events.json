@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T07:40:38.612Z",
+  "updatedAt": "2026-11-30T07:50:32.150Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3157,6 +3157,36 @@
       "eventType": "new_gb",
       "occurredAt": "2026-11-30T07:40:38.612Z",
       "saleStart": "2026-11-30",
+      "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-nuxros-84-wrist-rest/773/category/47/display/1/",
+      "sourceUrlType": "product"
+    },
+    {
+      "id": "1f83cb43ad255a2c3673aa10ed525357",
+      "source": "GEONWORKS",
+      "name": "NUXROS +84 WRIST REST",
+      "eventType": "status_changed",
+      "after": "판매 중 / GB on sale",
+      "occurredAt": "2026-11-30T07:50:32.150Z",
+      "categoryHint": "키보드",
+      "maker": "Nuxroskb",
+      "saleStart": "2026-11-30",
+      "eta": "2027-03-31",
+      "status": "판매 중 / GB on sale",
+      "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-nuxros-84-wrist-rest/773/category/47/display/1/",
+      "sourceUrlType": "product"
+    },
+    {
+      "id": "22612d43966bbc6d57ae683324595128",
+      "source": "GEONWORKS",
+      "name": "NUXROS +84 WRIST REST",
+      "eventType": "eta_changed",
+      "after": "2027-03-31",
+      "occurredAt": "2026-11-30T07:50:32.150Z",
+      "categoryHint": "키보드",
+      "maker": "Nuxroskb",
+      "saleStart": "2026-11-30",
+      "eta": "2027-03-31",
+      "status": "판매 중 / GB on sale",
       "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-nuxros-84-wrist-rest/773/category/47/display/1/",
       "sourceUrlType": "product"
     }
