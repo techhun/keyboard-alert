@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-30T13:52:01.174Z",
+  "updatedAt": "2026-11-30T14:01:26.037Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -177,6 +177,34 @@
       "status": "Order placed.",
       "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/cyl-evil-dolch-the-split-keycaps"
+    },
+    {
+      "category": "Keycap",
+      "product": "CYL Zombie",
+      "status": "Order placed.",
+      "eta": "Q1 2027",
+      "url": "https://novelkeys.com/products/cyl-zombie"
+    },
+    {
+      "category": "Keycap",
+      "product": "DCS Chladni",
+      "status": "Order placed.",
+      "eta": "Q1 2027",
+      "url": "https://novelkeys.com/products/dcs-chladni"
+    },
+    {
+      "category": "Keycap",
+      "product": "GMK CYL Boho",
+      "status": "Order placed.",
+      "eta": "Q1 2027",
+      "url": "https://novelkeys.com/products/gmk-cyl-boho"
+    },
+    {
+      "category": "Keycap",
+      "product": "MTNU Oblivion",
+      "status": "Order placed.",
+      "eta": "Q2 2027",
+      "url": "https://novelkeys.com/products/mtnu-oblivion"
     },
     {
       "category": "Keycap",
@@ -396,6 +424,10 @@
     "86816bd3d225bc73fe354419": "2026-11-24T11:33:10.880Z",
     "4e16bb1b2325d5d6a53f417b": "2026-11-27T18:11:23.694Z",
     "d2ccb0acafa497965701e9e7": "2026-11-27T18:31:11.675Z",
-    "ffaf48ab83c5e55e904db499": "2026-11-30T13:52:01.174Z"
+    "ffaf48ab83c5e55e904db499": "2026-11-30T13:52:01.174Z",
+    "00b9f1dd4bf74a0a1128a077": "2026-11-30T14:01:24.615Z",
+    "7820d5821568e89fdd1bdb5e": "2026-11-30T14:01:24.900Z",
+    "47c99c96fef4ef24d1cf6809": "2026-11-30T14:01:25.074Z",
+    "70d15f69712a971ee7792e9c": "2026-11-30T14:01:26.037Z"
   }
 }
