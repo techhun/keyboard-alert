@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-30T00:10:31.012Z",
+  "updatedAt": "2026-11-30T07:40:38.612Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -632,6 +632,16 @@
       "status": "제작 중 / In progress",
       "update": "2026. 11. 30",
       "note": "—"
+    },
+    {
+      "product": "NUXROS +84 WRIST REST",
+      "gbStart": "2026. 11. 30",
+      "eta": "",
+      "type": "",
+      "manufacturer": "",
+      "status": "",
+      "update": "2026. 11. 30",
+      "note": "—"
     }
   ],
   "sentChanges": {
@@ -673,6 +683,7 @@
     "3a5a655265ad81670762756f": "2026-11-30T00:00:47.716Z",
     "2928a5f2a53730cb9336b557": "2026-11-30T00:00:47.883Z",
     "1037db8337cfbbeae5f54894": "2026-11-30T00:10:30.824Z",
-    "1de6d968b904c87e5f7b1678": "2026-11-30T00:10:31.011Z"
+    "1de6d968b904c87e5f7b1678": "2026-11-30T00:10:31.011Z",
+    "c98fd97215b120c0e4532e67": "2026-11-30T07:40:38.611Z"
   }
 }
