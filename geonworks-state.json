@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-27T07:00:45.400Z",
+  "updatedAt": "2026-11-30T00:00:47.884Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -40,8 +40,8 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 11. 17",
-      "note": "패키징에 문제가 있는 개체가 발견되어 GMK 측 확인 중 / An item with a packaging issue has been identified and is currently being investigated by GMK"
+      "update": "2026. 11. 30",
+      "note": "슬리브 통관중 /Sleeves are currently being cleared through customs"
     },
     {
       "product": "Vida Doo and Do.25 Keyboard Kit",
@@ -290,8 +290,8 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 26",
-      "note": "—"
+      "update": "2026. 11. 30",
+      "note": "통관 중/ Currently undergoing customs clearance"
     },
     {
       "product": "DCS Handarbeit",
@@ -390,8 +390,8 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 26",
-      "note": "—"
+      "update": "2026. 11. 30",
+      "note": "통관 중/ Currently undergoing customs clearance"
     },
     {
       "product": "GMK CYL Mini Orange Accent Pack",
@@ -635,7 +635,6 @@
     }
   ],
   "sentChanges": {
-    "24a5a1dd135aa358f8b19d00": "2026-11-23T00:00:46.489Z",
     "905a3664191fbc5121f771ad": "2026-11-24T02:30:38.738Z",
     "745665c805897eb037ee744b": "2026-11-24T02:30:38.882Z",
     "e6c044657b3261efa52a16b3": "2026-11-24T02:30:39.074Z",
@@ -669,6 +668,9 @@
     "6504c54c163f9d745019044f": "2026-11-27T06:50:33.078Z",
     "cc1d6d4df4be773218e28542": "2026-11-27T06:50:33.275Z",
     "ca2a3d8c435e97e6eca0f47a": "2026-11-27T06:50:33.437Z",
-    "3f6021098eb2e98201d18087": "2026-11-27T07:00:45.399Z"
+    "3f6021098eb2e98201d18087": "2026-11-27T07:00:45.399Z",
+    "72efed37d99379c23b55357c": "2026-11-30T00:00:47.468Z",
+    "3a5a655265ad81670762756f": "2026-11-30T00:00:47.716Z",
+    "2928a5f2a53730cb9336b557": "2026-11-30T00:00:47.883Z"
   }
 }

@@ -1,30 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-27T06:00:59.748Z",
+  "updatedAt": "2026-11-30T00:00:57.718Z",
   "rows": [
-    {
-      "product": "Chamber TKL",
-      "manufacturer": "KBDfans",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keyboard",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-10-27",
-      "end": "2026-11-27"
-    },
-    {
-      "product": "GMK CYL Beige Boogaloo",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-10",
-      "end": "2026-11-27"
-    },
     {
       "product": "GMK MTNU Dasher",
       "manufacturer": "GMK",
@@ -156,6 +134,8 @@
     "1c9862530350bd6673967440": "2026-11-27T06:00:59.019Z",
     "6fc5a694524257f65acf2e1b": "2026-11-27T06:00:59.261Z",
     "75952ab06ca012860eee2a30": "2026-11-27T06:00:59.533Z",
-    "ca4a6096741b150e82f2832a": "2026-11-27T06:00:59.748Z"
+    "ca4a6096741b150e82f2832a": "2026-11-27T06:00:59.748Z",
+    "872c53f69d02b0fa2566462e": "2026-11-30T00:00:57.492Z",
+    "acba9530d3ccf577541f7189": "2026-11-30T00:00:57.717Z"
   }
 }

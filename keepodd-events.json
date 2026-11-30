@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T15:01:36.782Z",
+  "updatedAt": "2026-11-30T00:00:47.884Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3032,6 +3032,55 @@
       "note": "GB 시작 2026-11-30 ~ 2026-12-21",
       "quarter": "Q4",
       "sourceUrl": "https://swagkeys.notion.site/swg-keycap-roadmap",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "55f2edbb0d51cdbcfc0d4472e297dd95",
+      "source": "GEONWORKS",
+      "name": "GMK TA NEO",
+      "eventType": "note_changed",
+      "after": "통관 중/ Currently undergoing customs clearance",
+      "occurredAt": "2026-11-30T00:00:47.884Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-06-19",
+      "eta": "2026-12-31",
+      "status": "제작 중 / In progress",
+      "note": "통관 중/ Currently undergoing customs clearance",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "7d97fe94a18a05c4b2a32ea6d8c90374",
+      "source": "GEONWORKS",
+      "name": "GMK CYL Noire R2",
+      "eventType": "note_changed",
+      "before": "패키징에 문제가 있는 개체가 발견되어 GMK 측 확인 중 / An item with a packaging issue has been identified and is currently being investigated by GMK",
+      "after": "슬리브 통관중 /Sleeves are currently being cleared through customs",
+      "occurredAt": "2026-11-30T00:00:47.884Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-07-20",
+      "eta": "2026-12-31",
+      "status": "검수 중 / Inspecting",
+      "note": "슬리브 통관중 /Sleeves are currently being cleared through customs",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "ca1f638e87b9999f7fb2008b509dbe54",
+      "source": "GEONWORKS",
+      "name": "GMK CYL HYPERFUSE ORIGINS R3",
+      "eventType": "note_changed",
+      "after": "통관 중/ Currently undergoing customs clearance",
+      "occurredAt": "2026-11-30T00:00:47.884Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-07-23",
+      "eta": "2026-12-31",
+      "status": "제작 중 / In progress",
+      "note": "통관 중/ Currently undergoing customs clearance",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
   ]
