@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-30T01:42:45.386Z",
+  "updatedAt": "2026-11-30T01:50:56.767Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -249,11 +249,11 @@
       "waitingProduction": 100,
       "inProduction": 100,
       "shipping": 100,
-      "fulfilled": 0,
-      "inStock": 0,
+      "fulfilled": 100,
+      "inStock": 100,
       "colorMatching": "Complete",
       "eta": "2026-11-25",
-      "currentStatus": "배송중 (Shipping)"
+      "currentStatus": "인스탁 판매중 (In-Stock)"
     },
     {
       "product": "Skeletoon",
@@ -276,7 +276,7 @@
       "fulfilled": 0,
       "inStock": 0,
       "colorMatching": "Complete",
-      "eta": "2027-01-11",
+      "eta": "2027-01-18",
       "currentStatus": "생산 대기중 (Awaiting Production)"
     },
     {
@@ -475,7 +475,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-11-30T01:42:45.373Z",
+    "updatedAt": "2026-11-30T01:50:56.065Z",
     "sources": {
       "reservations": {
         "items": [
@@ -958,7 +958,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1440,7 +1440,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1450,13 +1450,8 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {
-      "reservations": "2026-11-30T01:42:45.292Z",
-      "instock": "2026-11-30T01:42:45.373Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-11-30T01:42:05.953Z",
-    "status": "2026-11-30T01:42:45.180Z"
-  }
+  "keepoddScheduleSeededAt": "2026-11-30T01:50:56.076Z",
+  "fallbackSince": {}
 }

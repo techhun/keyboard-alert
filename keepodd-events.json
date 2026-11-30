@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T00:10:31.012Z",
+  "updatedAt": "2026-11-30T01:50:56.767Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3113,6 +3113,41 @@
       "eta": "2027-03-31",
       "status": "제작 중 / In progress",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "41dd19cb9044a6dd7818cc3b26a6fba2",
+      "source": "SWAGKEYS",
+      "name": "SWG Rainbow Alert",
+      "eventType": "eta_changed",
+      "before": "2027-01-11",
+      "after": "2027-01-18",
+      "occurredAt": "2026-11-30T01:50:56.767Z",
+      "categoryHint": "키캡",
+      "maker": "Swagkeys",
+      "saleStart": "2026-06-01",
+      "saleEnd": "2026-06-15",
+      "eta": "2027-01-18",
+      "status": "생산 대기중 (Awaiting Production)",
+      "note": "컬러매칭 Complete",
+      "quarter": "Q2",
+      "sourceUrl": "https://swagkeys.com/products/group-buy-swg-rainbow-alert-사본",
+      "sourceUrlType": "product"
+    },
+    {
+      "id": "ee3e3bab949f8808294bb0bf0d65012d",
+      "source": "SWAGKEYS",
+      "name": "SWG Salmon",
+      "eventType": "status_changed",
+      "before": "배송중 (Shipping)",
+      "after": "인스탁 판매중 (In-Stock)",
+      "occurredAt": "2026-11-30T01:50:56.767Z",
+      "categoryHint": "키캡",
+      "maker": "Swagkeys",
+      "eta": "2026-11-25",
+      "status": "인스탁 판매중 (In-Stock)",
+      "note": "컬러매칭 Complete",
+      "sourceUrl": "https://swagkeys.notion.site/3b5f75d536018064b051e6a663b41d35",
       "sourceUrlType": "update"
     }
   ]
