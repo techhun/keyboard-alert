@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T07:50:32.150Z",
+  "updatedAt": "2026-11-30T08:41:10.426Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3189,6 +3189,23 @@
       "status": "판매 중 / GB on sale",
       "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-nuxros-84-wrist-rest/773/category/47/display/1/",
       "sourceUrlType": "product"
+    },
+    {
+      "id": "ac7cce10839c0190fb3b6c623bf41147",
+      "source": "SWAGKEYS",
+      "name": "Aria80",
+      "eventType": "status_changed",
+      "before": "공제 중",
+      "after": "생산 중",
+      "occurredAt": "2026-11-30T08:41:10.426Z",
+      "categoryHint": "키보드",
+      "maker": "Owlab",
+      "saleStart": "2026-11-27",
+      "saleEnd": "2026-11-29",
+      "status": "생산 중",
+      "note": "예약판매 2026-11-27 ~ 2026-11-29",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
     }
   ]
 }
