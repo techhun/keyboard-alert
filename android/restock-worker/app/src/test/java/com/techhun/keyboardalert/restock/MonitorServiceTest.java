@@ -224,4 +224,37 @@ public class MonitorServiceTest {
         assertEquals("재고 있음 1/2 · 10:00:00", MonitorService.inventoryStatusText(1, 2, "10:00:00"));
         assertEquals("재고 있음 2/2 · 10:00:00", MonitorService.inventoryStatusText(2, 2, "10:00:00"));
     }
+    @Test
+    public void swagkeyCooldownIsIsolatedAndHonorsRetryAfter() {
+        Context context = RuntimeEnvironment.getApplication();
+        MonitorPrefs.prefs(context).edit().clear().commit();
+        MonitorPrefs.prefs(context).edit().putLong("smartstore_backoff_until", 12345L).commit();
+        long now = System.currentTimeMillis();
+        long until = MonitorService.extendSwagkeyRateLimit(context, 429, "600");
+        assertTrue(until >= now + 600_000L);
+        assertEquals(12345L, MonitorPrefs.prefs(context).getLong("smartstore_backoff_until", 0L));
+        assertTrue(MonitorService.remainingSwagkeyRateLimitMillis(context) > 0L);
+        MonitorService.clearRateLimitCooldownOnSuccess(context);
+        assertTrue(MonitorService.remainingSwagkeyRateLimitMillis(context) > 0L);
+        assertEquals(120_000L, MonitorService.retryAfterMillis("120", now));
+        assertEquals(0L, MonitorService.retryAfterMillis("invalid", now));
+        assertEquals(60_000L, MonitorService.retryAfterMillis("Thu, 01 Jan 1970 00:01:00 GMT", 0L));
+    }
+
+    @Test
+    public void swagkeyLimitOnlyAppliesToMatchingDocumentAndSite() throws Exception {
+        String swag = "https://www.swagkey.kr/227/?idx=1228";
+        String smart = "https://m.smartstore.naver.com/store/products/123456789";
+        assertTrue(MonitorService.isSwagkeyDocumentLimit(true, 429, swag, swag));
+        assertTrue(MonitorService.isSwagkeyDocumentLimit(true, 403, swag, swag));
+        assertFalse(MonitorService.isSwagkeyDocumentLimit(false, 429, swag, swag));
+        assertFalse(MonitorService.isSwagkeyDocumentLimit(true, 429, swag, smart));
+        assertFalse(MonitorService.isSwagkeyDocumentLimit(true, 429, swag, "https://www.swagkey.kr/227/?idx=9999"));
+        JSONArray products = new JSONArray().put(new JSONObject().put("url", swag))
+            .put(new JSONObject().put("url", smart));
+        assertEquals(1, MonitorService.nextEligibleProductIndex(products, 0, 0L, 60_000L));
+        assertEquals(0, MonitorService.nextEligibleProductIndex(products, 1, 60_000L, 0L));
+        assertEquals(1, MonitorService.nextEligibleProductIndex(products, 0, 30_000L, 60_000L));
+        assertEquals(0, MonitorService.nextEligibleProductIndex(products, 1, 60_000L, 30_000L));
+    }
 }

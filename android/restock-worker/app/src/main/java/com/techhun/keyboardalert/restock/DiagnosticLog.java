@@ -117,8 +117,9 @@ final class DiagnosticLog {
         for (int i = events.length() - 1; i >= 0 && newestFirst.length() < limit; i--) {
             JSONObject event = events.optJSONObject(i);
             if (event == null) continue;
-            if ("PAGE_RESOURCE_PROFILE".equals(event.optString("event"))) {
-                String id = event.optString("productId", "");
+            if ("PAGE_RESOURCE_PROFILE".equals(event.optString("event"))
+                || "SWAGKEY_SHADOW_PROFILE".equals(event.optString("event"))) {
+                String id = event.optString("event") + ":" + event.optString("productId", "");
                 int kept = profilesByProduct.getOrDefault(id, 0);
                 if (kept >= MAX_RESOURCE_PROFILES_PER_PRODUCT) continue;
                 profilesByProduct.put(id, kept + 1);
