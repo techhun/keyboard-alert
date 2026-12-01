@@ -152,11 +152,29 @@ final class SwagkeyScript {
               return 'OPTIONS';
             }
 
-            // An option heading with no rows means JS has not populated the
-            // product options yet (or uses an unknown layout). Do not fabricate
-            // a single default option and accidentally report a restock.
-            if (root && (root.querySelector('.option_title') || (capture && capture.pageUrl === location.href
-              && ['PENDING', 'CAPTURED', 'UNVERIFIED', 'LIMITED'].includes(capture.state)))) {
+            // The page also calls load_option.cm for genuine no-option products.
+            // A completed successful response with zero option markers in BOTH
+            // the live root and the captured fragment is not a pending request.
+            // Require a real purchase/sold-out control below before allowing
+            // the default option; never infer stock from the captured fragment.
+            const optionMarkers = '.option_title, ._requireOption, .option_require, [onclick*="selectRequireOption"]';
+            const matchingCapture = capture && capture.pageUrl === location.href && capture.idx === urlIdx;
+            let verifiedEmptyCapture = false;
+            if (matchingCapture && capture.state === 'CAPTURED' && capture.status === 200
+                && root && !root.querySelector(optionMarkers)
+                && typeof capture.html === 'string' && capture.html.trim()
+                && capture.html.length <= 2000000) {
+              const template = document.createElement('template');
+              template.innerHTML = capture.html;
+              const roots = template.content.querySelectorAll('#prod_options');
+              verifiedEmptyCapture = roots.length <= 1
+                && !template.content.querySelector(optionMarkers);
+            }
+            // A pending/invalid response or evidence of actual option groups
+            // must still fail closed, including when the live root is missing.
+            if ((root && root.querySelector(optionMarkers))
+                || (matchingCapture && ['PENDING', 'CAPTURED', 'UNVERIFIED', 'LIMITED'].includes(capture.state)
+                  && !verifiedEmptyCapture)) {
               send({ ok: false, error: 'STATE_UNKNOWN', title, pageUrl: location.href });
               return 'OPTIONS_PENDING';
             }
@@ -176,7 +194,7 @@ final class SwagkeyScript {
             let available = null;
             if (soldOutControl || unavailableText) available = false;
             else if (buyControl) available = true;
-            else if (!genericSoldOutText && document.querySelector('[data-product-code], [data-product-no], .shop_view')) available = true;
+            else if (!verifiedEmptyCapture && !genericSoldOutText && document.querySelector('[data-product-code], [data-product-no], .shop_view')) available = true;
 
             if (available === null) {
               send({ ok: false, error: 'STATE_UNKNOWN', title, pageUrl: location.href });

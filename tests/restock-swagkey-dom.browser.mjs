@@ -307,3 +307,47 @@ test('product-wide sold-out markup does not block all-sold-out options or intera
   assert.equal(manual.ok, true);
   assert.equal(manual.options[0].id, 'imweb:Grey / WK');
 });
+
+/* Reconstructed from the 2026-12-02 independent QA report for idx=1281:
+ * both the rendered #prod_options and successful option_html contain quantity
+ * controls but no required option rows or headings. Not a verbatim capture. */
+const noOptionUrl = 'https://www.swagkey.kr/227/?idx=1281';
+const noOptionFragment = '<div class="quantity"><input type="number" value="1"></div>';
+const noOptionPage = '<h1>Switch</h1><div id="prod_options">' + noOptionFragment + '</div>';
+const capturedEmpty = { idx: '1281', state: 'CAPTURED', status: 200, html: noOptionFragment };
+
+test('49A no-option regression: completed zero-row response restores stable default stock', async () => {
+  const sold = await parse(noOptionPage + '<button disabled>품절</button>', noOptionUrl, capturedEmpty);
+  const available = await parse(noOptionPage + '<button>구매하기</button>', noOptionUrl, capturedEmpty);
+  assert.equal(sold.ok, true);
+  assert.equal(available.ok, true);
+  assert.deepEqual(sold.options.map(o => [o.id, o.available, o.stockQuantity]), [['default', false, 0]]);
+  assert.deepEqual(available.options.map(o => [o.id, o.available, o.stockQuantity]), [['default', true, null]]);
+});
+
+test('49A empty root fails closed if capture is pending, invalid, missing or contains option markers', async () => {
+  const live = noOptionPage + '<button>구매하기</button>';
+  for (const cap of [
+    { ...capturedEmpty, state: 'PENDING' },
+    { ...capturedEmpty, state: 'UNVERIFIED' },
+    { ...capturedEmpty, status: 500 },
+    { ...capturedEmpty, html: '' },
+    { ...capturedEmpty, html: '<div class="option_title">옵션</div>' },
+    { ...capturedEmpty, html: '<a class="_requireOption">Option</a>' },
+    { ...capturedEmpty, html: '<div id="prod_options"></div><div id="prod_options"></div>' },
+    { ...capturedEmpty, html: '<div onclick="SITE_SHOP_DETAIL.selectRequireOption()">Option</div>' }
+  ]) {
+    const result = await parse(live, noOptionUrl, cap);
+    assert.equal(result.ok, false);
+    assert.equal(result.error, 'STATE_UNKNOWN');
+  }
+  const missingRoot = await parse('<button>구매하기</button>', noOptionUrl, capturedEmpty);
+  assert.equal(missingRoot.ok, false);
+  const genericOnly = await parse(noOptionPage + '<div class="shop_view"></div>', noOptionUrl, capturedEmpty);
+  assert.equal(genericOnly.ok, false);
+  const heading = await parse(live.replace('id="prod_options">', 'id="prod_options"><div class="option_title">옵션</div>'), noOptionUrl, capturedEmpty);
+  assert.equal(heading.ok, false);
+  const closed = await parse(noOptionPage + '<p>판매 기간이 마감된 상품입니다</p><button>구매하기</button>', noOptionUrl, capturedEmpty);
+  assert.equal(closed.ok, true);
+  assert.equal(closed.options[0].available, false);
+});
