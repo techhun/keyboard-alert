@@ -8,6 +8,7 @@ import {
   dueScheduleClosings,
   formatScheduleSale,
   kstDayString,
+  isScheduleProductRow,
   normalizeScheduleDate,
   parseScheduleCollectionRows,
   pruneScheduleClosings,
@@ -278,4 +279,56 @@ test('schedule embeds carry the DB link, product state, and the closing day', ()
   const closing = scheduleClosingEmbed({ item, offset: 3, saleEnd: '2026-11-23' }, '2026-11-20T00:00:00.000Z');
   assert.match(closing.title, /⏳ SWAGKEYS 예약판매 마감 D-3 · GMK CYL Purple/);
   assert.ok(closing.fields.some((field) => field.name === '마감일' && field.value === '2026-11-23'));
+});
+
+const notices = [
+  '디스코드 - [https://discord.gg/swagkeys] 혹은 [https://discord.gg/2m5j8jHyxt] 카페 - [https://cafe.naver.com/swagkey] 노션 - [https://swagkeys.notion.site/] 일반 품목 입고 현황',
+  '안녕하세요 고객님, 스웨그키 JS입니다. 현재 재입고 미정으로 공지 참고 부탁드립니다. 이용해 주셔서 감사합니다'
+];
+
+test('SWAGKEYS rejects incident notice/reply rows but preserves sparse real products', () => {
+  const input = [
+    ...notices.map((title, i) => row('notice-' + i, { title: text(title), fAAG: text('키보드') })),
+    row('class60', { title: text('Class60 V2'), fAAG: text('키보드'), 'gRR|': text('MM Studio') }),
+    row('empty-details', { title: text('B60'), fAAG: text('키보드') }),
+    ...realRows
+  ];
+  const items = parseScheduleCollectionRows(collectionData(input), 'instock');
+  assert.deepEqual(items.map(item => item.product), ['Class60 V2', 'B60', 'GMK CYL Purple', 'Zen75']);
+  for (const product of notices) assert.equal(isScheduleProductRow({ product }), false);
+});
+
+test('SWAGKEYS rejects foreign pages and non-page blocks, even when listed in response', () => {
+  const data = collectionData(realRows);
+  const entries = Object.values(data.recordMap.block);
+  entries[0].value.value.parent_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+  entries[0].value.value.parent_table = 'collection';
+  entries[1].value.value.type = 'text';
+  assert.deepEqual(parseScheduleCollectionRows(data, 'instock'), []);
+});
+
+test('SWAGKEYS missing reducer membership only permits explicitly matching parents', () => {
+  const data = collectionData(realRows);
+  delete data.result;
+  Object.values(data.recordMap.block)[0].value.value.parent_id = SCHEDULE_SOURCES.instock.collectionId;
+  Object.values(data.recordMap.block)[0].value.value.parent_table = 'collection';
+  assert.deepEqual(parseScheduleCollectionRows(data, 'instock').map(item => item.product), ['GMK CYL Purple']);
+});
+
+test('SWAGKEYS rejects a schema explicitly belonging to another collection', () => {
+  const data = collectionData(realRows);
+  data.recordMap.collection = { [SCHEDULE_SOURCES.reservations.collectionId]: wrapped({ id: SCHEDULE_SOURCES.reservations.collectionId, schema: SCHEMA }) };
+  assert.throws(() => parseScheduleCollectionRows(data, 'instock'), /collection schema did not match/);
+});
+
+test('SWAGKEYS silently removes the two polluted retained rows without new or closing events', () => {
+  const bad = notices.map(product => ({ product, key: '키보드|' + product, category: '키보드' }));
+  const valid = parseScheduleCollectionRows(collectionData(realRows), 'instock');
+  const previous = { initialized: true, sources: { instock: { items: [...valid, ...bad], fresh: true } } };
+  const schedule = { sources: { instock: { items: [...valid, ...bad], fresh: false } }, fallbackSince: { instock: '2026-12-01T00:00:00Z' } };
+  const result = buildScheduleEvents({ schedule, previous, now: new Date('2026-12-01T05:00:00Z') });
+  assert.equal(result.added.length + result.changed.length + result.closings.length, 0);
+  assert.equal(result.nextState.sources.instock.items.length, 2);
+  assert.equal(result.nextState.sources.instock.fresh, false);
+  assert.deepEqual(result.nextState.fallbackSince, schedule.fallbackSince);
 });

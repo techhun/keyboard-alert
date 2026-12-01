@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
 import {
+  assertGbRowAssociations,
   bulkChangeInfo,
   changeId,
   changeSignature,
@@ -154,4 +156,43 @@ test('sent change history expires after seven days', () => {
     bad: 'not-a-date'
   };
   assert.deepEqual(pruneSentChanges(sent, now), { fresh: '2026-09-17T00:00:00Z' });
+});
+
+const incident = JSON.parse(fs.readFileSync(new URL('./fixtures/geonworks-2026-12-01-row-association.json', import.meta.url), 'utf8'));
+const incidentRows = (key) => incident[key].map(values => Object.fromEntries(incident.fields.map((field, i) => [field, values[i]])));
+
+test('GEONWORKS rejects the actual 12/01 64-row incident and its reverse even though both pass shape validation', () => {
+  const before = incidentRows('before'), bad = incidentRows('corrupted');
+  assert.equal(before.length, 64);
+  assert.equal(bad.length, 64);
+  validateGbRows(before);
+  validateGbRows(bad);
+  assert.throws(() => assertGbRowAssociations(before, bad), /suspicious row association.*State was not updated/);
+  assert.throws(() => assertGbRowAssociations(bad, before), /suspicious row association/);
+});
+
+test('GEONWORKS permits verified mass delivery/status updates and reordered rows', () => {
+  const before = incidentRows('before');
+  const current = before.map(row => ({ ...row, eta: '2027. 3. 31', status: 'In progress', note: 'Updated shipping schedule' })).reverse();
+  assert.equal(assertGbRowAssociations(before, current).identityChanged, 0);
+});
+
+test('GEONWORKS allows isolated identity corrections and normal date formatting changes', () => {
+  const before = incidentRows('before');
+  const current = before.map(row => ({ ...row, gbStart: row.gbStart.replace(/\s+/g, '').replace(/\./g, '-') }));
+  current[0].manufacturer = 'Corrected maker';
+  assert.equal(assertGbRowAssociations(before, current).identityChanged, 1);
+});
+
+test('GEONWORKS rejects broad identity changes without needing exact old tuples', () => {
+  const before = incidentRows('before');
+  const current = before.map((row, i) => i < 5 ? { ...row, manufacturer: 'Other maker ' + i, note: 'New note' } : row);
+  assert.throws(() => assertGbRowAssociations(before, current), /identity changes=5/);
+});
+
+test('GEONWORKS guard runs before notification and bulk uses rendered-page corroboration', () => {
+  const code = fs.readFileSync(new URL('../scripts/check-geonworks.mjs', import.meta.url), 'utf8');
+  assert.ok(code.indexOf('assertGbRowAssociations(previousRows, candidateRows)') < code.indexOf('for (const change of pendingChanges)'));
+  assert.match(code, /bulkInfo\.bulk \? await fetchRowsBrowser\(\) : await fetchRows\(\)/);
+  assert.match(code, /validateRows\(verificationRows\)/);
 });

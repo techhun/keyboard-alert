@@ -8,6 +8,7 @@ import {
   dueScheduleClosings,
   formatScheduleSale,
   kstDayString,
+  isScheduleProductRow,
   parseScheduleCollectionRows,
   pruneScheduleClosings,
   scheduleProductKey
@@ -828,9 +829,11 @@ export function buildScheduleEvents({ schedule, previous = null, now = new Date(
 
   for (const sourceKey of Object.keys(SCHEDULE_SOURCES)) {
     const current = schedule?.sources?.[sourceKey] || { items: [], fresh: false };
-    sources[sourceKey] = { items: (current.items || []).map(scheduleItemForState), fresh: Boolean(current.fresh) };
+    const items = (current.items || []).filter(isScheduleProductRow);
+    // Sanitize retained rows too; removing a known non-product is silent.
+    sources[sourceKey] = { items: items.map(scheduleItemForState), fresh: Boolean(current.fresh) };
     if (baseline || !current.fresh) continue;
-    const diff = diffScheduleItems(previous?.sources?.[sourceKey]?.items || [], current.items || []);
+    const diff = diffScheduleItems((previous?.sources?.[sourceKey]?.items || []).filter(isScheduleProductRow), items);
     for (const item of diff.added) added.push({ sourceKey, item });
     for (const change of diff.changed) changed.push({ sourceKey, ...change });
     if (diff.removed.length) {
@@ -843,7 +846,7 @@ export function buildScheduleEvents({ schedule, previous = null, now = new Date(
   const reservations = schedule?.sources?.reservations;
   if (!baseline && reservations?.fresh) {
     for (const closing of dueScheduleClosings({
-      items: reservations.items || [],
+      items: (reservations.items || []).filter(isScheduleProductRow),
       notified: closingsNotified,
       now,
       skipProductKeys

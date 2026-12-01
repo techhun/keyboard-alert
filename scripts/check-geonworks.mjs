@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { chromium } from 'playwright';
-import { bulkChangeInfo, changeId, changeSignature, clean, comparableValue, normalizeKey, pruneSentChanges, parseGbGvizResponse, validateGbRows } from './geonworks-safety.mjs';
+import { assertGbRowAssociations, bulkChangeInfo, changeId, changeSignature, clean, comparableValue, normalizeKey, pruneSentChanges, parseGbGvizResponse, validateGbRows } from './geonworks-safety.mjs';
 import { buildGeonworksKeepoddEvents, commitStateAndKeepoddEvents, enrichKeepoddEventSourceUrls } from './lib/keepodd-events.mjs';
 
 const PAGE_URL = 'https://geonworks.kr/customhtml/GB_schedule.html';
@@ -287,6 +287,7 @@ if (!state?.initialized || previousRows.length === 0) {
 
 const validateRows = (candidateRows) => {
   validateGbRows(candidateRows);
+  assertGbRowAssociations(previousRows, candidateRows);
   if (candidateRows.length < Math.max(5, Math.floor(previousRows.length * 0.5))) {
     throw new Error(`GEONWORKS row count dropped unexpectedly: ${previousRows.length} -> ${candidateRows.length}. State was not updated.`);
   }
@@ -306,7 +307,10 @@ const needsVerification = Boolean(firstRemovalSignature) || bulkInfo.bulk;
 if (needsVerification) {
   console.warn(`GEONWORKS ${bulkInfo.bulk ? `bulk change detected (${bulkInfo.count}, ${Math.round(bulkInfo.ratio * 100)}%)` : 'removal detected'}; re-reading once before notifying.`);
   const firstSignature = changeSignature(changes);
-  const verificationRows = await fetchRows();
+  // For a broad change, corroborate through the rendered page, rather than
+  // trusting a second immediate request to the same API. The page may share
+  // the upstream sheet, so the identity guard above is still essential.
+  const verificationRows = bulkInfo.bulk ? await fetchRowsBrowser() : await fetchRows();
   validateRows(verificationRows);
   const verificationChanges = diffRows(previousRows, verificationRows);
   const secondSignature = changeSignature(verificationChanges);
