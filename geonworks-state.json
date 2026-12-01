@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-01T05:40:36.198Z",
+  "updatedAt": "2026-12-01T06:10:37.486Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -134,13 +134,23 @@
       "note": "—"
     },
     {
+      "product": "GMK CYL Denim R2",
+      "gbStart": "2026. 12. 1",
+      "eta": "2027. 6. 30",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "판매 중 / GB on sale",
+      "update": "2026. 12. 1",
+      "note": "—"
+    },
+    {
       "product": "Overture 2",
       "gbStart": "2026. 4. 9",
       "eta": "2026. 9. 30",
       "type": "Keyboard",
       "manufacturer": "MACHINA",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026. 12. 1",
+      "update": "2026.12.01",
       "note": "—"
     },
     {
@@ -150,7 +160,7 @@
       "type": "Keyboard",
       "manufacturer": "Grit",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026.12.01",
+      "update": "2026. 12. 1",
       "note": "—"
     },
     {
@@ -220,7 +230,7 @@
       "type": "Keyboard",
       "manufacturer": "Novelkeys",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 17",
+      "update": "2026.11.17",
       "note": "PCB 제작 완료. 알루미늄 부품 생산 중 / PCB production completed. Aluminium components are currently being manufactured."
     },
     {
@@ -240,7 +250,7 @@
       "type": "Keyboard",
       "manufacturer": "Omnitype",
       "status": "제작 중 / In progress",
-      "update": "2026.11.26",
+      "update": "2026. 11. 26",
       "note": "CASE 가공완료, 후처리 진행 중. PCB 양산 전 테스트 중 / CASE machining complete; post-processing in progress. Testing prior to PCB mass production."
     },
     {
@@ -440,7 +450,7 @@
       "type": "Keycap",
       "manufacturer": "KEYKOBO",
       "status": "제작 중 / In progress",
-      "update": "2026. 9. 15",
+      "update": "2026.09.15",
       "note": "—"
     },
     {
@@ -450,7 +460,7 @@
       "type": "Keyboard",
       "manufacturer": "KBDfans",
       "status": "제작 중 / In progress",
-      "update": "2026.09.15",
+      "update": "2026. 9. 15",
       "note": "—"
     },
     {
@@ -570,7 +580,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 3",
+      "update": "2026.11.03",
       "note": "—"
     },
     {
@@ -590,7 +600,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.03",
+      "update": "2026. 11. 3",
       "note": "—"
     },
     {
@@ -826,6 +836,15 @@
     "dfcc350b8691893e5afdd1ae": "2026-12-01T02:10:31.817Z",
     "639578df7a6fa912efff980d": "2026-12-01T02:20:42.015Z",
     "595d1085f9140be423fa8be0": "2026-12-01T02:20:42.514Z",
-    "ef39aa0f53ec826585d85da6": "2026-12-01T02:20:42.971Z"
+    "ef39aa0f53ec826585d85da6": "2026-12-01T02:20:42.971Z",
+    "f78900ac3a9010f9488ff696": "2026-12-01T06:10:32.451Z",
+    "09b40e5f720c305ba3d452cb": "2026-12-01T06:10:32.741Z",
+    "cff0e04b846f8aed7642c062": "2026-12-01T06:10:32.910Z",
+    "eb3ab06fe0efafef6e87fa56": "2026-12-01T06:10:33.307Z",
+    "c8ca6a6e163b4796228b0881": "2026-12-01T06:10:33.425Z",
+    "53a4acbeb0fc2a2bc7795139": "2026-12-01T06:10:37.068Z",
+    "652d2adbeaea8778d0c06d83": "2026-12-01T06:10:37.226Z",
+    "1469b337ee5fe834b42f5cae": "2026-12-01T06:10:37.375Z",
+    "c9320adb315d1d854785e817": "2026-12-01T06:10:37.485Z"
   }
 }

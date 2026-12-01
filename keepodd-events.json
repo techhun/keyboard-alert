@@ -1,24 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T02:00:47.687Z",
+  "updatedAt": "2026-12-01T06:10:37.486Z",
   "events": [
-    {
-      "id": "b8045190828b8b1888ad871d66199e45",
-      "source": "GEONWORKS",
-      "name": "LILY R2 HHKB Barebone Kit",
-      "eventType": "note_changed",
-      "before": "제조사에서 지온웍스 배대지로 출발 / Dispatched from the manufacturer to the Zionworks distribution centre",
-      "after": "제조사에서 지온웍스 배대지로 출발 / Dispatched from the manufacturer to the Geonworks distribution centre",
-      "occurredAt": "2026-10-29T00:40:32.509Z",
-      "categoryHint": "키보드",
-      "maker": "TypePlus",
-      "saleStart": "2025-09-03",
-      "eta": "2026-05-31",
-      "status": "제작 중 / In progress",
-      "note": "제조사에서 지온웍스 배대지로 출발 / Dispatched from the manufacturer to the Geonworks distribution centre",
-      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
-      "sourceUrlType": "update"
-    },
     {
       "id": "5d23bcde2a6021ba714823458b11a9c3",
       "source": "GEONWORKS",
@@ -8085,6 +8068,20 @@
       "eta": "2026-12-31",
       "status": "제작 중 / In progress",
       "note": "금속 아티산 12월 2주 제조사에서 지온웍스로 발송 예정. / Metal Artisan: Scheduled for dispatch from the manufacturer to Zionworks in the second week of December.",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "3066684159d2ca81d280063d12bed95e",
+      "source": "GEONWORKS",
+      "name": "GMK CYL Denim R2",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-01T06:10:37.486Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-12-01",
+      "eta": "2027-06-30",
+      "status": "판매 중 / GB on sale",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
