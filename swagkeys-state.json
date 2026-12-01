@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-01T07:42:22.997Z",
+  "updatedAt": "2026-12-01T07:50:59.878Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -475,7 +475,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-01T07:42:22.986Z",
+    "updatedAt": "2026-12-01T07:50:59.865Z",
     "sources": {
       "reservations": {
         "items": [
@@ -987,7 +987,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1215,16 +1215,6 @@
             "status": "생산 중",
             "eta": "26년 12월 말",
             "key": "키보드|트랜지션106"
-          },
-          {
-            "product": "디스코드 - [https://discord.gg/swagkeys] 혹은 [https://discord.gg/2m5j8jHyxt] 카페 - [https://cafe.naver.com/swagkey] 노션 - [https://swagkeys.notion.site/] 일반 품목 입고 현황 - [https://swagkeys.notion.site/caee1072540c44b2bf5a4548df992908?v=3afb8b01ad8944179909762c03e01b62]",
-            "category": "키보드",
-            "key": "키보드|디스코드 - [https://discord.gg/swagkeys] 혹은 [https://discord.gg/2m5j8jhyxt] 카페 - [https://cafe.naver.com/swagkey] 노션 - [https://swagkeys.notion.site/] 일반 품목 입고 현황 - [https://swagkeys.notion.site/caee1072540c44b2bf5a4548df992908?v=3afb8b01ad8944179909762c03e01b62]"
-          },
-          {
-            "product": "안녕하세요 고객님, 스웨그키 JS입니다. 현재 재입고 미정으로 공지 참고 부탁드립니다. 이용해 주셔서 감사합니다",
-            "category": "키보드",
-            "key": "키보드|안녕하세요 고객님, 스웨그키 js입니다. 현재 재입고 미정으로 공지 참고 부탁드립니다. 이용해 주셔서 감사합니다"
           },
           {
             "product": "세라키 핑크 크레이즈 각인",
@@ -1479,7 +1469,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1489,13 +1479,7 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-01T07:42:22.949Z",
-      "instock": "2026-12-01T07:42:22.986Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-01T07:41:43.673Z",
-    "status": "2026-12-01T07:42:22.793Z"
-  }
+  "fallbackSince": {}
 }
