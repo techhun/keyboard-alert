@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { chromium } from 'playwright';
-import { bulkChangeInfo, changeId, changeSignature, clean, comparableValue, normalizeKey, pruneSentChanges, validateReleaseRows } from './geonworks-safety.mjs';
+import { bulkChangeInfo, changeId, changeSignature, clean, diffGeonworksFields, normalizeKey, pruneSentChanges, validateReleaseRows } from './geonworks-safety.mjs';
 import { buildGeonworksReleaseKeepoddEvents, commitStateAndKeepoddEvents, enrichKeepoddEventSourceUrls } from './lib/keepodd-events.mjs';
 
 const PAGE_URL = 'https://geonworks.kr/customhtml/release/release.html';
@@ -273,14 +273,7 @@ function diffRows(previousRows, currentRows) {
       continue;
     }
 
-    const fields = COMPARED_FIELDS
-      .filter((field) => comparableValue(before[field]) !== comparableValue(row[field]))
-      .map((field) => ({
-        field,
-        label: FIELD_LABELS[field],
-        before: before[field] || '—',
-        after: row[field] || '—'
-      }));
+    const fields = diffGeonworksFields(before, row, COMPARED_FIELDS, FIELD_LABELS);
 
     if (fields.length) changes.push({ kind: 'changed', row, before, fields });
   }

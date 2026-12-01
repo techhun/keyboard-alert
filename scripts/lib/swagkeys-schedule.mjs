@@ -211,7 +211,7 @@ export function diffScheduleItems(previousItems = [], currentItems = []) {
       continue;
     }
     const fields = [];
-    if (clean(before.status) !== clean(item.status)) {
+    if (clean(before.status).toLowerCase() !== clean(item.status).toLowerCase()) {
       fields.push({ key: 'status', label: '상태', before: before.status || '—', after: item.status || '—' });
     }
     if (clean(before.saleStart) !== clean(item.saleStart) || clean(before.saleEnd) !== clean(item.saleEnd)) {

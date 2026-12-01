@@ -8,6 +8,7 @@ import {
   changeId,
   changeSignature,
   comparableValue,
+  diffGeonworksFields,
   parseGbGvizResponse,
   pruneSentChanges,
   validateGbRows,
@@ -195,4 +196,23 @@ test('GEONWORKS guard runs before notification and bulk uses rendered-page corro
   assert.ok(code.indexOf('assertGbRowAssociations(previousRows, candidateRows)') < code.indexOf('for (const change of pendingChanges)'));
   assert.match(code, /bulkInfo\.bulk \? await fetchRowsBrowser\(\) : await fetchRows\(\)/);
   assert.match(code, /validateRows\(verificationRows\)/);
+});
+
+test('GEONWORKS incident samples: status case changes are silent, real transitions retain source text', () => {
+  const fields = ['status', 'eta', 'note', 'manufacturer'];
+  const labels = { status: '상태', eta: '예상 발송일', note: '비고', manufacturer: '제조사' };
+  for (const product of ['+84 TKL', 'Seal80']) {
+    const before = { product, status: '검수 중 / inspecting', eta: '2026. 11. 18', note: 'PCB', manufacturer: 'GMK' };
+    const after = { ...before, status: '검수 중 / Inspecting' };
+    assert.deepEqual(diffGeonworksFields(before, after, fields, labels), []);
+    assert.deepEqual(diffGeonworksFields(before, { ...after, status: '완료 / DONE' }, fields, labels), [
+      { field: 'status', label: '상태', before: '검수 중 / inspecting', after: '완료 / DONE' }
+    ]);
+    assert.deepEqual(diffGeonworksFields(before, { ...after, eta: '2026. 11. 19', note: 'pcb' }, fields, labels).map(f => f.field), ['eta', 'note']);
+    assert.equal(before.status, '검수 중 / inspecting');
+    assert.equal(after.status, '검수 중 / Inspecting');
+  }
+  assert.deepEqual(diffGeonworksFields({ status: '—' }, { status: '' }, ['status'], labels), []);
+  assert.equal(diffGeonworksFields({ status: '' }, { status: 'For Sale' }, ['status'], labels).length, 1);
+  assert.equal(diffGeonworksFields({ status: 'For Sale' }, { status: 'for sale' }, ['status'], labels).length, 0);
 });
