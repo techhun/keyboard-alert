@@ -351,3 +351,131 @@ test('49A empty root fails closed if capture is pending, invalid, missing or con
   assert.equal(closed.ok, true);
   assert.equal(closed.options[0].available, false);
 });
+
+
+// 49B: synthetic contracts, not verbatim 2026-12-02 captures.
+// The candidate consumes raw response text inside inert templates only.
+const lightweightSource = readFileSync(new URL(
+  '../android/restock-worker/app/src/main/java/com/techhun/keyboardalert/restock/SwagkeyLightweightScript.java',
+  import.meta.url), 'utf8');
+const lightweightScript = lightweightSource.split('static final String SCRIPT = """')[1]
+  .split('""";')[0].replaceAll('\\\\', '\\');
+const hashA = 'a'.repeat(40);
+const hashB = 'b'.repeat(40);
+const metadata49B = (overrides = {}) => ({prod_idx: 1228, require_option_count: 1,
+  is_soldout: false, options_hash: hashA, prod_edit_time: '2026-12-02 08:00:00', ...overrides});
+function document49B(overrides = {}, controls = '<button>구매하기</button>', extra = '') {
+  return '<html><head><script>SITE_SHOP_DETAIL.initDetail(' + JSON.stringify(metadata49B(overrides))
+    + '); const messages = ["판매 기간이 마감된 상품입니다", "판매대기"]; </script>'
+    + '<style>/* 판매대기 */</style></head><body><div class="shop_view"><div id="prod_options"></div>'
+    + controls + '</div>' + extra + '</body></html>';
+}
+function input49B(html, overrides = {}) {
+  return { productUrl: url, documentResponse: { url, status: 200, redirected: false, html }, ...overrides };
+}
+const partial49B = (html, overrides = {}, payload = {}) => ({
+  url: 'https://www.swagkey.kr/shop/load_option.cm', redirected: false, status: 200,
+  productIdx: '1228', referer: url,
+  json: JSON.stringify({msg: 'SUCCESS', options_hash: hashA, option_html: html, ...payload}), ...overrides
+});
+async function inspect49B(input) {
+  const page = await browser.newPage();
+  try {
+    let requests = 0;
+    await page.route('**/*', route => { requests++; return route.abort(); });
+    const result = await page.evaluate(({ code, input }) => {
+      const parse = (0, eval)(code);
+      const result = parse(input);
+      return { result, documentUnchanged: document.body.children.length === 0,
+        scriptsExecuted: window.__49B_EXECUTED__ === true };
+    }, { code: lightweightScript, input });
+    assert.equal(requests, 0);
+    assert.equal(result.documentUnchanged, true);
+    assert.equal(result.scriptsExecuted, false);
+    return result.result;
+  } finally { await page.close(); }
+}
+test('49B document states separate SALE, OUTOFSTOCK, CLOSED and PENDING', async () => {
+  const sale = await inspect49B(input49B(document49B()));
+  assert.equal(sale.productStatus, 'SALE');
+  assert.equal(sale.decision, 'PARTIAL_REQUIRED');
+  const sold = await inspect49B(input49B(document49B({is_soldout:true}, '<button disabled>품절</button>')));
+  assert.equal(sold.productStatus, 'OUTOFSTOCK');
+  const closed = await inspect49B(input49B(document49B({is_soldout:false},
+    '<p>판매 기간이 마감된 상품입니다</p><p>판매대기</p><button>구매하기</button>')));
+  assert.equal(closed.productStatus, 'CLOSED');
+  assert.equal(closed.decision, 'STATE_ONLY_CANDIDATE');
+  const pending = await inspect49B(input49B(document49B({}, '<p>판매대기</p>')));
+  assert.equal(pending.productStatus, 'PENDING');
+  assert.equal(pending.decision, 'STATE_ONLY_CANDIDATE');
+  const externalText = await inspect49B(input49B(document49B({}, undefined, '<article>판매 기간이 마감된 상품입니다</article>')));
+  assert.equal(externalText.decision, 'FALLBACK');
+  const hiddenText = await inspect49B(input49B(document49B({}, '<p hidden>판매대기</p><button>구매하기</button>')));
+  assert.equal(hiddenText.productStatus, 'SALE');
+});
+test('49B group gates: zero, multi, conflicting or unknown', async () => {
+  const zero = await inspect49B(input49B(document49B({require_option_count:0})));
+  assert.equal(zero.decision, 'DEFAULT_CANDIDATE');
+  const multi = await inspect49B(input49B(document49B({require_option_count:2})));
+  assert.equal(multi.reason, 'MULTI_GROUP');
+  const conflict = await inspect49B(input49B(document49B({require_option_count:0}).replace('id="prod_options"></div>', 'id="prod_options"><span class="option_title">옵션</span></div>')));
+  assert.equal(conflict.reason, 'ZERO_GROUP_CONFLICT');
+  for (const html of [
+    document49B({prod_idx:9999}), document49B({require_option_count:'1x'}),
+    document49B({is_soldout:'false'}), document49B({is_soldout:true}),
+    document49B({options_hash:''}), document49B({}, '<div>상품 설명</div>'),
+    document49B().replace('class="shop_view"', 'class="unknown"'),
+    document49B().replace('</head>', '<script>SITE_SHOP_DETAIL.initDetail({});</script></head>'),
+    document49B().replace('"prod_idx":1228', 'prod_idx:1228'),
+    document49B().replace('"prod_idx":1228', '"prod_idx":9999,"prod_idx":1228')
+  ]) assert.equal((await inspect49B(input49B(html))).decision, 'FALLBACK');
+});
+test('49B partial gate validates identity, hash, group structure and status without stock writes', async () => {
+  const html = wrap(row('Grey / WK', true, 2));
+  const good = await inspect49B(input49B(document49B(), {partialResponse: partial49B(html)}));
+  assert.equal(good.decision, 'PARTIAL_CANDIDATE');
+  assert.equal(good.rowCount, 1);
+  assert.equal(good.options, undefined);
+  for (const partial of [
+    partial49B(html, {}, {options_hash:hashB}),
+    partial49B(html, {productIdx:'9999'}),
+    partial49B(html, {referer:'https://www.swagkey.kr/227/?idx=9999'}),
+    partial49B(html, {url:'https://example.com/shop/load_option.cm'}),
+    partial49B(html, {redirected:true}),
+    partial49B(html, {json:'not json'}),
+    partial49B(html, {}, {msg:'ERROR'}),
+    partial49B(wrap('')),
+    partial49B(wrap(row('Grey / WK', true, 2, 9999))),
+    partial49B(wrap(row('Grey / WK', false, null))),
+    partial49B('<div id="prod_options"><div class="_form_select_wrap">' + row('A', true, 1)
+      + '</div><div class="_form_select_wrap">' + row('B', true, 1) + '</div></div>')
+  ]) assert.equal((await inspect49B(input49B(document49B(), {partialResponse:partial}))).decision, 'FALLBACK');
+  // A matching hash is not an unchanged-stock result; inspect the response.
+  const changed = await inspect49B(input49B(document49B(), {partialResponse:partial49B(wrap(row('Grey / WK', true, 1)))}));
+  assert.equal(changed.decision, 'PARTIAL_CANDIDATE');
+  const closed = await inspect49B(input49B(document49B({}, '<p>판매 기간이 마감된 상품입니다</p>'), {partialResponse:partial49B(html)}));
+  assert.equal(closed.productStatus, 'CLOSED');
+  assert.equal(closed.decision, 'STATE_ONLY_CANDIDATE');
+});
+test('49B rate-limited responses never become fallback, invalid documents fail closed', async () => {
+  const valid = input49B(document49B());
+  for (const status of [403,429]) {
+    const limitedDoc = await inspect49B({...valid, documentResponse:{...valid.documentResponse,status}});
+    assert.equal(limitedDoc.decision, 'BACKOFF');
+    const limitedPartial = await inspect49B({...valid, partialResponse:partial49B('', {status})});
+    assert.equal(limitedPartial.decision, 'BACKOFF');
+  }
+  for (const documentResponse of [
+    {...valid.documentResponse, status:404},
+    {...valid.documentResponse, url:'https://www.swagkey.kr/227/?idx=9999'},
+    {...valid.documentResponse, redirected:true},
+    {...valid.documentResponse, html:''},
+    {...valid.documentResponse, html:'x'.repeat(2000001)}
+  ]) assert.equal((await inspect49B({...valid,documentResponse})).decision, 'FALLBACK');
+});
+test('49B raw markup is inert and never initiates resource loads or executes scripts', async () => {
+  const result = await inspect49B(input49B(document49B({}, '<button>구매하기</button>',
+    '<script>window.__49B_EXECUTED__=true;fetch("https://example.com/")</script>'
+    + '<img src="https://example.com/image"><iframe src="https://example.com/frame"></iframe>')));
+  assert.equal(result.decision, 'PARTIAL_REQUIRED');
+});
