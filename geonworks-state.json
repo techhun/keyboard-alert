@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-01T02:10:31.818Z",
+  "updatedAt": "2026-12-01T02:20:42.972Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -20,7 +20,7 @@
       "type": "Keyboard",
       "manufacturer": "TYPFACE",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 11. 26",
+      "update": "2026. 12. 1",
       "note": "목재부품 교체분 수령 후 발송예정. 12월 말 경 생산 완료 예정./ We plan to dispatch the order once we have received the replacement wooden parts. Production is expected to be completed around the end of December."
     },
     {
@@ -260,7 +260,7 @@
       "type": "Keyboard",
       "manufacturer": "KTECHS",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 27",
+      "update": "2026. 12. 1",
       "note": "보강판 생산 오류로 27년 1분기 발송 예정 / Scheduled for dispatch in the first quarter of 27 due to a production error with the plates"
     },
     {
@@ -630,7 +630,7 @@
       "type": "Keyboard",
       "manufacturer": "KBDfans",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 30",
+      "update": "2026. 12. 1",
       "note": "—"
     },
     {
@@ -829,6 +829,9 @@
     "b82c587f1f2d291cc76492d5": "2026-12-01T02:00:47.535Z",
     "807b97765845d07fcee0ea84": "2026-12-01T02:00:47.676Z",
     "d4312df6820a1c39c88366bd": "2026-12-01T02:10:31.614Z",
-    "dfcc350b8691893e5afdd1ae": "2026-12-01T02:10:31.817Z"
+    "dfcc350b8691893e5afdd1ae": "2026-12-01T02:10:31.817Z",
+    "639578df7a6fa912efff980d": "2026-12-01T02:20:42.015Z",
+    "595d1085f9140be423fa8be0": "2026-12-01T02:20:42.514Z",
+    "ef39aa0f53ec826585d85da6": "2026-12-01T02:20:42.971Z"
   }
 }
