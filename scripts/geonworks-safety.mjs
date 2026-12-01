@@ -56,6 +56,69 @@ export function validateGbRows(rows) {
   return rows;
 }
 
+// A valid-looking sheet can still have a sorted name column and unsorted
+// details. Compare stable identity and entire detail tuples to the verified
+// baseline, not just two immediate reads of the same upstream response.
+export function assertGbRowAssociations(previousRows, currentRows) {
+  const fields = ['gbStart', 'eta', 'type', 'manufacturer', 'status', 'update', 'note'];
+  const identity = ['gbStart', 'type', 'manufacturer'];
+  const value = (row, field) => {
+    const text = normalizeKey(row?.[field]);
+    if (['gbStart', 'eta', 'update'].includes(field)) {
+      const date = text.match(/^(\d{4})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{1,2})\s*\.?$/);
+      if (date) return [date[1], date[2].padStart(2, '0'), date[3].padStart(2, '0')].join('-');
+    }
+    return text;
+  };
+  const name = (row) => normalizeKey(row?.product);
+  const tuple = (row) => JSON.stringify(fields.map(field => value(row, field)));
+  const counts = (rows) => {
+    const out = new Map();
+    for (const row of rows) out.set(name(row), (out.get(name(row)) || 0) + 1);
+    return out;
+  };
+  const previousCounts = counts(previousRows);
+  const currentCounts = counts(currentRows);
+  const previousByName = new Map(previousRows.map(row => [name(row), row]));
+  const ownersByTuple = new Map();
+  for (const row of previousRows) {
+    const key = tuple(row);
+    if (!ownersByTuple.has(key)) ownersByTuple.set(key, new Set());
+    ownersByTuple.get(key).add(name(row));
+  }
+
+  let matched = 0;
+  let identityChanged = 0;
+  let multipleIdentityChanged = 0;
+  let transferred = 0;
+  for (const row of currentRows) {
+    const key = name(row);
+    // A legitimately repeated name is not sufficient to identify a product.
+    if (!key || previousCounts.get(key) !== 1 || currentCounts.get(key) !== 1) continue;
+    const before = previousByName.get(key);
+    if (!before) continue;
+    matched++;
+    const changed = identity.filter(field => {
+      const oldValue = value(before, field), newValue = value(row, field);
+      return oldValue && newValue && oldValue !== newValue;
+    }).length;
+    if (changed) identityChanged++;
+    if (changed >= 2) multipleIdentityChanged++;
+    const owners = ownersByTuple.get(tuple(row));
+    if (tuple(row) !== tuple(before) && owners?.size === 1 && !owners.has(key)) transferred++;
+  }
+
+  // Conservative incident guard: do not advance the baseline on a probable
+  // row misassociation, even when the provider repeats the same bad data.
+  // A normal mass ETA/status/note update with stable identities still passes.
+  const broadIdentityChange = identityChanged >= 5
+    || (identityChanged >= 3 && identityChanged / Math.max(1, matched) >= 0.1);
+  if (transferred >= 3 || multipleIdentityChanged >= 3 || broadIdentityChange) {
+    throw new Error(`GEONWORKS suspicious row association: identity changes=${identityChanged}/${matched}, multiple identity changes=${multipleIdentityChanged}, transferred detail tuples=${transferred}. State was not updated; manual source verification required.`);
+  }
+  return { matched, identityChanged, multipleIdentityChanged, transferred };
+}
+
 export function validateReleaseRows(rows) {
   if (!Array.isArray(rows) || rows.length < 1) {
     throw new Error('GEONWORKS Release returned no rows');

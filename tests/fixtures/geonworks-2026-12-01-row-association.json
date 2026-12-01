@@ -1,0 +1,1296 @@
+{
+  "fields": [
+    "product",
+    "gbStart",
+    "eta",
+    "type",
+    "manufacturer",
+    "status",
+    "update",
+    "note"
+  ],
+  "before": [
+    [
+      "GEHIRN60 Barebone Kit",
+      "2026. 1. 19",
+      "2026. 9. 30",
+      "Keyboard",
+      "BAIONLENJA",
+      "검수 중 / Inspecting",
+      "2026. 11. 26",
+      "6u HHKB Hotswap PCB 생산중. 그 외 주문 12일 발송 / Production of the 6u HHKB Hotswap PCB is underway. Other orders will be dispatched on the 12th."
+    ],
+    [
+      "TYPFACE KAFKA Barebones Kit",
+      "2026. 1. 29",
+      "2026. 9. 30",
+      "Keyboard",
+      "TYPFACE",
+      "검수 중 / Inspecting",
+      "2026. 11. 26",
+      "목재부품 교체분 수령 후 발송예정. 12월 말 경 생산 완료 예정./ We plan to dispatch the order once we have received the replacement wooden parts. Production is expected to be completed around the end of December."
+    ],
+    [
+      "Atelier Magnus Slate Zero",
+      "2026. 4. 27",
+      "2026. 12. 31",
+      "Keyboard",
+      "Atelier Magnus",
+      "검수 중 / Inspecting",
+      "2026. 11. 26",
+      "제품 검수 중 / Product inspection in progress"
+    ],
+    [
+      "GMK CYL Noire R2",
+      "2026. 7. 20",
+      "2026. 12. 31",
+      "Keycap",
+      "GMK",
+      "검수 중 / Inspecting",
+      "2026. 11. 30",
+      "슬리브 통관중 /Sleeves are currently being cleared through customs"
+    ],
+    [
+      "Vida Doo and Do.25 Keyboard Kit",
+      "2025. 11. 17",
+      "2027. 3. 31",
+      "Keyboard",
+      "Vida",
+      "판매 중 / GB on sale",
+      "2026. 11. 26",
+      "—"
+    ],
+    [
+      "GMK MTNU Dasher",
+      "2026. 11. 12",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "판매 중 / GB on sale",
+      "2026. 11. 26",
+      "—"
+    ],
+    [
+      "DCS NIGHTS",
+      "2026. 11. 18",
+      "2027. 6. 30",
+      "Keycap",
+      "Signature Plastics",
+      "판매 중 / GB on sale",
+      "2026. 11. 18",
+      "—"
+    ],
+    [
+      "GMK CYL Neon Vice",
+      "2026. 11. 19",
+      "2027. 6. 30",
+      "Keycap",
+      "GMK",
+      "판매 중 / GB on sale",
+      "2026. 11. 19",
+      "—"
+    ],
+    [
+      "GMK CYL Ghostship",
+      "2026. 11. 25",
+      "2027. 6. 30",
+      "Keycap",
+      "GMK",
+      "판매 중 / GB on sale",
+      "2026. 11. 25",
+      "—"
+    ],
+    [
+      "GMK CYL Pilot",
+      "2026. 11. 27",
+      "2027. 6. 30",
+      "Keycap",
+      "GMK",
+      "판매 중 / GB on sale",
+      "2026. 11. 27",
+      "—"
+    ],
+    [
+      "GMK CYL Skidolcha R2",
+      "2026. 11. 27",
+      "2027. 6. 30",
+      "Keycap",
+      "GMK",
+      "판매 중 / GB on sale",
+      "2026. 11. 27",
+      "—"
+    ],
+    [
+      "GMK CYL Draco",
+      "2026. 11. 27",
+      "2027. 6. 30",
+      "Keycap",
+      "GMK",
+      "판매 중 / GB on sale",
+      "2026. 11. 27",
+      "—"
+    ],
+    [
+      "NUXROS +84 WRIST REST",
+      "2026. 11. 30",
+      "2027. 3. 31",
+      "Keyboard",
+      "Nuxroskb",
+      "판매 중 / GB on sale",
+      "2026. 11. 30",
+      "—"
+    ],
+    [
+      "GMK CYL MOTIF",
+      "2025. 2. 13",
+      "2026. 10. 22",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 16",
+      "컬러매칭 완료. 생산 일정 확인 중 / Color matching complete. Checking the production schedule."
+    ],
+    [
+      "HAVEN 60",
+      "2025. 9. 28",
+      "2026. 6. 30",
+      "Keyboard",
+      "Atelier",
+      "제작 중 / In progress",
+      "2026. 11. 24",
+      "PVD 제품 제외 생산 완료."
+    ],
+    [
+      "Cloudnine R2",
+      "2025. 9. 28",
+      "2026. 6. 30",
+      "Keyboard",
+      "MACHINA",
+      "제작 중 / In progress",
+      "2026. 11. 10",
+      "PVD 코팅 제외 유닛 : 9월 21일 발송 PVD 코팅 제품 (Stainless Steel Black) : 전량 재생산 진행 (현지 생산 기준 약 30~45일 지연) /Units without PVD coating: Shipping on September 21. PVD-coated products (Stainless Steel Black): All units are being remanufactured (approximately 30–45 days delay based on local production schedules)."
+    ],
+    [
+      "Keycult No. 2 TKL",
+      "2025. 12. 19",
+      "2026. 12. 31",
+      "Keyboard",
+      "Novelkeys",
+      "제작 중 / In progress",
+      "2026. 11. 17",
+      "PCB 제작 완료. 알루미늄 부품 생산 중 / PCB production completed. Aluminium components are currently being manufactured."
+    ],
+    [
+      "Stratum 80",
+      "2026. 3. 25",
+      "2026. 12. 31",
+      "Keyboard",
+      "Artifact Inderstry",
+      "제작 중 / In progress",
+      "2026. 11. 26",
+      "제조사에서 노벨키로 출발. 노벨키에서 지온웍스로 발송 예정 / Dispatched from the manufacturer to Nobelkey. Scheduled for dispatch from Nobelkey to Geonworks."
+    ],
+    [
+      "BAUER 65",
+      "2026. 4. 1",
+      "2026. 12. 31",
+      "Keyboard",
+      "Omnitype",
+      "제작 중 / In progress",
+      "2026. 11. 26",
+      "CASE 가공완료, 후처리 진행 중. PCB 양산 전 테스트 중 / CASE machining complete; post-processing in progress. Testing prior to PCB mass production."
+    ],
+    [
+      "Overture 2",
+      "2026. 4. 9",
+      "2026. 9. 30",
+      "Keyboard",
+      "MACHINA",
+      "제작 중 / In progress",
+      "2026. 11. 19",
+      "제조사에서 지온웍스 배대지로 출발 / Dispatched from the manufacturer to the Geonworks distribution centre"
+    ],
+    [
+      "PBS-Retro S.M AG",
+      "2026. 4. 17",
+      "2026. 9. 30",
+      "Keycap",
+      "Keyreative",
+      "제작 중 / In progress",
+      "2026. 11. 24",
+      "생산 완료. 공장에서 캐논키로 이동 중 / Production complete. Currently en route from the factory to Canonkey."
+    ],
+    [
+      "Grit Jahre 65",
+      "2026. 5. 1",
+      "2026. 12. 31",
+      "Keyboard",
+      "Grit",
+      "제작 중 / In progress",
+      "2026. 11. 26",
+      "배대지에서 지온웍스로 출발. / Departure from Baedaji to Geonworks."
+    ],
+    [
+      "RF-8X",
+      "2026. 5. 26",
+      "2027. 3. 31",
+      "Keyboard",
+      "KTECHS",
+      "제작 중 / In progress",
+      "2026. 11. 27",
+      "보강판 생산 오류로 27년 1분기 발송 예정 / Scheduled for dispatch in the first quarter of 27 due to a production error with the plates"
+    ],
+    [
+      "Keycult No.2/60",
+      "2026. 5. 28",
+      "2027. 3. 31",
+      "Keyboard",
+      "Novelkeys",
+      "제작 중 / In progress",
+      "2026. 6. 30",
+      "—"
+    ],
+    [
+      "DCS DOLCH",
+      "2026. 6. 2",
+      "2026. 12. 31",
+      "Keycap",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 11. 9",
+      "—"
+    ],
+    [
+      "KB-40",
+      "2026. 6. 4",
+      "2026. 12. 31",
+      "Keyboard",
+      "",
+      "제작 중 / In progress",
+      "2026. 11. 26",
+      "—"
+    ],
+    [
+      "KRAZE",
+      "2026. 6. 8",
+      "2026. 12. 31",
+      "Keyboard",
+      "Nuxroskb",
+      "제작 중 / In progress",
+      "2026. 11. 26",
+      "케이스 QC 중. 그외 생산 완료 /Cases are currently undergoing quality control. All other production has been completed."
+    ],
+    [
+      "GMK TA NEO",
+      "2026. 6. 19",
+      "2026. 12. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 30",
+      "통관 중/ Currently undergoing customs clearance"
+    ],
+    [
+      "DCS Handarbeit",
+      "2026. 6. 19",
+      "2026. 12. 31",
+      "Keycap",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 7. 22",
+      "—"
+    ],
+    [
+      "DCS Mudbeam",
+      "2026. 6. 22",
+      "2026. 12. 31",
+      "Keycap",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 6. 24",
+      "—"
+    ],
+    [
+      "KBDfans Tofu TKL x Lucy",
+      "2026. 6. 23",
+      "2026. 12. 31",
+      "Keyboard",
+      "KBDfans",
+      "제작 중 / In progress",
+      "2026. 7. 22",
+      "—"
+    ],
+    [
+      "GMK Analog Dreams R3",
+      "2026. 7. 3",
+      "2026. 12. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 16",
+      "—"
+    ],
+    [
+      "Keyboy Advance 50%",
+      "2026. 7. 3",
+      "2026. 12. 31",
+      "Keyboard",
+      "",
+      "제작 중 / In progress",
+      "2026. 11. 27",
+      "제품 포장 중 / Product packaging in progress"
+    ],
+    [
+      "GMK Finer Things R2",
+      "2026. 7. 7",
+      "2026. 12. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 10",
+      "금속 아티산 11월 말 제조사에서 지온웍스로 발송 예정. / Metal Artisan is scheduled to be dispatched from the manufacturer to Geonworks at the end of November."
+    ],
+    [
+      "Tofu TKL R2",
+      "2026. 7. 16",
+      "2026. 12. 31",
+      "Keyboard",
+      "KBDfans",
+      "제작 중 / In progress",
+      "2026. 11. 6",
+      "—"
+    ],
+    [
+      "Seal 80 DCS DOLCH SPECIAL EDITION",
+      "2026. 7. 22",
+      "2027. 3. 31",
+      "Keyboard",
+      "SENSY",
+      "제작 중 / In progress",
+      "2026. 11. 12",
+      "—"
+    ],
+    [
+      "DCS Soju",
+      "2026. 7. 22",
+      "2027. 3. 31",
+      "Keycap",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 8. 19",
+      "—"
+    ],
+    [
+      "GMK CYL HYPERFUSE ORIGINS R3",
+      "2026. 7. 23",
+      "2026. 12. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 30",
+      "통관 중/ Currently undergoing customs clearance"
+    ],
+    [
+      "GMK CYL Mini Orange Accent Pack",
+      "2026. 7. 28",
+      "2026. 12. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 26",
+      "—"
+    ],
+    [
+      "MW Virtual",
+      "2026. 7. 30",
+      "2026. 12. 31",
+      "Keycap",
+      "MW",
+      "제작 중 / In progress",
+      "2026. 9. 1",
+      "—"
+    ],
+    [
+      "GMK ARCADE",
+      "2026. 8. 6",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 16",
+      "—"
+    ],
+    [
+      "GMK MTNU JUST",
+      "2026. 8. 7",
+      "2026. 12. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 3",
+      "—"
+    ],
+    [
+      "Keykobo Cross Impact",
+      "2026. 8. 13",
+      "2027. 3. 31",
+      "Keycap",
+      "KEYKOBO",
+      "제작 중 / In progress",
+      "2026. 9. 15",
+      "—"
+    ],
+    [
+      "KBDfans Tofull",
+      "2026. 8. 14",
+      "2027. 3. 31",
+      "Keyboard",
+      "KBDfans",
+      "제작 중 / In progress",
+      "2026. 9. 15",
+      "—"
+    ],
+    [
+      "Supernova",
+      "2026. 8. 20",
+      "2027. 3. 31",
+      "Keyboard",
+      "SENSY",
+      "제작 중 / In progress",
+      "2026. 9. 21",
+      "—"
+    ],
+    [
+      "Black Snail Deskmat",
+      "2026. 8. 21",
+      "2026. 12. 31",
+      "Desk mat",
+      "GEONWORKS",
+      "제작 중 / In progress",
+      "2026. 11. 26",
+      "—"
+    ],
+    [
+      "GMK CYL Orange Alert",
+      "2026. 8. 24",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 9. 14",
+      "—"
+    ],
+    [
+      "Keykobo Gelateria",
+      "2026. 8. 28",
+      "2026. 12. 31",
+      "Keycap",
+      "KEYKOBO",
+      "제작 중 / In progress",
+      "2026. 9. 7",
+      "—"
+    ],
+    [
+      "Keykobo Cobalt",
+      "2026. 8. 31",
+      "2027. 3. 31",
+      "Keycap",
+      "KEYKOBO",
+      "제작 중 / In progress",
+      "2026. 10. 8",
+      "—"
+    ],
+    [
+      "GMK CYL Varenye",
+      "2026. 9. 4",
+      "2026. 12. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 8",
+      "—"
+    ],
+    [
+      "GMK CYL Mothman",
+      "2026. 9. 4",
+      "2026. 12. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 26",
+      "—"
+    ],
+    [
+      "GMK CYL Red Devils",
+      "2026. 9. 15",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 12",
+      "—"
+    ],
+    [
+      "GMK MTNU Oblivion",
+      "2026. 9. 15",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 12",
+      "—"
+    ],
+    [
+      "Nexus60",
+      "2026. 9. 21",
+      "2026. 12. 31",
+      "Keyboard",
+      "KEZEWA",
+      "제작 중 / In progress",
+      "2026. 11. 26",
+      "배대지에서 지온웍스로 출발. / Departure from Baedaji to Geonworks."
+    ],
+    [
+      "DCS SMRT R2",
+      "2026. 9. 21",
+      "2027. 3. 31",
+      "Keycap",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 10. 20",
+      "—"
+    ],
+    [
+      "DCS CHLADNI",
+      "2026. 10. 6",
+      "2027. 3. 31",
+      "Keycap",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 11. 4",
+      "—"
+    ],
+    [
+      "GMK CYL Rainy Day R3",
+      "2026. 10. 6",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 3",
+      "—"
+    ],
+    [
+      "GMK CYL ZOMBIE",
+      "2026. 10. 7",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 12. 1",
+      "—"
+    ],
+    [
+      "GMK Evil Dolch - The Split",
+      "2026. 10. 8",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 3",
+      "—"
+    ],
+    [
+      "GMK Salamander",
+      "2026. 10. 13",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 4",
+      "—"
+    ],
+    [
+      "GMK CYL Tokyo & Miami Nights R2",
+      "2026. 10. 13",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 29",
+      "—"
+    ],
+    [
+      "GMK CYL Blanks",
+      "2026. 10. 20",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 27",
+      "—"
+    ],
+    [
+      "Chamber TKL",
+      "2026. 10. 27",
+      "2027. 3. 31",
+      "Keyboard",
+      "KBDfans",
+      "제작 중 / In progress",
+      "2026. 11. 30",
+      "—"
+    ],
+    [
+      "GMK CYL Beige Boogaloo",
+      "2026. 11. 10",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 30",
+      "—"
+    ]
+  ],
+  "corrupted": [
+    [
+      "GEHIRN60 Barebone Kit",
+      "2026. 6. 22",
+      "2026. 12. 31",
+      "Keyboard",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 6. 24",
+      "—"
+    ],
+    [
+      "TYPFACE KAFKA Barebones Kit",
+      "2026. 5. 28",
+      "2027. 3. 31",
+      "Keyboard",
+      "Novelkeys",
+      "제작 중 / In progress",
+      "2026. 6. 30",
+      "—"
+    ],
+    [
+      "Atelier Magnus Slate Zero",
+      "2026. 6. 19",
+      "2026. 12. 31",
+      "Keyboard",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 7. 22",
+      "—"
+    ],
+    [
+      "GMK CYL Noire R2",
+      "2026. 6. 23",
+      "2026. 12. 31",
+      "Keycap",
+      "KBDfans",
+      "제작 중 / In progress",
+      "2026. 7. 22",
+      "—"
+    ],
+    [
+      "Vida Doo and Do.25 Keyboard Kit",
+      "2025. 9. 15",
+      "2026. 6. 30",
+      "Keyboard",
+      "GEONWORKS",
+      "DONE",
+      "2026.07.31",
+      "한국 발송건 전량 7월 28일 발송 예정 / Pending shipment"
+    ],
+    [
+      "GMK MTNU Dasher",
+      "2026. 2. 4",
+      "2026. 9. 30",
+      "Keycap",
+      "KBDfans",
+      "DONE",
+      "2026.07.31",
+      "—"
+    ],
+    [
+      "DCS NIGHTS",
+      "2026. 3. 4",
+      "2026. 9. 30",
+      "Keycap",
+      "GMK",
+      "DONE",
+      "2026.07.31",
+      "—"
+    ],
+    [
+      "GMK CYL Neon Vice",
+      "2026. 3. 9",
+      "2026. 9. 30",
+      "Keycap",
+      "GMK",
+      "DONE",
+      "2026.07.31",
+      "—"
+    ],
+    [
+      "GMK CYL Ghostship",
+      "2026. 1. 6",
+      "2026. 9. 30",
+      "Keycap",
+      "Signature Plastics",
+      "DONE",
+      "2026.08.05",
+      "입고 검수 중 / Currently being inspected upon receipt"
+    ],
+    [
+      "GMK CYL Pilot",
+      "2026. 3. 9",
+      "2026. 9. 30",
+      "Keycap",
+      "Signature Plastics",
+      "DONE",
+      "2026.08.19",
+      "—"
+    ],
+    [
+      "GMK CYL Skidolcha R2",
+      "2026. 4. 6",
+      "2026. 9. 30",
+      "Keycap",
+      "GMK",
+      "DONE",
+      "2026. 8. 19",
+      "입고 검수 중 / Currently being inspected upon receipt"
+    ],
+    [
+      "GMK CYL Draco",
+      "2026. 7. 22",
+      "2027. 3. 31",
+      "Keycap",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 8. 19",
+      "—"
+    ],
+    [
+      "NUXROS +84 WRIST REST",
+      "2026. 2. 20",
+      "2026. 9. 30",
+      "ETC",
+      "KEYKOBO",
+      "DONE",
+      "2026. 8. 21",
+      "검수 중 / Under Inspecting"
+    ],
+    [
+      "GMK TA NEO",
+      "2026. 3. 30",
+      "2026. 9. 30",
+      "Keycap",
+      "KEYKOBO",
+      "DONE",
+      "2026. 8. 21",
+      "검수 중 / Under Inspecting"
+    ],
+    [
+      "GMK CYL HYPERFUSE ORIGINS R3",
+      "2026. 4. 20",
+      "2026. 12. 31",
+      "Keycap",
+      "GMK",
+      "DONE",
+      "2026. 8. 26",
+      "25일 입고. 검수 중 / Received on the 25th. Currently being inspected."
+    ],
+    [
+      "GMK CYL MOTIF",
+      "2026. 7. 30",
+      "2026. 12. 31",
+      "Keycap",
+      "MW",
+      "제작 중 / In progress",
+      "2026. 9. 1",
+      "—"
+    ],
+    [
+      "HAVEN 60",
+      "2026. 8. 28",
+      "2026. 12. 31",
+      "Keyboard",
+      "KEYKOBO",
+      "제작 중 / In progress",
+      "2026. 9. 7",
+      "—"
+    ],
+    [
+      "Cloudnine R2",
+      "2026. 1. 30",
+      "2026. 9. 30",
+      "Keyboard",
+      "RAE",
+      "DONE",
+      "2026. 9. 9",
+      "PCB 수령, 포장 중 / PCBs Received, Being Packaged"
+    ],
+    [
+      "Keycult No. 2 TKL",
+      "2026. 8. 24",
+      "2027. 3. 31",
+      "Keyboard",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 9. 14",
+      "—"
+    ],
+    [
+      "Stratum 80",
+      "2026. 4. 28",
+      "2026. 9. 30",
+      "Keyboard",
+      "GEONWORKS",
+      "DONE",
+      "2026. 9. 15",
+      "9월 2주 국내 발송 예정. / Scheduled for domestic shipment during the second week of September."
+    ],
+    [
+      "BAUER 65",
+      "2026. 8. 13",
+      "2027. 3. 31",
+      "Keyboard",
+      "KEYKOBO",
+      "제작 중 / In progress",
+      "2026. 9. 15",
+      "—"
+    ],
+    [
+      "Overture 2",
+      "2026. 8. 14",
+      "2027. 3. 31",
+      "Keyboard",
+      "KBDfans",
+      "제작 중 / In progress",
+      "2026. 9. 15",
+      "—"
+    ],
+    [
+      "PBS-Retro S.M AG",
+      "2026. 8. 20",
+      "2027. 3. 31",
+      "Keycap",
+      "SENSY",
+      "제작 중 / In progress",
+      "2026. 9. 21",
+      "—"
+    ],
+    [
+      "Grit Jahre 65",
+      "2026. 5. 15",
+      "2026. 9. 30",
+      "Keyboard",
+      "GMK",
+      "DONE",
+      "2026. 9. 28",
+      "—"
+    ],
+    [
+      "RF-8X",
+      "2026. 4. 17",
+      "2026. 12. 31",
+      "Keyboard",
+      "GMK",
+      "DONE",
+      "2026. 10. 1",
+      "키캡, 데스크매트 입고 완료. / Keycaps and desk mats have arrived."
+    ],
+    [
+      "Keycult No.2/60",
+      "2026. 6. 2",
+      "2026. 12. 31",
+      "Keyboard",
+      "GMK",
+      "DONE",
+      "2026. 10. 1",
+      "—"
+    ],
+    [
+      "DCS DOLCH",
+      "2026. 3. 27",
+      "2026. 12. 31",
+      "Keycap",
+      "Signature Plastics",
+      "DONE",
+      "2026. 10. 8",
+      "—"
+    ],
+    [
+      "KB-40",
+      "2026. 8. 31",
+      "2027. 3. 31",
+      "Keyboard",
+      "KEYKOBO",
+      "제작 중 / In progress",
+      "2026. 10. 8",
+      "—"
+    ],
+    [
+      "KRAZE",
+      "2026. 9. 4",
+      "2026. 12. 31",
+      "Keyboard",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 8",
+      "—"
+    ],
+    [
+      "DCS Handarbeit",
+      "2026. 9. 15",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 12",
+      "—"
+    ],
+    [
+      "DCS Mudbeam",
+      "2026. 9. 15",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 12",
+      "—"
+    ],
+    [
+      "KBDfans Tofu TKL x Lucy",
+      "2026. 7. 3",
+      "2026. 12. 31",
+      "Keyboard",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 16",
+      "—"
+    ],
+    [
+      "GMK Analog Dreams R3",
+      "2026. 8. 6",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 16",
+      "—"
+    ],
+    [
+      "Keyboy Advance 50%",
+      "2026. 9. 21",
+      "2027. 3. 31",
+      "Keyboard",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 10. 20",
+      "—"
+    ],
+    [
+      "GMK Finer Things R2",
+      "2026. 10. 13",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 10. 29",
+      "—"
+    ],
+    [
+      "Tofu TKL R2",
+      "2026. 8. 7",
+      "2026. 12. 31",
+      "Keyboard",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 3",
+      "—"
+    ],
+    [
+      "Seal 80 DCS DOLCH SPECIAL EDITION",
+      "2026. 10. 6",
+      "2027. 3. 31",
+      "Keyboard",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 3",
+      "—"
+    ],
+    [
+      "DCS Soju",
+      "2026. 10. 8",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 3",
+      "—"
+    ],
+    [
+      "GMK CYL Mini Orange Accent Pack",
+      "2026. 10. 6",
+      "2027. 3. 31",
+      "Keycap",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 11. 4",
+      "—"
+    ],
+    [
+      "MW Virtual",
+      "2026. 10. 13",
+      "2027. 3. 31",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 4",
+      "—"
+    ],
+    [
+      "GMK ARCADE",
+      "2026. 7. 16",
+      "2026. 12. 31",
+      "Keycap",
+      "KBDfans",
+      "제작 중 / In progress",
+      "2026. 11. 6",
+      "—"
+    ],
+    [
+      "GMK MTNU JUST",
+      "2026. 6. 2",
+      "2026. 12. 31",
+      "Keycap",
+      "Signature Plastics",
+      "제작 중 / In progress",
+      "2026. 11. 9",
+      "—"
+    ],
+    [
+      "Keykobo Cross Impact",
+      "2026. 2. 20",
+      "2026. 9. 30",
+      "Keycap",
+      "Signature Plastics",
+      "완료 / DONE",
+      "2026. 11. 9",
+      "베이스킷 일부 키캡 측각 누락되어 확인 중 / Some keycaps in the Basekit are missing their side grooves; we are currently investigating."
+    ],
+    [
+      "KBDfans Tofull",
+      "2025. 9. 28",
+      "2026. 6. 30",
+      "Keyboard",
+      "MACHINA",
+      "제작 중 / In progress",
+      "2026. 11. 10",
+      "PVD 코팅 제외 유닛 : 9월 21일 발송 PVD 코팅 제품 (Stainless Steel Black) : 전량 재생산 진행 (현지 생산 기준 약 30~45일 지연) /Units without PVD coating: Shipping on September 21. PVD-coated products (Stainless Steel Black): All units are being remanufactured (approximately 30–45 days delay based on local production schedules)."
+    ],
+    [
+      "Supernova",
+      "2026. 7. 7",
+      "2026. 12. 31",
+      "Keyboard",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 10",
+      "금속 아티산 11월 말 제조사에서 지온웍스로 발송 예정. / Metal Artisan is scheduled to be dispatched from the manufacturer to Geonworks at the end of November."
+    ],
+    [
+      "Black Snail Deskmat",
+      "2026. 6. 26",
+      "2026. 12. 31",
+      "Desk mat",
+      "GMK",
+      "완료 / DONE",
+      "2026. 11. 10",
+      "—"
+    ],
+    [
+      "GMK CYL Orange Alert",
+      "2025. 7. 18",
+      "2026. 10. 26",
+      "Keycap",
+      "GMK",
+      "완료 / DONE",
+      "2026. 11. 10",
+      "—"
+    ],
+    [
+      "Keykobo Gelateria",
+      "2025. 9. 19",
+      "2026. 6. 30",
+      "Keycap",
+      "Novelkeys",
+      "완료 / DONE",
+      "2026. 11. 11",
+      "11/11발송 예정 / Scheduled for dispatch on 11 November"
+    ],
+    [
+      "Keykobo Cobalt",
+      "2026. 7. 22",
+      "2027. 3. 31",
+      "Keycap",
+      "SENSY",
+      "제작 중 / In progress",
+      "2026. 11. 12",
+      "—"
+    ],
+    [
+      "GMK CYL Varenye",
+      "2026. 5. 15",
+      "2026. 9. 30",
+      "Keycap",
+      "GMK",
+      "완료 / DONE",
+      "2026. 11. 13",
+      "—"
+    ],
+    [
+      "GMK CYL Mothman",
+      "2025. 2. 13",
+      "2026. 10. 22",
+      "Keycap",
+      "GMK",
+      "제작 중 / In progress",
+      "2026. 11. 16",
+      "컬러매칭 완료. 생산 일정 확인 중 / Color matching complete. Checking the production schedule."
+    ],
+    [
+      "GMK CYL Red Devils",
+      "2025. 12. 19",
+      "2026. 12. 31",
+      "Keycap",
+      "Novelkeys",
+      "제작 중 / In progress",
+      "2026. 11. 17",
+      "PCB 제작 완료. 알루미늄 부품 생산 중 / PCB production completed. Aluminium components are currently being manufactured."
+    ],
+    [
+      "GMK MTNU Oblivion",
+      "2026. 3. 18",
+      "2026. 9. 30",
+      "Keycap",
+      "INN Studio",
+      "완료 / DONE",
+      "2026. 11. 17",
+      "11월 18일 발송 예정"
+    ],
+    [
+      "Nexus60",
+      "2025. 9. 3",
+      "2026. 5. 31",
+      "Keyboard",
+      "TypePlus",
+      "완료 / DONE",
+      "2026. 11. 17",
+      "EC킷 입고. 11월 17일 발송 /EC Kit in stock. Dispatched on 17 November"
+    ],
+    [
+      "DCS SMRT R2",
+      "2026. 3. 24",
+      "2026. 12. 31",
+      "Keycap",
+      "SENSY",
+      "완료 / DONE",
+      "2026. 11. 18",
+      "11월 18일 발송 예정"
+    ],
+    [
+      "DCS CHLADNI",
+      "2026. 11. 18",
+      "2027. 6. 30",
+      "Keycap",
+      "Signature Plastics",
+      "판매 중 / GB on sale",
+      "2026. 11. 18",
+      "—"
+    ],
+    [
+      "GMK CYL Rainy Day R3",
+      "2026. 4. 9",
+      "2026. 9. 30",
+      "Keycap",
+      "MACHINA",
+      "제작 중 / In progress",
+      "2026. 11. 19",
+      "제조사에서 지온웍스 배대지로 출발 / Dispatched from the manufacturer to the Geonworks distribution centre"
+    ],
+    [
+      "GMK CYL ZOMBIE",
+      "2026. 11. 19",
+      "2027. 6. 30",
+      "Keycap",
+      "GMK",
+      "판매 중 / GB on sale",
+      "2026. 11. 19",
+      "—"
+    ],
+    [
+      "GMK Evil Dolch - The Split",
+      "2026. 5. 4",
+      "2026. 12. 31",
+      "Keycap",
+      "Signature Plastics",
+      "완료 / DONE",
+      "2026. 11. 24",
+      "—"
+    ],
+    [
+      "GMK Salamander",
+      "2025. 9. 28",
+      "2026. 6. 30",
+      "Keycap",
+      "Atelier",
+      "제작 중 / In progress",
+      "2026. 11. 24",
+      "PVD 제품 제외 생산 완료."
+    ],
+    [
+      "GMK CYL Tokyo & Miami Nights R2",
+      "2026. 4. 17",
+      "2026. 9. 30",
+      "Keycap",
+      "Keyreative",
+      "제작 중 / In progress",
+      "2026. 11. 24",
+      "생산 완료. 공장에서 캐논키로 이동 중 / Production complete. Currently en route from the factory to Canonkey."
+    ],
+    [
+      "GMK CYL Blanks",
+      "2026. 11. 25",
+      "2027. 6. 30",
+      "Keycap",
+      "GMK",
+      "판매 중 / GB on sale",
+      "2026. 11. 25",
+      "—"
+    ],
+    [
+      "Chamber TKL",
+      "2025. 12. 16",
+      "2026. 9. 30",
+      "Keyboard",
+      "GMK",
+      "DONE",
+      "2026. 11. 26",
+      "9월 17일 발송 예정 / Scheduled to ship on September 17"
+    ],
+    [
+      "GMK CYL Beige Boogaloo",
+      "2026. 1. 19",
+      "2026. 9. 30",
+      "Keycap",
+      "BAIONLENJA",
+      "검수 중 / Inspecting",
+      "2026. 11. 26",
+      "6u HHKB Hotswap PCB 생산중. 그 외 주문 12일 발송 / Production of the 6u HHKB Hotswap PCB is underway. Other orders will be dispatched on the 12th."
+    ]
+  ]
+}

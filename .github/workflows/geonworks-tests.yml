@@ -12,6 +12,9 @@ on:
       - '.github/workflows/keyboard-alert-slow.yml'
       - 'tests/watcher-state-rollback-guard.test.mjs'
       - 'scripts/check-swagkeys.mjs'
+      - 'scripts/lib/swagkeys-schedule.mjs'
+      - 'tests/swagkeys-schedule.test.mjs'
+      - 'tests/fixtures/geonworks-2026-12-01-row-association.json'
       - 'scripts/lib/keepodd-events.mjs'
       - 'tests/swagkeys-safety.test.mjs'
       - 'tests/swagkeys-roadmap-api.test.mjs'
@@ -62,6 +65,9 @@ on:
       - '.github/workflows/keyboard-alert-slow.yml'
       - 'tests/watcher-state-rollback-guard.test.mjs'
       - 'scripts/check-swagkeys.mjs'
+      - 'scripts/lib/swagkeys-schedule.mjs'
+      - 'tests/swagkeys-schedule.test.mjs'
+      - 'tests/fixtures/geonworks-2026-12-01-row-association.json'
       - 'scripts/lib/keepodd-events.mjs'
       - 'tests/swagkeys-safety.test.mjs'
       - 'tests/swagkeys-roadmap-api.test.mjs'
@@ -137,7 +143,12 @@ jobs:
           WATCHDOG_GITHUB_TOKEN: ${{ github.token }}
         run: npm run check:watchdog
       - name: Smoke check GEONWORKS GB
-        run: npm run check:geonworks
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Use the latest watcher baseline, not the September example state.
+          git show origin/watcher-state:geonworks-state.json > geonworks-state.json
+          npm run check:geonworks
       - name: Smoke check GEONWORKS Release
         shell: bash
         run: |

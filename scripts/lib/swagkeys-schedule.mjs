@@ -105,15 +105,39 @@ function withScheduleKeys(rows) {
   });
 }
 
+// Notion tables can contain non-product pages (support replies and link
+// notices) even when the category is set. Do not require every product
+// field: announced products such as Class60 V2 can be sparse.
+export function isScheduleProductRow(item) {
+  const title = clean(item?.product);
+  if (!title) return false;
+  if (/https?:\/\/|^www\./i.test(title)) return false;
+  if (/^(?:디스코드|카페|노션)\s*[-:：]|^안녕하세요(?:\s|[.,!])|^고객님(?:\s|[.,!])/i.test(title)) return false;
+  if (/(?:고객님|문의하신).*(?:감사합니다|부탁드립니다|안내드립니다|공지 참고)/i.test(title)) return false;
+  if (/^(?:불러오는 중(?:\.{3})?|loading(?:\.{3})?|결과 없음|no results|문제 발생|다시 시도하기|something went wrong|try again)$/i.test(title)) return false;
+  return true;
+}
+
+const collectionKey = (id) => String(id || '').replace(/-/g, '').toLowerCase();
+
 export function parseScheduleCollectionRows(collectionData, sourceKey) {
   const source = SCHEDULE_SOURCES[sourceKey];
   if (!source) throw new Error(`Unknown SWAGKEYS schedule source: ${sourceKey}`);
 
   const blocks = collectionData?.recordMap?.block || {};
-  const collectionRecord = Object.values(collectionData?.recordMap?.collection || {})
-    .map(unwrapNotionRecord)
-    .find((record) => record?.schema);
-  const schema = collectionRecord?.schema || {};
+  const expectedCollection = collectionKey(source.collectionId);
+  const collections = Object.entries(collectionData?.recordMap?.collection || {})
+    .map(([id, entry]) => ({ id, record: unwrapNotionRecord(entry) }))
+    .filter(({ record }) => record?.schema);
+  const matching = collections.find(({ id, record }) =>
+    collectionKey(id) === expectedCollection || collectionKey(record.id) === expectedCollection);
+  // Legacy/fixture responses may have one unlabelled schema; a real,
+  // explicitly identified different collection is never a valid substitute.
+  const legacy = collections.length === 1 && !collections[0].record.id
+    && !/^[0-9a-f]{32}$/i.test(collectionKey(collections[0].id)) ? collections[0] : null;
+  const collectionRecord = (matching || legacy)?.record;
+  if (!collectionRecord) throw new Error(`SWAGKEYS ${source.label} collection schema did not match requested collection`);
+  const schema = collectionRecord.schema;
 
   const ids = {
     title: propertyId(schema, (definition) => definition.type === 'title'),
@@ -128,15 +152,24 @@ export function parseScheduleCollectionRows(collectionData, sourceKey) {
   };
   if (!ids.title) throw new Error(`SWAGKEYS ${source.label} collection is missing a title property`);
 
-  const blockIds = collectionData?.result?.reducerResults?.collection_group_results?.blockIds
-    || Object.keys(blocks);
+  const explicitIds = collectionData?.result?.reducerResults?.collection_group_results?.blockIds;
+  const blockIds = Array.isArray(explicitIds) ? explicitIds : Object.keys(blocks);
+  const hasExplicitIds = Array.isArray(explicitIds);
   const rows = [];
   for (const blockId of blockIds) {
     const block = unwrapNotionRecord(blocks[blockId]);
-    if (!block || block.alive === false) continue;
+    if (!block || block.alive === false || (block.type && block.type !== 'page')) continue;
+    const parent = collectionKey(block.parent_id);
+    if ((parent && parent !== expectedCollection) || (block.parent_table && block.parent_table !== 'collection')) continue;
+    // Without reducer membership, only an explicitly matching collection
+    // parent proves that a page belongs to the requested schedule.
+    if (!hasExplicitIds && parent !== expectedCollection) continue;
     const properties = block.properties || {};
     const product = clean(notionText(properties[ids.title]));
-    if (!product) continue;
+    if (!isScheduleProductRow({ product })) {
+      if (product) console.warn(`SWAGKEYS ${source.label}: ignored non-product row ${blockId}.`);
+      continue;
+    }
     const sale = ids.sale ? notionDateRange(properties[ids.sale]) : { start: '', end: '' };
     rows.push({
       id: blockId,
