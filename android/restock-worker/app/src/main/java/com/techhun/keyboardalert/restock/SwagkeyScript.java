@@ -141,7 +141,8 @@ final class SwagkeyScript {
               }
               // A product-level sale closure can coexist with selectable option
               // markup. Preserve the last snapshot until the sale state is verified.
-              if (productClosed()) {
+              if (typeof window.__RESTOCK_SWAGKEY_CHECK_SERIAL__ === 'number'
+                  && productClosed() && options.some(option => option.available)) {
                 send({ ok: false, error: 'SWAGKEY_PRODUCT_UNAVAILABLE_UNVERIFIED', title, pageUrl: location.href });
                 return 'UNVERIFIED';
               }

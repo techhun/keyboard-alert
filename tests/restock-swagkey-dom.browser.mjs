@@ -20,20 +20,21 @@ after(async () => { await browser?.close(); });
 
 // No network requests to a real shop: the browser receives only a local fixture.
 // Unlike the row mocks, Chromium itself evaluates selectors and DOM ancestry.
-async function parse(html, productUrl = url, capture = null) {
+async function parse(html, productUrl = url, capture = null, monitor = true) {
   const page = await browser.newPage();
   try {
     await page.route('**/*', route => route.request().isNavigationRequest() && route.request().url() === productUrl
       ? route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', headers: { 'content-security-policy': "default-src 'none'; base-uri 'none'; form-action 'none'" }, body: html })
       : route.abort());
     await page.goto(productUrl);
-    return await page.evaluate(({ code, capture }) => {
+    return await page.evaluate(({ code, capture, monitor }) => {
+      if (monitor) window.__RESTOCK_SWAGKEY_CHECK_SERIAL__ = 1;
       if (capture) window.__RESTOCK_SWAGKEY_CAPTURE__ = { pageUrl: location.href, idx: '1228', ...capture };
       let value;
       window.RestockBridge = { onResult: json => { value = JSON.parse(json); } };
       (0, eval)(code);
       return value;
-    }, { code: script, capture });
+    }, { code: script, capture, monitor });
   } finally {
     await page.close();
   }
@@ -295,4 +296,14 @@ test('captured 429 and 403 preserve inventory and trigger protection, not an opt
     assert.equal(result.retryAfter, '120');
     assert.equal(result.options, undefined);
   }
+});
+
+test('product-wide sold-out markup does not block all-sold-out options or interactive registration', async () => {
+  const closure = '<p>품절된 상품입니다</p>';
+  const soldOut = await parse(wrap(row('Grey / WK', false, null)) + closure);
+  assert.equal(soldOut.ok, true);
+  assert.equal(soldOut.options[0].available, false);
+  const manual = await parse(wrap(row('Grey / WK', true, 2)) + closure, url, null, false);
+  assert.equal(manual.ok, true);
+  assert.equal(manual.options[0].id, 'imweb:Grey / WK');
 });
