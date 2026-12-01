@@ -158,6 +158,8 @@ public class MonitorService extends Service {
     private int handledRateLimitNavigation = -1;
     private final Set<String> noContentStormProducts = new HashSet<>();
     private final Map<String, Long> lastPageResourceProfileAt = new HashMap<>();
+    private final Map<String, Long> lastSwagkeyShadowAt = new HashMap<>();
+    private final Map<String, String> lastSwagkeyShadowState = new HashMap<>();
     private int noContentStormFailures;
     private long noContentStormWindowStartedAt;
     private long noContentBackoffUntil;
@@ -286,6 +288,7 @@ public class MonitorService extends Service {
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
         SmartStorePageCapture.install(webView);
+        SwagkeyPageCapture.install(webView);
 
         webView.addJavascriptInterface(new RestockBridge(), "RestockBridge");
         webView.setWebViewClient(new WebViewClient() {
@@ -785,6 +788,7 @@ public class MonitorService extends Service {
                 currentProduct.put("title", result.optString("title"));
             }
 
+            if (SiteSupport.SWAGKEY_IMWEB.equals(currentSiteType())) recordSwagkeyShadow(result);
             if (!processSuccessfulSnapshot(currentProduct, result)) {
                 scheduleNextProduct();
                 return;
@@ -1229,6 +1233,24 @@ public class MonitorService extends Service {
     static boolean shouldLogPageResourceProfile(long now, long lastLogged) {
         return now >= 0L && (lastLogged <= 0L || now < lastLogged
             || now - lastLogged >= PAGE_RESOURCE_PROFILE_INTERVAL_MS);
+    }
+
+    private void recordSwagkeyShadow(JSONObject result) {
+        JSONObject shadow = result.optJSONObject("shadow");
+        if (shadow == null || currentProduct == null) return;
+        String id = currentProduct.optString("id", "");
+        String state = shadow.optString("state", "UNVERIFIED");
+        if (!Set.of("NO_CAPTURE", "PENDING", "CAPTURED", "UNVERIFIED", "LIMITED", "MATCH", "MISMATCH").contains(state)) return;
+        long now = System.currentTimeMillis();
+        if (state.equals(lastSwagkeyShadowState.get(id))
+            && !shouldLogPageResourceProfile(now, lastSwagkeyShadowAt.getOrDefault(id, 0L))) return;
+        lastSwagkeyShadowState.put(id, state);
+        lastSwagkeyShadowAt.put(id, now);
+        DiagnosticLog.add(this, "SWAGKEY_SHADOW_PROFILE", currentProduct,
+            "state=" + state + "; status=" + shadow.optInt("status", 0)
+                + "; rows=" + shadow.optInt("rows", 0)
+                + "; decodedBytes=" + shadow.optInt("bytes", 0)
+                + "; ms=" + shadow.optInt("ms", 0));
     }
 
     private void recordPageResourceProfile(JSONObject result) {

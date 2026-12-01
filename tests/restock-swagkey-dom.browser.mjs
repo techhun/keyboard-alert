@@ -20,19 +20,20 @@ after(async () => { await browser?.close(); });
 
 // No network requests to a real shop: the browser receives only a local fixture.
 // Unlike the row mocks, Chromium itself evaluates selectors and DOM ancestry.
-async function parse(html, productUrl = url) {
+async function parse(html, productUrl = url, capture = null) {
   const page = await browser.newPage();
   try {
     await page.route('**/*', route => route.request().isNavigationRequest() && route.request().url() === productUrl
       ? route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', headers: { 'content-security-policy': "default-src 'none'; base-uri 'none'; form-action 'none'" }, body: html })
       : route.abort());
     await page.goto(productUrl);
-    return await page.evaluate(code => {
+    return await page.evaluate(({ code, capture }) => {
+      if (capture) window.__RESTOCK_SWAGKEY_CAPTURE__ = { pageUrl: location.href, idx: '1228', ...capture };
       let value;
       window.RestockBridge = { onResult: json => { value = JSON.parse(json); } };
       (0, eval)(code);
       return value;
-    }, script);
+    }, { code: script, capture });
   } finally {
     await page.close();
   }
@@ -191,6 +192,8 @@ test('partial feasibility: missing rows, stock change and foreign IDs cannot pas
   assert.equal(foreign.ok, false);
 });
 
+// FULL_HTML must be an independently captured JS-rendered DOM snapshot, not
+// raw server HTML or a DOM reconstructed from the partial response.
 // Optional external evidence: captures must be from the same public product,
 // taken close together, with no cookies/headers/secrets saved in these files.
 // This does not issue requests to the shop. No data is committed by the test.
@@ -214,4 +217,71 @@ test('partial feasibility: paired live captures (offline)', { skip: !liveInputs.
   assert.deepEqual(actual, expected, 'option ID/name/availability/quantity mismatch');
   console.log(JSON.stringify({ options: actual.length, available: actual.filter(o => o[2]).length,
     fullHtmlBytes: Buffer.byteLength(full), partialJsonBytes: Buffer.byteLength(partialText) }));
+});
+
+test('shadow comparison never overrides DOM inventory', async () => {
+  const html = wrap(row('Grey / WK', true, 2));
+  const match = await parse(html, url, { state: 'CAPTURED', html, status: 200 });
+  assert.equal(match.shadow.state, 'MATCH');
+  const mismatch = await parse(html, url, { state: 'CAPTURED', html: wrap(row('Grey / WK', false, null)), status: 200 });
+  assert.equal(mismatch.shadow.state, 'MISMATCH');
+  assert.equal(mismatch.options[0].available, true);
+  assert.equal(mismatch.options[0].stockQuantity, 2);
+  const foreign = await parse(html, url, { idx: '9999', state: 'CAPTURED', html, status: 200 });
+  assert.equal(foreign.shadow.state, 'NO_CAPTURE');
+});
+
+test('explicit product closure with selectable options preserves previous inventory', async () => {
+  const result = await parse(wrap(row('Grey / WK', true, 2)) + '<p>판매 기간이 마감된 상품입니다</p>');
+  assert.equal(result.ok, false);
+  assert.equal(result.error, 'SWAGKEY_PRODUCT_UNAVAILABLE_UNVERIFIED');
+});
+
+test('empty option root with initial request pending must not fabricate a default option', async () => {
+  const result = await parse('<div id="prod_options"></div><button>구매하기</button>', url, { state: 'PENDING' });
+  assert.equal(result.ok, false);
+  assert.equal(result.error, 'STATE_UNKNOWN');
+});
+
+const captureSource = readFileSync(new URL(
+  '../android/restock-worker/app/src/main/java/com/techhun/keyboardalert/restock/SwagkeyPageCapture.java',
+  import.meta.url), 'utf8');
+const captureScript = captureSource.split('static final String SCRIPT = """')[1]
+  .split('""";')[0].replaceAll('\\\\', '\\');
+
+test('document-start hook observes the existing XHR and fetch only; no extra requests', async () => {
+  const page = await browser.newPage();
+  const api = 'https://www.swagkey.kr/shop/load_option.cm';
+  const body = 'type=prod&prod_idx=1228&selected_require_options=&__=fixture';
+  let posts = 0;
+  try {
+    await page.addInitScript(captureScript);
+    await page.route('**/*', route => {
+      if (route.request().isNavigationRequest() && route.request().url() === url)
+        return route.fulfill({ contentType: 'text/html', body: '<h1>fixture</h1>' });
+      if (route.request().url() === api && route.request().method() === 'POST') {
+        posts++;
+        return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ msg: 'SUCCESS', option_html: wrap(row('Grey / WK', true, 2)) }) });
+      }
+      return route.abort();
+    });
+    await page.goto(url);
+    await page.evaluate(async ({ api, body }) => {
+      const response = await fetch(api, { method: 'POST', body });
+      if ((await response.json()).msg !== 'SUCCESS') throw new Error('page response changed');
+    }, { api, body });
+    await page.waitForFunction(() => window.__RESTOCK_SWAGKEY_CAPTURE__?.state === 'CAPTURED');
+    assert.equal(await page.evaluate(() => window.__RESTOCK_SWAGKEY_CAPTURE__.serial), 1);
+    await page.evaluate(({ api, body }) => new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', api);
+      xhr.onload = () => xhr.status === 200 ? resolve() : reject(new Error('XHR failed'));
+      xhr.onerror = reject;
+      xhr.send(body);
+    }), { api, body });
+    await page.waitForFunction(() => window.__RESTOCK_SWAGKEY_CAPTURE__?.serial === 2 && window.__RESTOCK_SWAGKEY_CAPTURE__?.state === 'CAPTURED');
+    await page.evaluate(({ api, body }) => fetch(api, { method: 'POST', body: body.replace('prod_idx=1228', 'prod_idx=9999') }), { api, body });
+    assert.equal(await page.evaluate(() => window.__RESTOCK_SWAGKEY_CAPTURE__.serial), 2);
+    assert.equal(posts, 3);
+  } finally { await page.close(); }
 });
