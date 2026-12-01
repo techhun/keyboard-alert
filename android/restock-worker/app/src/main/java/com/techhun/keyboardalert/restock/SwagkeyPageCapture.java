@@ -3,7 +3,8 @@ package com.techhun.keyboardalert.restock;
 import android.webkit.WebView;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
-import java.util.Set;
+import java.util.Arrays;
+import java.util.HashSet;
 
 final class SwagkeyPageCapture {
     private SwagkeyPageCapture() {}
@@ -132,7 +133,7 @@ final class SwagkeyPageCapture {
         if (webView == null || !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return;
         try {
             WebViewCompat.addDocumentStartJavaScript(webView, SCRIPT,
-                Set.of("https://swagkey.kr", "https://www.swagkey.kr"));
+                new HashSet<>(Arrays.asList("https://swagkey.kr", "https://www.swagkey.kr")));
         } catch (RuntimeException ignored) { /* Existing DOM lookup remains available. */ }
     }
 }

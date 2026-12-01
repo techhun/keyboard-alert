@@ -72,6 +72,85 @@ public class MonitorService extends Service {
     private static final String KEY_BACKOFF_MS = "smartstore_backoff_ms";
     private static final String KEY_BACKOFF_LAST_RATE_LIMIT_AT = "smartstore_backoff_last_rate_limit_at";
     private static final String KEY_BACKOFF_DEFER_FIX_MIGRATED = "smartstore_backoff_defer_fix_migrated_v1";
+    private static final String KEY_SWAGKEY_BACKOFF_UNTIL = "swagkey_backoff_until";
+    private static final String KEY_SWAGKEY_BACKOFF_MS = "swagkey_backoff_ms";
+    private static final String KEY_SWAGKEY_LAST_LIMIT_AT = "swagkey_backoff_last_rate_limit_at";
+
+    static long retryAfterMillis(String value, long now) {
+        if (value == null || value.isBlank()) return 0L;
+        try {
+            String raw = value.trim();
+            if (raw.matches("[0-9]+")) {
+                return Math.multiplyExact(Long.parseLong(raw), 1000L);
+            }
+            long until = java.time.ZonedDateTime.parse(raw,
+                java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli();
+            return Math.max(0L, until - now);
+        } catch (RuntimeException ignored) {
+            return 0L;
+        }
+    }
+
+    static long extendSwagkeyRateLimit(Context context, int status, String retryAfter) {
+        var prefs = MonitorPrefs.prefs(context);
+        long now = System.currentTimeMillis();
+        long existing = prefs.getLong(KEY_SWAGKEY_BACKOFF_UNTIL, 0L);
+        long requested = retryAfterMillis(retryAfter, now);
+        long delay;
+        if (existing > now) {
+            delay = Math.max(existing - now, requested);
+        } else {
+            delay = Math.max(rateLimitDelayMillis(
+                prefs.getLong(KEY_SWAGKEY_BACKOFF_MS, 0L),
+                prefs.getLong(KEY_SWAGKEY_LAST_LIMIT_AT, 0L), now, status),
+                status == 403 ? 5 * 60_000L : 0L);
+            delay = Math.max(delay, requested);
+        }
+        // A valid Retry-After may exceed the normal exponential backoff cap.
+        delay = Math.min(delay, Long.MAX_VALUE - now);
+        long until = now + delay;
+        prefs.edit().putLong(KEY_SWAGKEY_BACKOFF_UNTIL, until)
+            .putLong(KEY_SWAGKEY_BACKOFF_MS, Math.max(delay,
+                existing > now ? prefs.getLong(KEY_SWAGKEY_BACKOFF_MS, 0L) : 0L))
+            .putLong(KEY_SWAGKEY_LAST_LIMIT_AT, now).apply();
+        return until;
+    }
+
+    static long remainingSwagkeyRateLimitMillis(Context context) {
+        return Math.max(0L, MonitorPrefs.prefs(context).getLong(KEY_SWAGKEY_BACKOFF_UNTIL, 0L)
+            - System.currentTimeMillis());
+    }
+
+    static boolean isSwagkeyDocumentLimit(boolean mainFrame, int status, String productUrl, String requestUrl) {
+        return mainFrame && (status == 429 || status == 403)
+            && SiteSupport.isSameProductPage(SiteSupport.SWAGKEY_IMWEB, productUrl, requestUrl);
+    }
+
+    static long siteRateDelay(String url, long smartStore, long swagkey) {
+        String site = SiteSupport.detect(url);
+        if (SiteSupport.NAVER_SMARTSTORE.equals(site)) return Math.max(0L, smartStore);
+        if (SiteSupport.SWAGKEY_IMWEB.equals(site)) return Math.max(0L, swagkey);
+        return 0L;
+    }
+
+    static int nextEligibleProductIndex(JSONArray products, int start, long smartStore, long swagkey) {
+        int count = products.length();
+        if (count == 0) return 0;
+        int best = Math.floorMod(start, count);
+        long bestDelay = Long.MAX_VALUE;
+        for (int i = 0; i < count; i++) {
+            int index = (Math.floorMod(start, count) + i) % count;
+            JSONObject product = products.optJSONObject(index);
+            if (product == null) continue;
+            long delay = siteRateDelay(product.optString("url", ""), smartStore, swagkey);
+            if (delay == 0L) return index;
+            if (delay < bestDelay) {
+                best = index;
+                bestDelay = delay;
+            }
+        }
+        return best;
+    }
 
     private static void migrateSmartStoreRateLimitState(Context context) {
         var prefs = MonitorPrefs.prefs(context);
@@ -156,6 +235,7 @@ public class MonitorService extends Service {
     private boolean pageHttpRateLimited;
     private int pageNavigationSerial;
     private int handledRateLimitNavigation = -1;
+    private long swagkeyCheckSerial;
     private final Set<String> noContentStormProducts = new HashSet<>();
     private final Map<String, Long> lastPageResourceProfileAt = new HashMap<>();
     private final Map<String, Long> lastSwagkeyShadowAt = new HashMap<>();
@@ -307,7 +387,8 @@ public class MonitorService extends Service {
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 if (stopping) return;
                 String siteType = currentSiteType();
-                if (SiteSupport.NAVER_SMARTSTORE.equals(siteType) && currentProduct != null
+                if ((SiteSupport.NAVER_SMARTSTORE.equals(siteType) || SiteSupport.SWAGKEY_IMWEB.equals(siteType))
+                    && currentProduct != null
                     && SiteSupport.isSameProductPage(siteType, currentProduct.optString("url", ""), url)) {
                     pageNavigationSerial++;
                     pageHttpRateLimited = false;
@@ -340,7 +421,33 @@ public class MonitorService extends Service {
             @Override
             public void onReceivedHttpError(WebView view, WebResourceRequest request,
                                             WebResourceResponse response) {
-                if (stopping || !isRelevantLoad(request)) return;
+                if (stopping || pausedForOptionLookup || currentProduct == null || request == null || response == null) return;
+                if (SiteSupport.SWAGKEY_IMWEB.equals(currentSiteType())
+                    && (mode == Mode.SWAGKEY || mode == Mode.BOOTSTRAP)
+                    && isSwagkeyDocumentLimit(request.isForMainFrame(), response.getStatusCode(),
+                        currentProduct.optString("url", ""), request.getUrl().toString())) {
+                    if (handledRateLimitNavigation == pageNavigationSerial) return;
+                    handledRateLimitNavigation = pageNavigationSerial;
+                    pageHttpRateLimited = true;
+                    if (mode == Mode.BOOTSTRAP && !bootstrapReady) {
+                        bootstrapReady = true;
+                        currentIndex = 0;
+                    }
+                    awaitingResult = false;
+                    handler.removeCallbacks(resultTimeout);
+                    cancelPendingChecks();
+                    view.stopLoading();
+                    String retryAfter = null;
+                    if (response.getResponseHeaders() != null) {
+                        for (Map.Entry<String, String> header : response.getResponseHeaders().entrySet()) {
+                            if ("Retry-After".equalsIgnoreCase(header.getKey())) retryAfter = header.getValue();
+                        }
+                    }
+                    applySwagkeyRateLimit(response.getStatusCode(), retryAfter);
+                    scheduleNextProduct();
+                    return;
+                }
+                if (!isRelevantLoad(request)) return;
                 DiagnosticLog.add(MonitorService.this, "PAGE_HTTP_ERROR", currentProduct,
                     (request.isForMainFrame() ? "document" : "script")
                         + " · HTTP " + response.getStatusCode());
@@ -400,7 +507,7 @@ public class MonitorService extends Service {
                     return;
                 }
 
-                if (pausedForOptionLookup || (pageHttpRateLimited && SiteSupport.NAVER_SMARTSTORE.equals(siteType))) return;
+                if (pausedForOptionLookup || pageHttpRateLimited) return;
                 if (mode == Mode.BOOTSTRAP && !bootstrapReady) {
                     bootstrapReady = true;
                     currentIndex = 0;
@@ -434,6 +541,14 @@ public class MonitorService extends Service {
             return;
         }
         currentProduct = first;
+        if (SiteSupport.SWAGKEY_IMWEB.equals(currentSiteType()) && remainingSwagkeyRateLimitMillis(this) > 0L) {
+            // Restarting the service must not bypass the SWAGKEY cooldown.
+            bootstrapReady = true;
+            currentIndex = 0;
+            mode = Mode.DIRECT;
+            scheduleNextCheck(500L);
+            return;
+        }
         mode = Mode.BOOTSTRAP;
         bootstrapReady = false;
         applySiteCacheMode();
@@ -491,6 +606,10 @@ public class MonitorService extends Service {
                 scheduleNextProduct();
                 return;
             }
+        }
+        if (SiteSupport.SWAGKEY_IMWEB.equals(siteType) && remainingSwagkeyRateLimitMillis(this) > 0L) {
+            scheduleNextProduct();
+            return;
         }
         if (!SiteSupport.isSupportedProductUrl(currentProduct.optString("url", ""))) {
             markCurrentFailure("지원하지 않는 상품 주소");
@@ -562,7 +681,11 @@ public class MonitorService extends Service {
     }
 
     private void runSwagkeyCheck() {
-        if (stopping || pausedForOptionLookup || mode != Mode.SWAGKEY || awaitingResult || currentProduct == null) return;
+        if (stopping || pausedForOptionLookup || mode != Mode.SWAGKEY || awaitingResult || currentProduct == null || pageHttpRateLimited) return;
+        if (remainingSwagkeyRateLimitMillis(this) > 0L) {
+            scheduleNextProduct();
+            return;
+        }
         JSONObject latest = ProductStore.find(this, currentProduct.optString("id"));
         if (latest == null || !latest.optBoolean("enabled", false)) {
             scheduleNextProduct();
@@ -582,7 +705,8 @@ public class MonitorService extends Service {
         awaitingResult = true;
         handler.removeCallbacks(resultTimeout);
         handler.postDelayed(resultTimeout, RESULT_TIMEOUT_MS);
-        webView.evaluateJavascript(SwagkeyScript.SCRIPT, ignored -> {});
+        long serial = ++swagkeyCheckSerial;
+        webView.evaluateJavascript("window.__RESTOCK_SWAGKEY_CHECK_SERIAL__ = " + serial + ";\n" + SwagkeyScript.SCRIPT, ignored -> {});
     }
 
     private class RestockBridge {
@@ -605,11 +729,13 @@ public class MonitorService extends Service {
     }
 
     private void handleInventoryResult(String json) {
-        if (stopping || pausedForOptionLookup || currentProduct == null
-            || (pageHttpRateLimited && SiteSupport.NAVER_SMARTSTORE.equals(currentSiteType()))) return;
+        if (stopping || pausedForOptionLookup || currentProduct == null || pageHttpRateLimited) return;
 
         try {
             JSONObject result = new JSONObject(json);
+            if (SiteSupport.SWAGKEY_IMWEB.equals(currentSiteType())
+                && (mode != Mode.SWAGKEY || !awaitingResult
+                    || result.optLong("checkSerial", -1L) != swagkeyCheckSerial)) return;
             if (!isResultForCurrentProduct(result)) {
                 if (shouldFailBrokenSmartStorePage(
                     currentSiteType(), mode == Mode.DISCOVERY, awaitingResult,
@@ -743,6 +869,15 @@ public class MonitorService extends Service {
                     return;
                 }
 
+                if (SiteSupport.SWAGKEY_IMWEB.equals(currentSiteType())
+                    && ("RATE_LIMITED".equals(error) || status == 429 || status == 403)) {
+                    pageHttpRateLimited = true;
+                    cancelPendingChecks();
+                    webView.stopLoading();
+                    applySwagkeyRateLimit(status == 403 ? 403 : 429, result.optString("retryAfter", ""));
+                    scheduleNextProduct();
+                    return;
+                }
                 if ("RATE_LIMITED".equals(error) || status == 429) {
                     applyRateLimitBackoff(status);
                     scheduleNextProduct();
@@ -1106,6 +1241,13 @@ public class MonitorService extends Service {
             && windowAgeMillis <= NO_CONTENT_STORM_WINDOW_MS;
     }
 
+    private void applySwagkeyRateLimit(int status, String retryAfter) {
+        long until = extendSwagkeyRateLimit(this, status, retryAfter);
+        long seconds = Math.max(1L, (until - System.currentTimeMillis()) / 1000L);
+        markCurrentFailure("SWAGKEYS HTTP " + status + " · " + seconds + "초 보호 대기", "RATE_LIMIT");
+        updateOngoingNotification("SWAGKEYS 요청 제한 · 다른 상품은 계속 확인해요");
+    }
+
     private void applyRateLimitBackoff(int status) {
         backoffUntil = extendSmartStoreRateLimit(this, status);
         rateLimitBackoffMs = MonitorPrefs.prefs(this).getLong(KEY_BACKOFF_MS, INITIAL_RATE_LIMIT_BACKOFF_MS);
@@ -1184,26 +1326,18 @@ public class MonitorService extends Service {
             stopSelf();
             return;
         }
-        currentIndex = (currentIndex + 1) % products.length();
         long backoff = Math.max(0L, backoffUntil - System.currentTimeMillis());
-        if (backoff > 0L) {
-            for (int i = 0; i < products.length(); i++) {
-                JSONObject candidate = products.optJSONObject(currentIndex);
-                if (candidate != null && SiteSupport.SWAGKEY_IMWEB.equals(
-                    SiteSupport.detect(candidate.optString("url", "")))) break;
-                currentIndex = (currentIndex + 1) % products.length();
-            }
-        }
+        long swagkeyBackoff = remainingSwagkeyRateLimitMillis(this);
+        currentIndex = nextEligibleProductIndex(products, currentIndex + 1, backoff, swagkeyBackoff);
         mode = Mode.DIRECT;
         long spacing = productSpacingMillis(
             MonitorPrefs.intervalSeconds(this),
             products.length()
         );
         JSONObject next = products.optJSONObject(currentIndex);
-        boolean smartStoreNext = next != null && SiteSupport.NAVER_SMARTSTORE.equals(
-            SiteSupport.detect(next.optString("url", "")));
+        long siteDelay = next == null ? 0L : siteRateDelay(next.optString("url", ""), backoff, swagkeyBackoff);
         cancelModeCallbacks();
-        scheduleNextCheck(smartStoreNext ? Math.max(spacing, backoff) : spacing);
+        scheduleNextCheck(Math.max(spacing, siteDelay));
     }
 
     static boolean shouldFailBrokenSmartStorePage(
@@ -1240,7 +1374,9 @@ public class MonitorService extends Service {
         if (shadow == null || currentProduct == null) return;
         String id = currentProduct.optString("id", "");
         String state = shadow.optString("state", "UNVERIFIED");
-        if (!Set.of("NO_CAPTURE", "PENDING", "CAPTURED", "UNVERIFIED", "LIMITED", "MATCH", "MISMATCH").contains(state)) return;
+        if (!("NO_CAPTURE".equals(state) || "PENDING".equals(state) || "CAPTURED".equals(state)
+            || "UNVERIFIED".equals(state) || "LIMITED".equals(state) || "MATCH".equals(state)
+            || "MISMATCH".equals(state))) return;
         long now = System.currentTimeMillis();
         if (state.equals(lastSwagkeyShadowState.get(id))
             && !shouldLogPageResourceProfile(now, lastSwagkeyShadowAt.getOrDefault(id, 0L))) return;

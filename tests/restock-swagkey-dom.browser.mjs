@@ -285,3 +285,14 @@ test('document-start hook observes the existing XHR and fetch only; no extra req
     assert.equal(posts, 3);
   } finally { await page.close(); }
 });
+
+test('captured 429 and 403 preserve inventory and trigger protection, not an option result', async () => {
+  for (const status of [429, 403]) {
+    const result = await parse(wrap(row('Grey / WK', true, 2)), url, { state: 'LIMITED', status, retryAfter: '120' });
+    assert.equal(result.ok, false);
+    assert.equal(result.error, 'RATE_LIMITED');
+    assert.equal(result.status, status);
+    assert.equal(result.retryAfter, '120');
+    assert.equal(result.options, undefined);
+  }
+});

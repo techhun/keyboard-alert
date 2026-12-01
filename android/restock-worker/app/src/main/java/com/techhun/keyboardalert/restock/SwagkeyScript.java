@@ -5,7 +5,8 @@ final class SwagkeyScript {
 
     static final String SCRIPT = """
         (() => {
-          const send = (value) => window.RestockBridge.onResult(JSON.stringify(value));
+          const send = (value) => window.RestockBridge.onResult(JSON.stringify({ ...value,
+            checkSerial: window.__RESTOCK_SWAGKEY_CHECK_SERIAL__ }));
           try {
             const host = (location.hostname || '').toLowerCase();
             if (host !== 'swagkey.kr' && host !== 'www.swagkey.kr') {
@@ -83,6 +84,14 @@ final class SwagkeyScript {
               return options;
             };
             const capture = window.__RESTOCK_SWAGKEY_CAPTURE__;
+            const urlIdx = new URLSearchParams(location.search || '').get('idx')
+              || (location.pathname.match(/\\/shop_view\\/(\\d+)/) || [])[1] || '';
+            if (capture && capture.pageUrl === location.href && capture.idx === urlIdx
+                && capture.state === 'LIMITED' && [429, 403].includes(capture.status)) {
+              send({ ok: false, error: 'RATE_LIMITED', status: capture.status,
+                retryAfter: capture.retryAfter, pageUrl: location.href });
+              return 'RATE_LIMITED';
+            }
             const productClosed = () => /품절된\\s*상품입니다|판매\\s*기간이\\s*마감된\\s*상품입니다/.test(textOf(document.body));
             const compareCapture = (options, urlIdx) => {
               const shadow = { state: 'NO_CAPTURE' };
@@ -118,8 +127,7 @@ final class SwagkeyScript {
               // Product option pages can have unavailable combinations which do
               // not include a server option ID. A stable label-derived ID keeps
               // selections unchanged when a sold-out option becomes available.
-              const urlIdx = new URLSearchParams(location.search || '').get('idx')
-                || (location.pathname.match(/\\/shop_view\\/(\\d+)/) || [])[1] || '';
+
               if (!/^\\d+$/.test(urlIdx) || rows.length > 200) {
                 send({ ok: false, error: 'SWAGKEY_OPTION_DATA_UNVERIFIED', title,
                   pageUrl: location.href });
