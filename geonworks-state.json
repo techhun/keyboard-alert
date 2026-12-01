@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-01T01:21:45.041Z",
+  "updatedAt": "2026-12-01T01:30:43.480Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -50,7 +50,7 @@
       "type": "Keyboard",
       "manufacturer": "Vida",
       "status": "판매 중 / GB on sale",
-      "update": "2026. 11. 26",
+      "update": "2026. 12. 1",
       "note": "—"
     },
     {
@@ -814,6 +814,7 @@
     "b381d3a181d96f20c686ff74": "2026-12-01T01:21:39.027Z",
     "c3ef7ac498c27d61bb19eb3a": "2026-12-01T01:21:41.312Z",
     "e86b6c0a290de300a8076f5f": "2026-12-01T01:21:43.069Z",
-    "e355b6e5f487f1d428b2f785": "2026-12-01T01:21:45.041Z"
+    "e355b6e5f487f1d428b2f785": "2026-12-01T01:21:45.041Z",
+    "fdbe0296c989b76e966989ca": "2026-12-01T01:30:43.479Z"
   }
 }
