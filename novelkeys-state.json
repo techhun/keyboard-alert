@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-01T11:40:55.614Z",
+  "updatedAt": "2026-12-01T17:01:23.474Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -167,7 +167,7 @@
     {
       "category": "Keycap",
       "product": "GMK CYL Beige Boogaloo",
-      "status": "Open for orders",
+      "status": "Order placed.",
       "eta": "TBD",
       "url": "https://novelkeys.com/products/gmk-cyl-beige-boogaloo"
     },
@@ -426,6 +426,7 @@
     "47c99c96fef4ef24d1cf6809": "2026-11-30T14:01:25.074Z",
     "70d15f69712a971ee7792e9c": "2026-11-30T14:01:26.037Z",
     "0f7233c67cca1611bd23b2ca": "2026-11-30T14:31:30.787Z",
-    "d94acc7a1ee7e899ff490ce3": "2026-11-30T14:41:06.328Z"
+    "d94acc7a1ee7e899ff490ce3": "2026-11-30T14:41:06.328Z",
+    "be8235b1843827a03a1445f6": "2026-12-01T17:01:23.473Z"
   }
 }
