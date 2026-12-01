@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-01T06:10:37.486Z",
+  "updatedAt": "2026-12-01T07:20:33.243Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -390,8 +390,8 @@
       "type": "Keyboard",
       "manufacturer": "SENSY",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 12",
-      "note": "—"
+      "update": "2026. 12. 1",
+      "note": "제작자(Sensy)가 공장에서 검수 중 / The manufacturer (Sensy) is carrying out an inspection at the factory"
     },
     {
       "product": "DCS Soju",
@@ -480,7 +480,7 @@
       "type": "Desk mat",
       "manufacturer": "GEONWORKS",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 26",
+      "update": "2026. 12. 1",
       "note": "—"
     },
     {
@@ -845,6 +845,8 @@
     "53a4acbeb0fc2a2bc7795139": "2026-12-01T06:10:37.068Z",
     "652d2adbeaea8778d0c06d83": "2026-12-01T06:10:37.226Z",
     "1469b337ee5fe834b42f5cae": "2026-12-01T06:10:37.375Z",
-    "c9320adb315d1d854785e817": "2026-12-01T06:10:37.485Z"
+    "c9320adb315d1d854785e817": "2026-12-01T06:10:37.485Z",
+    "f5b45e78f06db83d26414550": "2026-12-01T07:20:33.019Z",
+    "028a5ab493d249790ea40b7e": "2026-12-01T07:20:33.242Z"
   }
 }

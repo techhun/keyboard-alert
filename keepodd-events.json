@@ -1,23 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T06:10:37.486Z",
+  "updatedAt": "2026-12-01T07:20:33.243Z",
   "events": [
-    {
-      "id": "5d23bcde2a6021ba714823458b11a9c3",
-      "source": "GEONWORKS",
-      "name": "GMK CYL Blanks",
-      "eventType": "status_changed",
-      "before": "제작 중 / In progress",
-      "after": "판매 중 / GB on sale",
-      "occurredAt": "2026-10-29T01:20:34.026Z",
-      "categoryHint": "키캡",
-      "maker": "GMK",
-      "saleStart": "2026-10-20",
-      "eta": "2027-03-31",
-      "status": "판매 중 / GB on sale",
-      "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-blanks-%ED%82%A4%EC%BA%A1/742/category/47/display/1/",
-      "sourceUrlType": "product"
-    },
     {
       "id": "cdadbaaf40bcd13badd372aef5be28a8",
       "source": "GEONWORKS",
@@ -8082,6 +8066,22 @@
       "saleStart": "2026-12-01",
       "eta": "2027-06-30",
       "status": "판매 중 / GB on sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "fbb14f9d82b436a358128a1b6ee4a76b",
+      "source": "GEONWORKS",
+      "name": "Seal 80 DCS DOLCH SPECIAL EDITION",
+      "eventType": "note_changed",
+      "after": "제작자(Sensy)가 공장에서 검수 중 / The manufacturer (Sensy) is carrying out an inspection at the factory",
+      "occurredAt": "2026-12-01T07:20:33.243Z",
+      "categoryHint": "키보드",
+      "maker": "SENSY",
+      "saleStart": "2026-07-22",
+      "eta": "2027-03-31",
+      "status": "제작 중 / In progress",
+      "note": "제작자(Sensy)가 공장에서 검수 중 / The manufacturer (Sensy) is carrying out an inspection at the factory",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
