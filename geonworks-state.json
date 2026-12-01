@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-01T01:30:43.480Z",
+  "updatedAt": "2026-12-01T01:50:35.365Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -170,7 +170,7 @@
       "type": "Keyboard",
       "manufacturer": "Atelier",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 24",
+      "update": "2026. 12. 1",
       "note": "PVD 제품 제외 생산 완료."
     },
     {
@@ -239,8 +239,8 @@
       "eta": "2026. 12. 31",
       "type": "Keyboard",
       "manufacturer": "Grit",
-      "status": "제작 중 / In progress",
-      "update": "2026.11.26",
+      "status": "통관 중 / In Customs Clearance",
+      "update": "2026.12.01",
       "note": "배대지에서 지온웍스로 출발. / Departure from Baedaji to Geonworks."
     },
     {
@@ -815,6 +815,8 @@
     "c3ef7ac498c27d61bb19eb3a": "2026-12-01T01:21:41.312Z",
     "e86b6c0a290de300a8076f5f": "2026-12-01T01:21:43.069Z",
     "e355b6e5f487f1d428b2f785": "2026-12-01T01:21:45.041Z",
-    "fdbe0296c989b76e966989ca": "2026-12-01T01:30:43.479Z"
+    "fdbe0296c989b76e966989ca": "2026-12-01T01:30:43.479Z",
+    "b4aea553d3cf230411e8e7be": "2026-12-01T01:50:35.140Z",
+    "bb24ff6c3bfe4374e3167f93": "2026-12-01T01:50:35.365Z"
   }
 }

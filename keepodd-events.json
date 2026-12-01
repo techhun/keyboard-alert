@@ -1,23 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T01:21:45.041Z",
+  "updatedAt": "2026-12-01T01:50:35.365Z",
   "events": [
-    {
-      "id": "020bbd53101ff4297b9ff66b36f4f1a7",
-      "source": "GEONWORKS",
-      "name": "GMK CYL Blanks",
-      "eventType": "status_changed",
-      "before": "판매 중 / GB on sale",
-      "after": "제작 중 / In progress",
-      "occurredAt": "2026-10-29T00:00:51.088Z",
-      "categoryHint": "키캡",
-      "maker": "GMK",
-      "saleStart": "2026-10-20",
-      "eta": "2027-03-31",
-      "status": "제작 중 / In progress",
-      "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-blanks-%ED%82%A4%EC%BA%A1/742/category/47/display/1/",
-      "sourceUrlType": "product"
-    },
     {
       "id": "4e2941b8f030144ff798b1d0ba863ae2",
       "source": "GEONWORKS",
@@ -8089,6 +8073,23 @@
       "status": "판매 중 / GB on sale",
       "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-dcs-nights-%ED%82%A4%EC%BA%A1/766/category/47/display/1/",
       "sourceUrlType": "product"
+    },
+    {
+      "id": "7463be6b065f8c727ac184597ba00a6d",
+      "source": "GEONWORKS",
+      "name": "Grit Jahre 65",
+      "eventType": "status_changed",
+      "before": "제작 중 / In progress",
+      "after": "통관 중 / In Customs Clearance",
+      "occurredAt": "2026-12-01T01:50:35.365Z",
+      "categoryHint": "키보드",
+      "maker": "Grit",
+      "saleStart": "2026-05-01",
+      "eta": "2026-12-31",
+      "status": "통관 중 / In Customs Clearance",
+      "note": "배대지에서 지온웍스로 출발. / Departure from Baedaji to Geonworks.",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
     }
   ]
 }
