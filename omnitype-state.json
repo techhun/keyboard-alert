@@ -1,11 +1,11 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-11-30T06:11:00.805Z",
+  "updatedAt": "2026-12-01T06:01:26.080Z",
   "rows": [
     {
       "product": "PBTfans G3",
-      "overview": "These are estimated to arrive to us Q4 2026. | Production completion estimate is November.",
+      "overview": "These are in transit to us and expected to arrive early-mid December. Order fulfillment will begin upon arrival.",
       "components": [],
       "sourceUrl": "https://omnitype.com/pages/product-updates"
     },
@@ -27,7 +27,7 @@
     },
     {
       "product": "Float 65",
-      "overview": "New housing samples that arrived in October were heavily damaged from shipping without sufficient protection. This prevented us from evaluating or testing the housings from the new manu so we have to get another round. Manu has produced and shipped new samples and we are awaiting their arrival (anticipating early December).",
+      "overview": "New housing samples that arrived in October were heavily damaged from shipping without sufficient protection. This prevented us from evaluating or testing the housings from the new manu so we have to get another round. New samples have been produced and are shipping to us tomorrow, Nov. 18th.",
       "components": [
         "PCBs - ready",
         "Plates - ready",
@@ -73,6 +73,8 @@
     }
   ],
   "sentChanges": {
-    "92ddc7680619cd0f4ff3fc24": "2026-11-25T18:31:40.726Z"
+    "92ddc7680619cd0f4ff3fc24": "2026-11-25T18:31:40.726Z",
+    "cde6ffc5e5457b9884d3f3a3": "2026-12-01T06:01:25.745Z",
+    "0ec59791ca7fdc3a091e84e3": "2026-12-01T06:01:26.080Z"
   }
 }
