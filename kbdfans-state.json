@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T01:31:11.145Z",
+  "updatedAt": "2026-12-02T01:41:07.099Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -204,13 +204,13 @@
     {
       "category": "GMK",
       "product": "GMK CYL Beige Boogaloo",
-      "status": "Group buy",
+      "status": "In production",
       "eta": "Q2 2027",
-      "progress": 50,
-      "summary": "",
-      "latestUpdateDate": "",
-      "latestUpdateTitle": "",
-      "latestUpdateBody": ""
+      "progress": 80,
+      "summary": "in production",
+      "latestUpdateDate": "2026-12-02",
+      "latestUpdateTitle": "Project update",
+      "latestUpdateBody": "in production"
     },
     {
       "category": "GMK",
@@ -381,11 +381,11 @@
       "category": "GMK",
       "product": "GMK CYL Shellshocked",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest Check Stage",
       "latestUpdateDate": "2026-06-26",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest Check Stage"
     },
     {
@@ -393,65 +393,65 @@
       "product": "GMK CYL Evil Lime",
       "status": "In production",
       "eta": "Q2 2027",
-      "progress": 50,
+      "progress": 80,
       "summary": "in prodcution",
       "latestUpdateDate": "2026-06-26",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "in prodcution"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Forbidden",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest Check Stage",
       "latestUpdateDate": "2026-06-22",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest Check Stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Lovesick",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest Check Stage",
       "latestUpdateDate": "2026-06-22",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest Check Stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Cyberwell",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest Check Stage",
       "latestUpdateDate": "2026-06-22",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest Check Stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL City Pop Neue",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest Check Stage",
       "latestUpdateDate": "2026-06-22",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest Check Stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Dino Jungle",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest Check Stage",
       "latestUpdateDate": "2026-06-22",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest Check Stage"
     },
     {
@@ -462,96 +462,96 @@
       "progress": 0,
       "summary": "Interest Check Stage",
       "latestUpdateDate": "2026-05-21",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest Check Stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Black Cherry",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest Check Stage",
       "latestUpdateDate": "2026-01-13",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest Check Stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Singularity",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
-      "summary": "In the IC, please pay attention to the official applet: KBDfans keyboard fans",
+      "eta": "Interest Check",
+      "progress": 20,
+      "summary": "interest check stage",
       "latestUpdateDate": "2026-01-13",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "In the IC, please pay attention to the official applet: KBDfans keyboard fans"
+      "latestUpdateTitle": "Project updates",
+      "latestUpdateBody": "interest check stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Nightowl",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
-      "summary": "In the IC, please pay attention to the official applet: KBDfans keyboard fans",
+      "eta": "Interest Check",
+      "progress": 20,
+      "summary": "interest check stage",
       "latestUpdateDate": "2026-01-13",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "In the IC, please pay attention to the official applet: KBDfans keyboard fans"
+      "latestUpdateTitle": "Project updates",
+      "latestUpdateBody": "interest check stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Kitty",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
-      "summary": "In the IC, please pay attention to the official applet: KBDfans keyboard fans",
+      "eta": "Interest Check",
+      "progress": 20,
+      "summary": "interest check stage",
       "latestUpdateDate": "2026-01-13",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "In the IC, please pay attention to the official applet: KBDfans keyboard fans"
+      "latestUpdateTitle": "Project updates",
+      "latestUpdateBody": "interest check stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Ramu Fan",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
-      "summary": "Interest Survey Stage",
+      "eta": "Interest Check",
+      "progress": 20,
+      "summary": "Interest check stage",
       "latestUpdateDate": "2026-01-13",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "Interest Survey Stage"
+      "latestUpdateTitle": "Project progress",
+      "latestUpdateBody": "Interest check stage"
     },
     {
       "category": "GMK",
       "product": "GMK Momo Yume (もも ゆめ)",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
-      "summary": "Interest Survey Stage",
+      "eta": "Interest Check",
+      "progress": 20,
+      "summary": "Interest check stage",
       "latestUpdateDate": "2026-01-13",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "Interest Survey Stage"
+      "latestUpdateTitle": "Graphite updates",
+      "latestUpdateBody": "Interest check stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Highlight",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
-      "summary": "Interest Survey Stage",
+      "eta": "Interest Check",
+      "progress": 20,
+      "summary": "Interest check stage",
       "latestUpdateDate": "2026-01-13",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "Interest Survey Stage"
+      "latestUpdateTitle": "Project updates",
+      "latestUpdateBody": "Interest check stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Modo and Modo Light",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
-      "summary": "Interest Survey Stage",
+      "eta": "Interest Check",
+      "progress": 20,
+      "summary": "Interest check stage",
       "latestUpdateDate": "2026-01-13",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "Interest Survey Stage"
+      "latestUpdateTitle": "Graphite updates",
+      "latestUpdateBody": "Interest check stage"
     },
     {
       "category": "GMK",
@@ -559,10 +559,10 @@
       "status": "Interest Check",
       "eta": "In progress",
       "progress": 0,
-      "summary": "Interest Survey Stage",
+      "summary": "Interest check stage",
       "latestUpdateDate": "2026-01-13",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "Interest Survey Stage"
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "Interest check stage"
     },
     {
       "category": "GMK",
@@ -570,10 +570,10 @@
       "status": "Interest Check",
       "eta": "In progress",
       "progress": 0,
-      "summary": "Interest Survey Stage",
+      "summary": "Interest check stage",
       "latestUpdateDate": "2026-01-13",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "Interest Survey Stage"
+      "latestUpdateTitle": "Project updates",
+      "latestUpdateBody": "Interest check stage"
     },
     {
       "category": "KEYCAPS",
@@ -662,6 +662,25 @@
     "73a889d26c63e8be2cb8df06": "2026-12-02T01:31:10.394Z",
     "59fa8b636df92a8f73450375": "2026-12-02T01:31:10.696Z",
     "785dfe47b31fe8685ecf8043": "2026-12-02T01:31:10.969Z",
-    "f127f9430c4e3020165d3377": "2026-12-02T01:31:11.145Z"
+    "f127f9430c4e3020165d3377": "2026-12-02T01:31:11.145Z",
+    "d187933e249ab817a13423f1": "2026-12-02T01:41:01.309Z",
+    "21677f373adba2f6100714c5": "2026-12-02T01:41:01.671Z",
+    "db61ac4740d3ba65434eb8fa": "2026-12-02T01:41:01.915Z",
+    "f514a111b234ef903668de9e": "2026-12-02T01:41:02.174Z",
+    "abe478e998e9df2c06d4426a": "2026-12-02T01:41:02.352Z",
+    "0dbe432a7d02d5c3ffc25a3e": "2026-12-02T01:41:02.583Z",
+    "a0e0b06e7cd8b5c8338de36b": "2026-12-02T01:41:02.821Z",
+    "d44d0f5dc05d3c9226d8f576": "2026-12-02T01:41:03.387Z",
+    "088e2c46cf2d93542d7ce06e": "2026-12-02T01:41:03.593Z",
+    "90534a523e23bdcda968a6fa": "2026-12-02T01:41:04.087Z",
+    "661b90ba04422af5c6370ddf": "2026-12-02T01:41:04.314Z",
+    "8fcdf260b45f2d2eb2da01f8": "2026-12-02T01:41:04.513Z",
+    "78ec4dd37c85355089c2299a": "2026-12-02T01:41:04.712Z",
+    "35860aa3737dbe07a824b183": "2026-12-02T01:41:04.918Z",
+    "71654112570efbd6db21710d": "2026-12-02T01:41:05.503Z",
+    "47fbf33750c1ca7041c0730e": "2026-12-02T01:41:06.108Z",
+    "df8a46622e1b7510dc79e748": "2026-12-02T01:41:06.309Z",
+    "867aeee3087b5aaf3145b00a": "2026-12-02T01:41:06.903Z",
+    "510695596d79a08affb2ea9b": "2026-12-02T01:41:07.098Z"
   }
 }
