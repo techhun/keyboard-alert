@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T01:41:07.099Z",
+  "updatedAt": "2026-12-02T01:51:20.567Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -217,11 +217,11 @@
       "product": "GMK Red Devils",
       "status": "In production",
       "eta": "Q1 2027",
-      "progress": 75,
-      "summary": "",
-      "latestUpdateDate": "",
-      "latestUpdateTitle": "",
-      "latestUpdateBody": ""
+      "progress": 80,
+      "summary": "in production",
+      "latestUpdateDate": "2026-12-02",
+      "latestUpdateTitle": "Project update",
+      "latestUpdateBody": "in production"
     },
     {
       "category": "GMK",
@@ -237,13 +237,13 @@
     {
       "category": "GMK",
       "product": "GMK CYL Rainy Day R3",
-      "status": "Group buy",
+      "status": "In production",
       "eta": "Q1 2027",
-      "progress": 50,
-      "summary": "",
-      "latestUpdateDate": "",
-      "latestUpdateTitle": "",
-      "latestUpdateBody": ""
+      "progress": 80,
+      "summary": "in production",
+      "latestUpdateDate": "2026-12-02",
+      "latestUpdateTitle": "Project updates",
+      "latestUpdateBody": "in production"
     },
     {
       "category": "GMK",
@@ -557,19 +557,19 @@
       "category": "GMK",
       "product": "GMK CYL Monokai Light",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest check stage",
       "latestUpdateDate": "2026-01-13",
-      "latestUpdateTitle": "Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest check stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Cleopatra",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest check stage",
       "latestUpdateDate": "2026-01-13",
       "latestUpdateTitle": "Project updates",
@@ -681,6 +681,10 @@
     "47fbf33750c1ca7041c0730e": "2026-12-02T01:41:06.108Z",
     "df8a46622e1b7510dc79e748": "2026-12-02T01:41:06.309Z",
     "867aeee3087b5aaf3145b00a": "2026-12-02T01:41:06.903Z",
-    "510695596d79a08affb2ea9b": "2026-12-02T01:41:07.098Z"
+    "510695596d79a08affb2ea9b": "2026-12-02T01:41:07.098Z",
+    "c5900e118c613785e87c999f": "2026-12-02T01:51:20.010Z",
+    "718cc2785a7cd3ff0000c318": "2026-12-02T01:51:20.222Z",
+    "3537ffa6f96fd903ebfde574": "2026-12-02T01:51:20.419Z",
+    "d601bc7ca2a7162d3ca126d3": "2026-12-02T01:51:20.566Z"
   }
 }
