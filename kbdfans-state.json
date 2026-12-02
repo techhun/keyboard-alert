@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T00:51:09.816Z",
+  "updatedAt": "2026-12-02T01:11:06.319Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -79,28 +79,6 @@
       "latestUpdateDate": "2026-11-20",
       "latestUpdateTitle": "Project update",
       "latestUpdateBody": "Producing..."
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "TOFU60 3.0",
-      "status": "In production",
-      "eta": "Q4 2026",
-      "progress": 95,
-      "summary": "In-stock sales, with some items available for pre-order",
-      "latestUpdateDate": "2026-11-20",
-      "latestUpdateTitle": "Project update",
-      "latestUpdateBody": "In-stock sales, with some items available for pre-order"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "TOFU65 3.0",
-      "status": "In production",
-      "eta": "Q4 2026",
-      "progress": 95,
-      "summary": "In-stock sales, with some items available for pre-order",
-      "latestUpdateDate": "2026-11-20",
-      "latestUpdateTitle": "Project update",
-      "latestUpdateBody": "In-stock sales, with some items available for pre-order"
     },
     {
       "category": "KEYBOARDS",
@@ -687,6 +665,8 @@
     "e7998219ed20ccee9eb3fac0": "2026-12-02T00:51:07.793Z",
     "5d368041c9ab434fac657fcf": "2026-12-02T00:51:08.368Z",
     "3bfaeb8e80ce3e58029721c6": "2026-12-02T00:51:08.615Z",
-    "dabdd487300e07269b7b9aab": "2026-12-02T00:51:09.816Z"
+    "dabdd487300e07269b7b9aab": "2026-12-02T00:51:09.816Z",
+    "9a430ffd703f9cb1fc0b96ed": "2026-12-02T01:11:06.036Z",
+    "8979a2a6fc36525a30189461": "2026-12-02T01:11:06.319Z"
   }
 }
