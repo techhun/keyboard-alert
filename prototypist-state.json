@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-01T03:40:54.234Z",
+  "updatedAt": "2026-12-02T14:51:11.224Z",
   "rows": [
     {
       "sourceId": "keyboard",
@@ -448,16 +448,6 @@
       "sourceLabel": "Keyboard",
       "sourceEmoji": "⌨️",
       "sourceUrl": "https://prototypist.notion.site/57d8169dada041f6b52b1d091e3e2c97?v=449c85bd9a29455fa8d1330e23680c5a",
-      "itemUrl": "https://prototypist.notion.site/AK75-31804233415480a9aeddd19fd33c3d94",
-      "product": "AK75",
-      "status": "In Quality Control",
-      "expectedShipping": "Q2 2026"
-    },
-    {
-      "sourceId": "keyboard",
-      "sourceLabel": "Keyboard",
-      "sourceEmoji": "⌨️",
-      "sourceUrl": "https://prototypist.notion.site/57d8169dada041f6b52b1d091e3e2c97?v=449c85bd9a29455fa8d1330e23680c5a",
       "itemUrl": "https://prototypist.notion.site/Motif-65-1a1042334154801faa31d350a8b28193",
       "product": "Motif 65",
       "status": "In Quality Control",
@@ -482,6 +472,16 @@
       "product": "Neson NoryTek70",
       "status": "Shipping to Customers",
       "expectedShipping": "Q4 2026"
+    },
+    {
+      "sourceId": "keyboard",
+      "sourceLabel": "Keyboard",
+      "sourceEmoji": "⌨️",
+      "sourceUrl": "https://prototypist.notion.site/57d8169dada041f6b52b1d091e3e2c97?v=449c85bd9a29455fa8d1330e23680c5a",
+      "itemUrl": "https://prototypist.notion.site/AK75-31804233415480a9aeddd19fd33c3d94",
+      "product": "AK75",
+      "status": "Shipping to Customers",
+      "expectedShipping": "Q2 2026"
     },
     {
       "sourceId": "keyboard",
