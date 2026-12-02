@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-01T06:01:26.080Z",
+  "updatedAt": "2026-12-02T15:51:28.962Z",
   "rows": [
     {
       "product": "PBTfans G3",
@@ -27,7 +27,7 @@
     },
     {
       "product": "Float 65",
-      "overview": "New housing samples that arrived in October were heavily damaged from shipping without sufficient protection. This prevented us from evaluating or testing the housings from the new manu so we have to get another round. New samples have been produced and are shipping to us tomorrow, Nov. 18th.",
+      "overview": "New housing samples that arrived in October were heavily damaged from shipping without sufficient protection. This prevented us from evaluating or testing the housings from the new manu so we have to get another round. | 12.2 - New sample housings shipment has arrived for review and testing!",
       "components": [
         "PCBs - ready",
         "Plates - ready",
@@ -75,6 +75,7 @@
   "sentChanges": {
     "92ddc7680619cd0f4ff3fc24": "2026-11-25T18:31:40.726Z",
     "cde6ffc5e5457b9884d3f3a3": "2026-12-01T06:01:25.745Z",
-    "0ec59791ca7fdc3a091e84e3": "2026-12-01T06:01:26.080Z"
+    "0ec59791ca7fdc3a091e84e3": "2026-12-01T06:01:26.080Z",
+    "7794daf7db2f755ab41258e1": "2026-12-02T15:51:28.961Z"
   }
 }
