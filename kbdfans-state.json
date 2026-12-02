@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T00:41:05.552Z",
+  "updatedAt": "2026-12-02T00:51:09.816Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -29,7 +29,7 @@
       "category": "KEYBOARDS",
       "product": "Ko-Onibi",
       "status": "Promotion",
-      "eta": "TBD",
+      "eta": "Dec 2026",
       "progress": 50,
       "summary": "GB is scheduled to go live in Dec 15th",
       "latestUpdateDate": "2026-09-21",
@@ -44,7 +44,7 @@
       "progress": 40,
       "summary": "we plan to start arranging production of the promo prototypes on Nov 4",
       "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "we plan to start arranging production of the promo prototypes on Nov 4"
     },
     {
@@ -104,24 +104,13 @@
     },
     {
       "category": "KEYBOARDS",
-      "product": "Athena 75",
-      "status": "In production",
-      "eta": "Q4 2026",
-      "progress": 90,
-      "summary": "Athena 75 pre-order colors are expected to ship around early December.",
-      "latestUpdateDate": "2026-08-10",
-      "latestUpdateTitle": "Pre-order colors are expected to ship in Q4 2026",
-      "latestUpdateBody": "Athena 75 pre-order colors are expected to ship around early December."
-    },
-    {
-      "category": "KEYBOARDS",
       "product": "TOFU TKL R2",
       "status": "In production",
       "eta": "Dec 2026",
       "progress": 80,
       "summary": "Progress is on schedule, and shipment is expected in December.",
       "latestUpdateDate": "2026-09-21",
-      "latestUpdateTitle": "Project update",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Progress is on schedule, and shipment is expected in December."
     },
     {
@@ -143,7 +132,7 @@
       "progress": 0,
       "summary": "6-26 Suspended",
       "latestUpdateDate": "2026-09-14",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "6-26 Suspended"
     },
     {
@@ -154,7 +143,7 @@
       "progress": 90,
       "summary": "fulfilling orders",
       "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "fulfilling orders"
     },
     {
@@ -165,7 +154,7 @@
       "progress": 40,
       "summary": "Currently in the process of confirming the final configuration; group buy is expected to be scheduled for December.",
       "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "Currently in the process of confirming the final configuration; group buy is expected to be scheduled for December."
     },
     {
@@ -187,7 +176,7 @@
       "progress": 40,
       "summary": "The structure needs to be re-optimized.",
       "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "The structure needs to be re-optimized."
     },
     {
@@ -198,51 +187,51 @@
       "progress": 50,
       "summary": "Group Buy Date: December 22, 2026 – January 22, 2027",
       "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "Group Buy Date: December 22, 2026 – January 22, 2027"
     },
     {
       "category": "KEYBOARDS",
       "product": "Levi TKL",
-      "status": "Interest Check",
-      "eta": "Ongoing",
-      "progress": 50,
+      "status": "In production",
+      "eta": "TBD",
+      "progress": 80,
       "summary": "Stock expected in January 2027",
       "latestUpdateDate": "2026-07-27",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "Stock expected in January 2027"
     },
     {
       "category": "KEYBOARDS",
       "product": "Apsis 60",
-      "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "status": "Prototype production",
+      "eta": "TBD",
+      "progress": 30,
       "summary": "12-11 To be proofed",
       "latestUpdateDate": "2025-12-11",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "12-11 To be proofed"
     },
     {
       "category": "KEYBOARDS",
       "product": "Project 01",
-      "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "status": "Prototype validation",
+      "eta": "TBD",
+      "progress": 40,
       "summary": "6-19 Prototype completed, waiting for live test",
       "latestUpdateDate": "2025-06-19",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "6-19 Prototype completed, waiting for live test"
     },
     {
       "category": "KEYBOARDS",
       "product": "KBD8X MK4",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "5-30 Preparing design draft",
       "latestUpdateDate": "2025-06-03",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "5-30 Preparing design draft"
     },
     {
@@ -643,7 +632,6 @@
     }
   ],
   "sentChanges": {
-    "28728d6c4e767be9a2f52832": "2026-11-25T00:50:52.267Z",
     "b8a5aee171fb2f8c5bd2c039": "2026-11-27T01:10:57.735Z",
     "7f30e87cc33cd5f90eb919fa": "2026-11-28T03:51:07.721Z",
     "5ba8416fe6bd6ee3c5120942": "2026-11-28T05:41:08.483Z",
@@ -686,6 +674,19 @@
     "5938f640365c19e599672afe": "2026-12-02T00:41:04.594Z",
     "46dafcd5dbd009f99a1f0a79": "2026-12-02T00:41:04.778Z",
     "c8605a3e5e1b1a05cd391c29": "2026-12-02T00:41:05.299Z",
-    "94d8131b483a758dc065de0f": "2026-12-02T00:41:05.551Z"
+    "94d8131b483a758dc065de0f": "2026-12-02T00:41:05.551Z",
+    "1abaf8b473fc4f67889471e9": "2026-12-02T00:51:05.608Z",
+    "796071e5b1e84921206f05c5": "2026-12-02T00:51:05.783Z",
+    "24c3cf9fbb03ecc77ccb4b96": "2026-12-02T00:51:05.924Z",
+    "cc8db377768fd94adfb80819": "2026-12-02T00:51:06.047Z",
+    "a6bde7c6abd2e74a28c7d7d9": "2026-12-02T00:51:06.178Z",
+    "9549213fb8d9d6b42cbd3963": "2026-12-02T00:51:06.314Z",
+    "ea073139b0d59548232405bb": "2026-12-02T00:51:06.543Z",
+    "54b10bb2b635ab02fe2df301": "2026-12-02T00:51:07.123Z",
+    "d243405440debe4826cf9bf6": "2026-12-02T00:51:07.279Z",
+    "e7998219ed20ccee9eb3fac0": "2026-12-02T00:51:07.793Z",
+    "5d368041c9ab434fac657fcf": "2026-12-02T00:51:08.368Z",
+    "3bfaeb8e80ce3e58029721c6": "2026-12-02T00:51:08.615Z",
+    "dabdd487300e07269b7b9aab": "2026-12-02T00:51:09.816Z"
   }
 }
