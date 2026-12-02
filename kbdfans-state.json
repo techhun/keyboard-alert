@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T01:11:06.319Z",
+  "updatedAt": "2026-12-02T01:31:11.145Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -57,28 +57,6 @@
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Graphite Project Progress",
       "latestUpdateBody": "start fulfilling orders"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "Agar mini Dual-mode version with keycaps",
-      "status": "In production",
-      "eta": "Dec 2026",
-      "progress": 90,
-      "summary": "Producing...",
-      "latestUpdateDate": "2026-11-20",
-      "latestUpdateTitle": "Project update",
-      "latestUpdateBody": "Producing..."
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "Agar mini Dual-mode version with PBTfans Astraeus",
-      "status": "In production",
-      "eta": "Dec 2026",
-      "progress": 90,
-      "summary": "Producing...",
-      "latestUpdateDate": "2026-11-20",
-      "latestUpdateTitle": "Project update",
-      "latestUpdateBody": "Producing..."
     },
     {
       "category": "KEYBOARDS",
@@ -217,7 +195,7 @@
       "product": "GMK CYL Salamander",
       "status": "In production",
       "eta": "Q2 2027",
-      "progress": 75,
+      "progress": 80,
       "summary": "in production",
       "latestUpdateDate": "2026-11-20",
       "latestUpdateTitle": "Project update",
@@ -250,7 +228,7 @@
       "product": "GMK CYL Zombie",
       "status": "In production",
       "eta": "Q1 2027",
-      "progress": 50,
+      "progress": 80,
       "summary": "in production",
       "latestUpdateDate": "2026-11-25",
       "latestUpdateTitle": "Project update",
@@ -272,10 +250,10 @@
       "product": "GMK CYL Boho",
       "status": "In production",
       "eta": "Q1 2027",
-      "progress": 50,
+      "progress": 80,
       "summary": "in production",
       "latestUpdateDate": "2026-09-10",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "in production"
     },
     {
@@ -283,10 +261,10 @@
       "product": "GMK CYL Draco",
       "status": "Group buy",
       "eta": "Q2 2027",
-      "progress": 5,
+      "progress": 60,
       "summary": "GB Date: Nov 27 - Dec 27, 2026",
       "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "GB Date: Nov 27 - Dec 27, 2026"
     },
     {
@@ -294,98 +272,98 @@
       "product": "GMK CYL Red Devils",
       "status": "In production",
       "eta": "Q1 2027",
-      "progress": 50,
+      "progress": 80,
       "summary": "in production",
       "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "in production"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Deathly Queen",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest Check Stage",
       "latestUpdateDate": "2026-08-21",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest Check Stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Spectre",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest Check Stage",
       "latestUpdateDate": "2026-08-20",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest Check Stage"
     },
     {
       "category": "GMK",
       "product": "GMK MTNU Welles",
       "status": "In production",
-      "eta": "TBD",
-      "progress": 0,
-      "summary": "Closed group, in production",
+      "eta": "Q4 2026",
+      "progress": 80,
+      "summary": "in production",
       "latestUpdateDate": "2026-08-18",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "Closed group, in production"
+      "latestUpdateTitle": "Project updates",
+      "latestUpdateBody": "in production"
     },
     {
       "category": "GMK",
       "product": "GMK CLY Daifuku R2",
-      "status": "In progress",
-      "eta": "TBD",
-      "progress": 0,
+      "status": "Interest Check",
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Plan to start the group in December",
       "latestUpdateDate": "2026-08-18",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "Plan to start the group in December"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Medusa",
-      "status": "In progress",
-      "eta": "TBD",
-      "progress": 0,
-      "summary": "Sep, 2026",
+      "status": "Interest Check",
+      "eta": "Interest Check",
+      "progress": 20,
+      "summary": "Interest check stage",
       "latestUpdateDate": "2026-08-18",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "Sep, 2026"
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "Interest check stage"
     },
     {
       "category": "GMK",
       "product": "GMK Just MTNU",
       "status": "In production",
-      "eta": "TBD",
-      "progress": 0,
-      "summary": "Closed group, in production",
+      "eta": "Q4 2026",
+      "progress": 80,
+      "summary": "Closed group",
       "latestUpdateDate": "2026-08-18",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "Closed group, in production"
+      "latestUpdateTitle": "Project updates",
+      "latestUpdateBody": "Closed group"
     },
     {
       "category": "GMK",
       "product": "GMK MTNU Honeywell",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
-      "summary": "Interest Survey Stage",
+      "eta": "Interest Check",
+      "progress": 20,
+      "summary": "Interest check stage",
       "latestUpdateDate": "2026-07-13",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "Interest Survey Stage"
+      "latestUpdateTitle": "Project updates",
+      "latestUpdateBody": "Interest check stage"
     },
     {
       "category": "GMK",
       "product": "GMK CYL Death Knight",
       "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
+      "eta": "Interest Check",
+      "progress": 20,
       "summary": "Interest Survey Stage GMK CYL Death Knight \"The Pact is sealed!\" Inspired by the death knight hero class from W*rcr*ft MMORPG and its digital collectible card variant The primary colors of this set, attributing death knight’s characteristics, are: Dark scarlet, grey and dark blue, while the red, blue and green each represent DK class’ primary runes: ♥ Blood, ❖ frost and ✦ unholy. For the modifier legends, I opted to choose a full icon mods, which I think compliments the theme visually and aesthetically, with or without the novelties.",
       "latestUpdateDate": "2026-07-13",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "Interest Survey Stage GMK CYL Death Knight \"The Pact is sealed!\" Inspired by the death knight hero class from W*rcr*ft MMORPG and its digital collectible card variant The primary colors of this set, attributing death knight’s characteristics, are: Dark scarlet, grey and dark blue, while the red, blue and green each represent DK class’ primary runes: ♥ Blood, ❖ frost and ✦ unholy. For the modifier legends, I opted to choose a full icon mods, which I think compliments the theme visually and aesthetically, with or without the novelties."
     },
     {
@@ -393,10 +371,10 @@
       "product": "GMK CYL Purple",
       "status": "In production",
       "eta": "Q2 2027",
-      "progress": 0,
+      "progress": 80,
       "summary": "in production",
       "latestUpdateDate": "2026-07-09",
-      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateTitle": "Project Progress",
       "latestUpdateBody": "in production"
     },
     {
@@ -600,13 +578,13 @@
     {
       "category": "KEYCAPS",
       "product": "KeyKobo Cross Impact",
-      "status": "In Production",
+      "status": "In production",
       "eta": "Jan 2027",
-      "progress": 50,
-      "summary": "",
+      "progress": 80,
+      "summary": "In production",
       "latestUpdateDate": "2026-11-20",
       "latestUpdateTitle": "Project update",
-      "latestUpdateBody": ""
+      "latestUpdateBody": "In production"
     }
   ],
   "sentChanges": {
@@ -667,6 +645,23 @@
     "3bfaeb8e80ce3e58029721c6": "2026-12-02T00:51:08.615Z",
     "dabdd487300e07269b7b9aab": "2026-12-02T00:51:09.816Z",
     "9a430ffd703f9cb1fc0b96ed": "2026-12-02T01:11:06.036Z",
-    "8979a2a6fc36525a30189461": "2026-12-02T01:11:06.319Z"
+    "8979a2a6fc36525a30189461": "2026-12-02T01:11:06.319Z",
+    "38279182e925d1b969d1e0fc": "2026-12-02T01:31:06.178Z",
+    "92428f98c24f56e28c190d25": "2026-12-02T01:31:06.561Z",
+    "78e6803af9a4cbaab51c0613": "2026-12-02T01:31:07.189Z",
+    "b59cf1e52bda19fd6ec0963e": "2026-12-02T01:31:07.466Z",
+    "1f9eb74e677797a80f000680": "2026-12-02T01:31:07.748Z",
+    "fb94d483db2766dd8c930351": "2026-12-02T01:31:08.043Z",
+    "3bc903c3b7860921bd81bde4": "2026-12-02T01:31:08.229Z",
+    "e32ef904e99a669476a03f85": "2026-12-02T01:31:08.515Z",
+    "734f006f1d7dbd021118554c": "2026-12-02T01:31:08.712Z",
+    "139d455edd4169b36ae1b2df": "2026-12-02T01:31:08.963Z",
+    "96fd34426c1c1151883e7cfb": "2026-12-02T01:31:09.846Z",
+    "71d3af4af5e933f885fa5f4e": "2026-12-02T01:31:10.037Z",
+    "fc14cd9845047614dcc8e4b8": "2026-12-02T01:31:10.213Z",
+    "73a889d26c63e8be2cb8df06": "2026-12-02T01:31:10.394Z",
+    "59fa8b636df92a8f73450375": "2026-12-02T01:31:10.696Z",
+    "785dfe47b31fe8685ecf8043": "2026-12-02T01:31:10.969Z",
+    "f127f9430c4e3020165d3377": "2026-12-02T01:31:11.145Z"
   }
 }
