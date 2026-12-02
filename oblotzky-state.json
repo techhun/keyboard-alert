@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-01T13:51:10.873Z",
+  "updatedAt": "2026-12-02T10:20:58.452Z",
   "rows": [
     {
       "project": "GMK CYL Motif",
@@ -25,8 +25,8 @@
     },
     {
       "project": "GMK CYL / MTNU Analog Dreams R3",
-      "lastUpdated": "18 November 2026",
-      "status": "Arrives November 30th"
+      "lastUpdated": "02 December 2026",
+      "status": "Ships from GMK December 9th"
     },
     {
       "project": "GMK CYL Finer Things R2",
@@ -86,6 +86,11 @@
     {
       "project": "GMK Spacekeys EC",
       "lastUpdated": "24 November 2026",
+      "status": "Awaiting production"
+    },
+    {
+      "project": "GMK CYL Beige Boogaloo",
+      "lastUpdated": "02 December 2026",
       "status": "Awaiting production"
     },
     {
@@ -169,5 +174,8 @@
       "status": "In production"
     }
   ],
-  "sentChanges": {}
+  "sentChanges": {
+    "70b67bc404d0b30d796ebbb4": "2026-12-02T10:20:58.210Z",
+    "6374ec210044c13d7b7091a7": "2026-12-02T10:20:58.452Z"
+  }
 }
