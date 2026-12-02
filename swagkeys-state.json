@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T02:41:05.880Z",
+  "updatedAt": "2026-12-02T03:01:19.742Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -475,7 +475,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-02T02:41:05.861Z",
+    "updatedAt": "2026-12-02T03:01:19.727Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1469,7 +1469,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": true
+        "fresh": false
       }
     },
     "closingsNotified": {
@@ -1479,7 +1479,9 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {}
+    "fallbackSince": {
+      "instock": "2026-12-02T03:01:19.727Z"
+    }
   },
   "fallbackSince": {}
 }
