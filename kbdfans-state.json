@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T00:33:02.050Z",
+  "updatedAt": "2026-12-02T00:41:05.552Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -28,9 +28,9 @@
     {
       "category": "KEYBOARDS",
       "product": "Ko-Onibi",
-      "status": "Prototyping",
+      "status": "Promotion",
       "eta": "TBD",
-      "progress": 25,
+      "progress": 50,
       "summary": "GB is scheduled to go live in Dec 15th",
       "latestUpdateDate": "2026-09-21",
       "latestUpdateTitle": "Project update",
@@ -39,9 +39,9 @@
     {
       "category": "KEYBOARDS",
       "product": "TOFU40",
-      "status": "Product definitions",
+      "status": "Prototype validation",
       "eta": "TBD",
-      "progress": 25,
+      "progress": 40,
       "summary": "we plan to start arranging production of the promo prototypes on Nov 4",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Graphite Project Progress",
@@ -50,13 +50,13 @@
     {
       "category": "KEYBOARDS",
       "product": "Agar Micro",
-      "status": "In production",
+      "status": "Quality control",
       "eta": "Dec 2026",
       "progress": 90,
-      "summary": "We expect to complete production in early December",
+      "summary": "start fulfilling orders",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "We expect to complete production in early December"
+      "latestUpdateBody": "start fulfilling orders"
     },
     {
       "category": "KEYBOARDS",
@@ -118,7 +118,7 @@
       "product": "TOFU TKL R2",
       "status": "In production",
       "eta": "Dec 2026",
-      "progress": 90,
+      "progress": 80,
       "summary": "Progress is on schedule, and shipment is expected in December.",
       "latestUpdateDate": "2026-09-21",
       "latestUpdateTitle": "Project update",
@@ -129,7 +129,7 @@
       "product": "TOFULL",
       "status": "In production",
       "eta": "Q1 2027",
-      "progress": 40,
+      "progress": 80,
       "summary": "11-20 CNC machining in progress",
       "latestUpdateDate": "2026-11-20",
       "latestUpdateTitle": "Project update",
@@ -149,9 +149,9 @@
     {
       "category": "KEYBOARDS",
       "product": "TOFU TKL x Lucy",
-      "status": "Completed",
+      "status": "Quality control",
       "eta": "Nov 2026",
-      "progress": 100,
+      "progress": 90,
       "summary": "fulfilling orders",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Graphite Project Progress",
@@ -160,20 +160,20 @@
     {
       "category": "KEYBOARDS",
       "product": "TOFU TKL x Gurokawa",
-      "status": "Ongoing",
+      "status": "Prototype validation",
       "eta": "TBD",
-      "progress": 55,
-      "summary": "Currently in the process of confirming the final configuration; production is expected to be scheduled for December.",
+      "progress": 40,
+      "summary": "Currently in the process of confirming the final configuration; group buy is expected to be scheduled for December.",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "Currently in the process of confirming the final configuration; production is expected to be scheduled for December."
+      "latestUpdateBody": "Currently in the process of confirming the final configuration; group buy is expected to be scheduled for December."
     },
     {
       "category": "KEYBOARDS",
       "product": "Chamber TKL",
       "status": "In production",
       "eta": "Q2 2027",
-      "progress": 10,
+      "progress": 80,
       "summary": "In production",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Project Progress",
@@ -182,9 +182,9 @@
     {
       "category": "KEYBOARDS",
       "product": "Argo-Tent Alice",
-      "status": "Interest Check",
-      "eta": "Ongoing",
-      "progress": 0,
+      "status": "Prototype validation",
+      "eta": "TBD",
+      "progress": 40,
       "summary": "The structure needs to be re-optimized.",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Graphite Project Progress",
@@ -193,9 +193,9 @@
     {
       "category": "KEYBOARDS",
       "product": "chien chaud",
-      "status": "Ongoing",
+      "status": "Promotion",
       "eta": "Dec 2026",
-      "progress": 10,
+      "progress": 50,
       "summary": "Group Buy Date: December 22, 2026 – January 22, 2027",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Graphite Project Progress",
@@ -643,9 +643,6 @@
     }
   ],
   "sentChanges": {
-    "3e6a5a51cd652439eca481fc": "2026-11-25T00:40:59.648Z",
-    "fa23367462855291a9522e2d": "2026-11-25T00:41:01.090Z",
-    "3c61cc0f045f9ece031fabb1": "2026-11-25T00:41:01.358Z",
     "28728d6c4e767be9a2f52832": "2026-11-25T00:50:52.267Z",
     "b8a5aee171fb2f8c5bd2c039": "2026-11-27T01:10:57.735Z",
     "7f30e87cc33cd5f90eb919fa": "2026-11-28T03:51:07.721Z",
@@ -679,6 +676,16 @@
     "7ed50c3c577f7d5ca636a04d": "2026-11-28T06:01:25.335Z",
     "2fc997053f58c19c721fbffa": "2026-11-29T01:51:05.724Z",
     "57fb123b90e4e41d872fdc4c": "2026-11-30T02:11:00.929Z",
-    "065b2a4b50c1b38f9283531b": "2026-12-02T00:33:02.049Z"
+    "065b2a4b50c1b38f9283531b": "2026-12-02T00:33:02.049Z",
+    "fe41ab77ba9eeaed59eb62e6": "2026-12-02T00:41:03.168Z",
+    "8c2f6d08be854240867b0e9e": "2026-12-02T00:41:03.371Z",
+    "20b0280dfd6edf9d56f3c853": "2026-12-02T00:41:03.703Z",
+    "5a28118645c1204cee79bc05": "2026-12-02T00:41:03.945Z",
+    "972707c6fa91ce693bf1688e": "2026-12-02T00:41:04.131Z",
+    "6809b2936b7291d1f0c7e264": "2026-12-02T00:41:04.284Z",
+    "5938f640365c19e599672afe": "2026-12-02T00:41:04.594Z",
+    "46dafcd5dbd009f99a1f0a79": "2026-12-02T00:41:04.778Z",
+    "c8605a3e5e1b1a05cd391c29": "2026-12-02T00:41:05.299Z",
+    "94d8131b483a758dc065de0f": "2026-12-02T00:41:05.551Z"
   }
 }
