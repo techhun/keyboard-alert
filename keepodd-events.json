@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T07:20:36.068Z",
+  "updatedAt": "2026-12-02T07:30:42.613Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3409,6 +3409,23 @@
       "eta": "2026-12-31",
       "status": "제작 중 / In progress",
       "note": "배대지 도착 / Arrival at the distribution centre",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "3eba7e1592e9c43056339d47896734fa",
+      "source": "GEONWORKS",
+      "name": "Atelier Magnus Slate Zero",
+      "eventType": "note_changed",
+      "before": "제품 검수 중 / Product inspection in progress",
+      "after": "QC 부적합으로 재생산 진행 중. / Reproduction is currently underway due to a QC non-conformity.",
+      "occurredAt": "2026-12-02T07:30:42.613Z",
+      "categoryHint": "키보드",
+      "maker": "Atelier Magnus",
+      "saleStart": "2026-04-27",
+      "eta": "2026-12-31",
+      "status": "검수 중 / Inspecting",
+      "note": "QC 부적합으로 재생산 진행 중. / Reproduction is currently underway due to a QC non-conformity.",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
