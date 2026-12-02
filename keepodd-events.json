@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T07:30:42.613Z",
+  "updatedAt": "2026-12-02T11:31:12.872Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3427,6 +3427,49 @@
       "status": "검수 중 / Inspecting",
       "note": "QC 부적합으로 재생산 진행 중. / Reproduction is currently underway due to a QC non-conformity.",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "6cee13b5def9ab8aa7e12e085a29f9f6",
+      "source": "SWAGKEYS",
+      "name": "Altair & Altair-X R2",
+      "eventType": "status_changed",
+      "before": "생산 중",
+      "after": "공제 중",
+      "occurredAt": "2026-12-02T11:31:12.872Z",
+      "categoryHint": "키보드",
+      "maker": "Cannonkeys",
+      "status": "공제 중",
+      "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "ba62077641d029b5bcd0c418e1d6ed30",
+      "source": "SWAGKEYS",
+      "name": "Altair & Altair-X R2",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-02T11:31:12.872Z",
+      "categoryHint": "키보드",
+      "maker": "Cannonkeys",
+      "status": "공제 중",
+      "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "c174bba6a35f0bbcad35422578b6d25c",
+      "source": "SWAGKEYS",
+      "name": "Altair & Altair-X R2",
+      "eventType": "eta_changed",
+      "before": "26년 3분기 말 예상",
+      "after": "27년 1분기",
+      "occurredAt": "2026-12-02T11:31:12.872Z",
+      "categoryHint": "키보드",
+      "maker": "Cannonkeys",
+      "status": "공제 중",
+      "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
     }
   ]

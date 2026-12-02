@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T10:31:03.173Z",
+  "updatedAt": "2026-12-02T11:31:13.496Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -475,7 +475,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-02T10:31:03.156Z",
+    "updatedAt": "2026-12-02T11:31:12.857Z",
     "sources": {
       "reservations": {
         "items": [
@@ -573,8 +573,8 @@
             "brands": [
               "Cannonkeys"
             ],
-            "status": "생산 중",
-            "eta": "26년 3분기 말 예상",
+            "status": "공제 중",
+            "eta": "27년 1분기",
             "key": "키보드|altair & altair-x r2"
           },
           {
@@ -1481,5 +1481,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-12-02T11:31:12.872Z",
   "fallbackSince": {}
 }
