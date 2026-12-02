@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T06:10:35.490Z",
+  "updatedAt": "2026-12-02T07:20:36.068Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -480,8 +480,8 @@
       "type": "Desk mat",
       "manufacturer": "GEONWORKS",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
-      "note": "—"
+      "update": "2026. 12. 2",
+      "note": "배대지 도착 / Arrival at the distribution centre"
     },
     {
       "product": "GMK CYL Orange Alert",
@@ -845,6 +845,7 @@
     "1469b337ee5fe834b42f5cae": "2026-12-01T06:10:37.375Z",
     "c9320adb315d1d854785e817": "2026-12-01T06:10:37.485Z",
     "f5b45e78f06db83d26414550": "2026-12-01T07:20:33.019Z",
-    "028a5ab493d249790ea40b7e": "2026-12-01T07:20:33.242Z"
+    "028a5ab493d249790ea40b7e": "2026-12-01T07:20:33.242Z",
+    "941953d97a496e246aa145b8": "2026-12-02T07:20:36.067Z"
   }
 }
