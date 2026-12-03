@@ -698,3 +698,230 @@ test('49B-2A requires initial request evidence and preserves document backoff de
     partialResponse:{...input.partialResponse,referer:'https://example.com/'}};
   assert.deepEqual(await inspectCandidate(restricted,ctx),{decision:'BACKOFF',httpStatus:429,retryAfter:'60'});
 });
+
+
+// 49B-2B: drive the real scripts with an in-memory transport and clock.
+// No actual HTTP implementation or production policy defaults are installed.
+const cycleScript = javaScript(readFileSync(new URL(
+  '../android/restock-worker/app/src/main/java/com/techhun/keyboardalert/restock/SwagkeyCycleScript.java',
+  import.meta.url),'utf8')).replace('/* LIGHTWEIGHT_CLASSIFIER */',lightweightScript)
+  .replace('/* CANDIDATE_CONTRACT */',candidateScript);
+async function cycleScenario(run, args={}) {
+  const page = await browser.newPage();
+  try {
+    let requests = 0;
+    await page.route('**/*', route => {requests++;return route.abort();});
+    const full = await parse(wrap(row('A',true,2)+row('B',false,null)));
+    const out = await page.evaluate(({code,fn,fixtures}) => {
+      let now=100, siteLimited=false;
+      const create = (overrides={}) => (0,eval)(code)(()=>now,
+        {baselineTtlMs:1000,timeoutMs:50,maxCandidates:2,siteBlocked:()=>siteLimited,...overrides});
+      const c=create();
+      const target={productUrl:fixtures.url,selectedIds:['imweb:A']};
+      const fakeTransport=(req,body,overrides={})=>({sent:{method:req.method,url:req.url,
+        referer:req.referer,body:req.body},url:req.url,redirected:false,status:200,body,...overrides});
+      const configure=(machine=c, config=target)=>machine.configure(config);
+      const seed=(machine=c,ref=fixtures.full)=>{
+        const start=machine.start(true);
+        return machine.completeFull(start.request,{...ref,checkSerial:start.request.cycleId});
+      };
+      const doc=(machine=c,html=fixtures.doc,overrides={})=>{
+        const start=machine.start();
+        return machine.receive(start.request,fakeTransport(start.request,html,overrides));
+      };
+      const complete=(machine=c,html=fixtures.doc,json=fixtures.partial)=>{
+        const next=doc(machine,html);
+        return machine.receive(next.request,fakeTransport(next.request,json));
+      };
+      return (0,eval)('('+fn+')')({c,create,configure,seed,doc,complete,fakeTransport,fixtures,
+        setNow:v=>{now=v;},setLimited:v=>{siteLimited=v;},target});
+    },{code:cycleScript,fn:run.toString(),fixtures:{url,full,doc:document49B(),
+      partial:partial49B(wrap(row('A',true,1)+row('B',true,null))).json,
+      closed:document49B({},'<p>판매 기간이 마감된 상품입니다</p>'),
+      pending:document49B({},'<p>판매대기</p>'),multi:document49B({require_option_count:2}),
+      defaultDoc:document49B({require_option_count:0}),
+      defaultPartial:partial49B('<div class="quantity"><input type="number"></div>').json,
+      ...args}});
+    assert.equal(requests,0);
+    assert.equal(await page.evaluate(()=>document.body.children.length),0);
+    return out;
+  } finally {await page.close();}
+}
+test('49B-2B full baseline then two sequential request plans reuse the actual candidate contract', async ()=>{
+  const out=await cycleScenario(({c,configure,seed,doc,fakeTransport,fixtures})=>{
+    const configured=configure(), seeded=seed();
+    const d=c.start(), busy=c.start();
+    const p=c.receive(d.request,fakeTransport(d.request,fixtures.doc));
+    const duplicate=c.receive(d.request,fakeTransport(d.request,fixtures.doc));
+    const final=c.receive(p.request,fakeTransport(p.request,fixtures.partial));
+    const replay=c.receive(p.request,fakeTransport(p.request,fixtures.partial));
+    return {configured,seeded,d,busy,p,duplicate,final,replay,frozen:Object.isFrozen(p.request)};
+  });
+  assert.equal(out.configured.decision,'CONFIGURED');
+  assert.equal(out.seeded.decision,'BASELINE_READY');
+  assert.equal(out.d.request.method,'GET');
+  assert.equal(out.busy.decision,'BUSY');
+  assert.equal(out.p.request.method,'POST');
+  assert.equal(out.p.request.referer,url);
+  assert.equal(out.p.request.followRedirects,false);
+  assert.equal(out.p.request.cycleId,out.d.request.cycleId);
+  assert.deepEqual(Object.fromEntries(new URLSearchParams(out.p.request.body)),
+    {type:'prod',prod_idx:'1228',selected_require_options:'',__:'2026-12-02 08:00:00'});
+  assert.equal(out.duplicate.decision,'DISCARD');
+  assert.equal(out.replay.decision,'DISCARD');
+  assert.equal(out.final.decision,'CANDIDATE_ONLY');
+  assert.equal(out.final.parity,'ID_SET_ONLY');
+  assert.deepEqual(out.final.options.map(o=>[o.id,o.available,o.stockQuantity]),
+    [['imweb:A',true,1],['imweb:B',true,null]]);
+  assert.equal(out.frozen,true);
+});
+test('49B-2B only a current full-path result may seed the bounded selected-ID baseline', async ()=>{
+  const out=await cycleScenario(({c,configure,fixtures,seed})=>{
+    configure();
+    const missing=c.start();
+    const bad=c.completeFull(missing.request,{...fixtures.full,checkSerial:999});
+    const foreign=seed(c,{...fixtures.full,pageUrl:'https://www.swagkey.kr/227/?idx=9999'});
+    const candidate=seed(c,{...fixtures.full,source:'CANDIDATE_ONLY'});
+    const duplicate=seed(c,{...fixtures.full,options:[fixtures.full.options[0],fixtures.full.options[0]]});
+    const absent=seed(c,{...fixtures.full,options:[fixtures.full.options[1]]});
+    const good=seed();
+    const replay=c.completeFull(missing.request,{...fixtures.full,checkSerial:missing.request.cycleId});
+    return {missing,bad,foreign,candidate,duplicate,absent,good,replay};
+  });
+  assert.equal(out.missing.decision,'FULL_PATH_REQUIRED');
+  for (const name of ['bad','foreign','candidate','duplicate','absent']) assert.equal(out[name].reason,'FULL_REFERENCE_INVALID');
+  assert.equal(out.good.decision,'BASELINE_READY');
+  assert.equal(out.replay.decision,'DISCARD');
+});
+test('49B-2B baseline is copied and never refreshed by candidates; TTL and usage force full path', async ()=>{
+  const out=await cycleScenario(({c,create,configure,seed,complete,setNow,fixtures})=>{
+    configure();
+    const ref=JSON.parse(JSON.stringify(fixtures.full));
+    seed(c,ref);
+    ref.options[0].id='mutated';
+    const first=complete(), second=complete(), forced=c.start();
+    const d=create({baselineTtlMs:100,maxCandidates:10});
+    configure(d); seed(d);
+    setNow(199);
+    const near=complete(d);
+    setNow(200);
+    const expired=d.start();
+    return {first,second,forced,near,expired};
+  });
+  for (const name of ['first','second','near']) assert.equal(out[name].decision,'CANDIDATE_ONLY');
+  assert.equal(out.forced.decision,'FULL_PATH_REQUIRED');
+  assert.equal(out.expired.decision,'FULL_PATH_REQUIRED');
+});
+test('49B-2B cancellation and configuration changes discard late or copied tokens', async ()=>{
+  const out=await cycleScenario(({c,configure,seed,fakeTransport,fixtures,target})=>{
+    configure();seed();
+    const first=c.start(), copied=c.receive({...first.request},fakeTransport(first.request,fixtures.doc));
+    c.cancel();
+    const cancelled=c.receive(first.request,fakeTransport(first.request,'',{status:429}));
+    seed();
+    const second=c.start();
+    configure(c,{...target,selectedIds:['imweb:B']});
+    const stale=c.receive(second.request,fakeTransport(second.request,'',{status:403}));
+    const next=c.start();
+    return {copied,cancelled,stale,next};
+  });
+  for (const name of ['copied','cancelled','stale']) assert.equal(out[name].decision,'DISCARD');
+  assert.equal(out.next.decision,'FULL_PATH_REQUIRED');
+});
+test('49B-2B timeout and clock rollback invalidate the active round without retry', async ()=>{
+  const out=await cycleScenario(({c,create,configure,seed,doc,fakeTransport,fixtures,setNow})=>{
+    configure();seed();
+    const d=c.start();
+    setNow(149);
+    const waiting=c.expire();
+    setNow(150);
+    const expired=c.expire();
+    const late=c.receive(d.request,fakeTransport(d.request,fixtures.doc));
+    const next=c.start();
+    const other=create();configure(other);seed(other);
+    const p=doc(other);
+    setNow(200);
+    const partialTimeout=other.receive(p.request,fakeTransport(p.request,fixtures.partial));
+    setNow(199);
+    const backwards=other.start();
+    return {waiting,expired,late,next,partialTimeout,backwards};
+  });
+  assert.equal(out.waiting.decision,'PENDING');
+  assert.equal(out.expired.reason,'TIMEOUT');
+  assert.equal(out.late.decision,'DISCARD');
+  assert.equal(out.next.decision,'FULL_PATH_REQUIRED');
+  assert.equal(out.partialTimeout.reason,'TIMEOUT');
+  assert.equal(out.backwards.reason,'CLOCK_INVALID');
+});
+test('49B-2B current limits latch across settings; only acknowledged site deadline permits full path', async ()=>{
+  const out=await cycleScenario(({c,configure,seed,doc,fakeTransport,fixtures,setNow,setLimited})=>{
+    configure();seed();
+    const d=c.start();
+    const limited=c.receive(d.request,{status:429,retryAfter:'120'});
+    const held=c.start();
+    configure();
+    const heldAgain=c.start();
+    const bad=c.setCooldownDeadline({...limited},200);
+    const ack=c.setCooldownDeadline(limited,300);
+    const duplicateAck=c.setCooldownDeadline(limited,200);
+    setNow(299);const before=c.start();
+    setNow(300);setLimited(true);const external=c.start();
+    setLimited(false);const resumed=c.start();
+    return {limited,held,heldAgain,bad,ack,duplicateAck,before,external,resumed};
+  });
+  assert.equal(out.limited.decision,'BACKOFF');
+  assert.equal(out.limited.httpStatus,429);
+  assert.equal(out.limited.retryAfter,'120');
+  for (const name of ['held','heldAgain','before','external']) assert.equal(out[name].decision,'DEFER');
+  assert.equal(out.bad,false);
+  assert.equal(out.ack,true);
+  assert.equal(out.duplicateAck,false);
+  assert.equal(out.resumed.decision,'FULL_PATH_REQUIRED');
+});
+test('49B-2B partial restrictions precede invalid envelopes; other bad envelopes fail closed', async ()=>{
+  const out=await cycleScenario(({c,create,configure,seed,doc,fakeTransport,fixtures})=>{
+    configure();seed();
+    const p=doc();
+    const limited=c.receive(p.request,{status:403,retryAfter:'300'});
+    const held=c.start();
+    const failures=[];
+    for (const override of [{sent:null},{redirected:true},{url:'https://example.com/'},
+      {status:500},{body:''},{body:'한'.repeat(700000)}]) {
+      const m=create();configure(m);seed(m);
+      const d=m.start();
+      failures.push(m.receive(d.request,fakeTransport(d.request,fixtures.doc,override)));
+    }
+    const m=create();configure(m);seed(m);
+    const next=doc(m);
+    const mismatched=m.receive(next.request,fakeTransport(next.request,fixtures.partial,
+      {sent:{method:'POST',url:next.request.url,referer:next.request.referer,
+        body:next.request.body+'&selected_require_options=changed'}}));
+    return {limited,held,failures,mismatched};
+  });
+  assert.equal(out.limited.httpStatus,403);
+  assert.equal(out.held.decision,'DEFER');
+  assert.ok(out.failures.every(x=>x.decision==='FALLBACK'));
+  assert.equal(out.mismatched.reason,'TRANSPORT_IDENTITY');
+});
+test('49B-2B closed and pending never issue partial plans; multi-group falls back and default needs POST', async ()=>{
+  const out=await cycleScenario(({c,create,configure,seed,doc,fixtures,fakeTransport,target})=>{
+    configure();seed();
+    const closed=doc(c,fixtures.closed);
+    seed();
+    const pending=doc(c,fixtures.pending);
+    seed();
+    const multi=doc(c,fixtures.multi);
+    const m=create();configure(m,{...target,selectedIds:['default']});
+    seed(m,{ok:true,pageUrl:fixtures.url,options:[{id:'default',optionName1:'기본 상품',
+      optionName2:null,optionName3:null,stockQuantity:null,available:true}]});
+    const p=doc(m,fixtures.defaultDoc);
+    const zero=m.receive(p.request,fakeTransport(p.request,fixtures.defaultPartial));
+    return {closed,pending,multi,p,zero};
+  });
+  assert.deepEqual(out.closed,{decision:'STATE_ONLY',productStatus:'CLOSED'});
+  assert.deepEqual(out.pending,{decision:'STATE_ONLY',productStatus:'PENDING'});
+  assert.equal(out.multi.reason,'MULTI_GROUP');
+  assert.equal(out.p.request.method,'POST');
+  assert.equal(out.zero.decision,'CANDIDATE_ONLY');
+  assert.deepEqual(out.zero.options.map(o=>[o.id,o.available,o.stockQuantity]),[['default',true,null]]);
+});
