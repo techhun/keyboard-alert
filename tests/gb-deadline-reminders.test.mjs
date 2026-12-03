@@ -8,7 +8,7 @@ import {
   GB_REMINDER_OFFSETS, GB_SOURCES, GB_FALLBACK_MAX_AGE_MS,
   kstDay, daysUntil, validateGbSnapshot, dueGbReminders, dueGbRemindersForSource, reminderKey,
   emptyReminderState, validateReminderState, reservedState, sentState,
-  gbSnapshotHealth, discordGbReminder,
+  gbSnapshotHealth, discordGbReminder, shouldSkipEarlyScheduledGbReminder,
 } from "../scripts/gb-deadline-core.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -269,7 +269,7 @@ test("daily workflow consumes only verified watcher states and reuses existing w
 let runnerImports = 0;
 
 // Runs the real runner in dry-run mode against throw-away watcher snapshots.
-async function invokeRunner({ geonSnapshot, swagSnapshot, now = NOW }) {
+async function invokeRunner({ geonSnapshot, swagSnapshot, now = NOW, dryRun = true, eventName = "workflow_dispatch" }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gb-deadline-runner-"));
   const geonPath = path.join(dir, "geonworks-release-state.json");
   const swagPath = path.join(dir, "swagkeys-state.json");
@@ -279,6 +279,7 @@ async function invokeRunner({ geonSnapshot, swagSnapshot, now = NOW }) {
     GEON_RELEASE_STATE_PATH: process.env.GEON_RELEASE_STATE_PATH,
     SWAGKEYS_STATE_PATH: process.env.SWAGKEYS_STATE_PATH,
     DRY_RUN: process.env.DRY_RUN,
+    GITHUB_EVENT_NAME: process.env.GITHUB_EVENT_NAME,
   };
   const logs = [], warnings = [];
   const originalLog = console.log, originalWarn = console.warn;
@@ -288,7 +289,8 @@ async function invokeRunner({ geonSnapshot, swagSnapshot, now = NOW }) {
   try {
     process.env.GEON_RELEASE_STATE_PATH = geonPath;
     process.env.SWAGKEYS_STATE_PATH = swagPath;
-    process.env.DRY_RUN = "true";
+    process.env.DRY_RUN = String(dryRun);
+    process.env.GITHUB_EVENT_NAME = eventName;
     runnerImports++;
     const { runGbDeadlineCheck } = await import(`../scripts/check-gb-deadlines.mjs?fixture=${runnerImports}`);
     result = await runGbDeadlineCheck(now);
@@ -362,4 +364,60 @@ test("runner fails only when every vendor snapshot is unusable", async () => {
   assert.match(error.message, /All GB deadline sources failed/);
   assert.match(error.message, /GEONWORKS: Stale GEONWORKS/);
   assert.match(error.message, /SWAGKEYS: .*fallback/);
+});
+
+test("scheduled backup blocks the two observed delayed runs and KST midnight-to-08:00 boundary only", () => {
+  for (const utc of ["2026-12-01T15:00:00Z", "2026-12-01T16:00:19.739Z", "2026-12-02T21:31:25.186Z", "2026-12-02T22:59:59.999Z"]) {
+    assert.equal(shouldSkipEarlyScheduledGbReminder(new Date(utc), "schedule", false), true, utc);
+  }
+  for (const utc of ["2026-12-02T23:00:00Z", "2026-12-03T00:15:00Z", "2026-12-03T14:59:59.999Z"]) {
+    assert.equal(shouldSkipEarlyScheduledGbReminder(new Date(utc), "schedule", false), false, utc);
+  }
+  const early = new Date("2026-12-02T21:31:25.186Z");
+  assert.equal(shouldSkipEarlyScheduledGbReminder(early, "workflow_dispatch", false), false);
+  assert.equal(shouldSkipEarlyScheduledGbReminder(early, "schedule", true), false);
+  assert.equal(shouldSkipEarlyScheduledGbReminder(early, undefined, false), false);
+  assert.throws(() => shouldSkipEarlyScheduledGbReminder(new Date("invalid"), "schedule", false), /Invalid reminder clock/);
+});
+
+test("real runner skips early scheduled live sends before any snapshot, token, state or network access", async () => {
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error("Unexpected network access"); };
+  try {
+    for (const utc of ["2026-12-01T16:00:19.739Z", "2026-12-02T21:31:25.186Z", "2026-12-02T22:59:59.999Z"]) {
+      const { result, error, logs, warnings } = await invokeRunner({ now: new Date(utc), dryRun: false, eventName: "schedule" });
+      assert.equal(error, undefined);
+      assert.equal(result.skipReason, "scheduled-before-primary");
+      assert.equal(result.sent, 0);
+      assert.equal(result.due, 0);
+      assert.equal(warnings.length, 0);
+      assert.match(logs.join("\n"), /before 08:00 KST; no Discord messages or state changes/);
+    }
+    assert.equal(calls, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("scheduled live at 08:00 or later and explicit early dispatch reach existing snapshot validation", async () => {
+  for (const [utc, eventName] of [["2026-12-02T23:00:00Z", "schedule"], ["2026-12-03T00:15:00Z", "schedule"], ["2026-12-02T21:31:25.186Z", "workflow_dispatch"]]) {
+    const { result, error } = await invokeRunner({ now: new Date(utc), dryRun: false, eventName });
+    assert.equal(result, undefined);
+    assert.match(error.message, /All GB deadline sources failed/);
+  }
+});
+
+test("early scheduled dry-run still computes eligible reminders without sending", async () => {
+  const now = new Date("2026-11-09T22:59:00Z");
+  const updatedAt = "2026-11-09T22:00:00Z";
+  const { result, error } = await invokeRunner({
+    geonSnapshot: { ...geon([release("GMK CYL Blanks", "2026-11-13")]), updatedAt },
+    swagSnapshot: { ...swag(), updatedAt },
+    now, eventName: "schedule",
+  });
+  assert.equal(error, undefined);
+  assert.equal(result.dryRun, true);
+  assert.equal(result.due, 1);
+  assert.equal(result.sent, 0);
 });
