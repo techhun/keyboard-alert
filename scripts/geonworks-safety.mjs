@@ -13,6 +13,21 @@ export function comparableValue(value) {
   return text;
 }
 
+// Normalize only the status comparison; keep source text and historical IDs intact.
+export function diffGeonworksFields(before, row, comparedFields, labels) {
+  const comparable = (field, value) => field === 'status'
+    ? normalizeKey(value)
+    : comparableValue(value);
+  return comparedFields
+    .filter(field => comparable(field, before[field]) !== comparable(field, row[field]))
+    .map(field => ({
+      field,
+      label: labels[field],
+      before: before[field] || '—',
+      after: row[field] || '—'
+    }));
+}
+
 export function normalizeKey(value) {
   return comparableValue(value).toLocaleLowerCase('en-US');
 }

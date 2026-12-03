@@ -332,3 +332,14 @@ test('SWAGKEYS silently removes the two polluted retained rows without new or cl
   assert.equal(result.nextState.sources.instock.fresh, false);
   assert.deepEqual(result.nextState.fallbackSince, schedule.fallbackSince);
 });
+
+test('SWAGKEYS schedule status comparison ignores case without suppressing schedule or real transitions', () => {
+  const before = { key: 'sample', product: 'Sample', status: 'Inspecting', saleStart: '2026-12-01', saleEnd: '2026-12-20', eta: '' };
+  const after = { ...before, status: 'inspecting' };
+  assert.deepEqual(diffScheduleItems([before], [after]), { added: [], removed: [], changed: [] });
+  const mixed = diffScheduleItems([before], [{ ...after, saleEnd: '2026-12-21', eta: '2027-01' }]);
+  assert.deepEqual(mixed.changed[0].fields.map(f => f.key), ['sale', 'eta']);
+  const actual = diffScheduleItems([before], [{ ...after, status: 'Shipping' }]);
+  assert.deepEqual(actual.changed[0].fields, [{ key: 'status', label: '상태', before: 'Inspecting', after: 'Shipping' }]);
+  assert.equal(after.status, 'inspecting');
+});

@@ -264,3 +264,15 @@ test('GB start detection uses KST, seven-day catch-up, and a persisted per-produ
     key: 'scheduled', product: 'SWG Soon', saleStart: '2026-11-05', saleEnd: '2026-11-19'
   }]);
 });
+
+test('SWAGKEYS status case only is silent, ETA and progress still notify', () => {
+  const before = previousRows[0];
+  const after = { ...before, currentStatus: '생산중 (in production)' };
+  assert.deepEqual(diffRows([before], [after]), []);
+  const mixed = diffRows([before], [{ ...after, eta: '2026-10-01', inProduction: 66.7 }]);
+  assert.deepEqual(mixed[0].fields.map(f => f.key), ['inProduction', 'eta']);
+  const actual = diffRows([before], [{ ...after, currentStatus: '배송중 (Shipping)' }]);
+  assert.equal(actual[0].fields[0].before, before.currentStatus);
+  assert.equal(actual[0].fields[0].after, '배송중 (Shipping)');
+  assert.deepEqual(diffRows([before], [{ ...after, colorMatching: 'complete' }])[0].fields.map(f => f.key), ['colorMatching']);
+});

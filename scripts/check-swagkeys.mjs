@@ -85,6 +85,7 @@ function normalizeEta(value) {
 }
 
 function comparableFieldValue(fieldKey, value) {
+  if (fieldKey === 'currentStatus') return clean(value).toLowerCase();
   return fieldKey === 'eta' ? normalizeEta(value) : clean(value);
 }
 
