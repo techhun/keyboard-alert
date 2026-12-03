@@ -7,8 +7,12 @@ import test from 'node:test';
 const source = readFileSync(new URL(
   '../android/restock-worker/app/src/main/java/com/techhun/keyboardalert/restock/SwagkeyScript.java',
   import.meta.url), 'utf8');
-const SCRIPT = source.split('static final String SCRIPT = """')[1]
-  .split('""";')[0].replaceAll('\\\\', '\\');
+const javaScript = java => java.split('static final String SCRIPT = """')[1]
+  .split('"""')[0].replaceAll('\\\\','\\');
+const sharedRows = javaScript(readFileSync(new URL(
+  '../android/restock-worker/app/src/main/java/com/techhun/keyboardalert/restock/SwagkeyOptionRows.java',
+  import.meta.url), 'utf8'));
+const SCRIPT = javaScript(source).replace('/* SHARED_SWAGKEY_ROWS */',sharedRows);
 
 function row(label, { soldOut = false, quantity = null, product = 1228,
   malformed = false } = {}) {

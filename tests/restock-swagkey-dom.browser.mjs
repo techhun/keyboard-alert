@@ -580,7 +580,9 @@ const candidateScript = javaScript(readFileSync(new URL(
 const candidateInput = (html, partial, cycle=7) => {
   const input = input49B(html);
   input.documentResponse.cycleId = cycle;
-  if (partial) input.partialResponse = {...partial,cycleId:cycle};
+  input.documentResponse.method = 'GET';
+  if (partial) input.partialResponse = {...partial,cycleId:cycle,method:'POST',
+    requestType:'prod',selectedRequireOptions:''};
   return input;
 };
 const candidateContext = (ref, selectedIds, refCycle=7) => ({
@@ -679,4 +681,20 @@ test('49B-2A keeps deliberate multi-group and all-sold-out identity fallbacks', 
   const sold = await inspectCandidate(candidateInput(document49B({is_soldout:true},retainedSoldoutControls49B),
     partial49B(wrap(row('A',false,null)))),ctx);
   assert.equal(sold.reason,'PARTIAL_IDENTITY_UNPROVEN');
+});
+
+test('49B-2A requires initial request evidence and preserves document backoff despite an invalid partial envelope', async () => {
+  const ref = await parse(wrap(row('A',true,1)));
+  const ctx = candidateContext(ref,['imweb:A']);
+  const input = candidateInput(document49B(),partial49B(wrap(row('A',true,1))));
+  for (const change of [{method:'GET'},{requestType:'add'},{selectedRequireOptions:'group:value'},
+    {selectedRequireOptions:undefined}]) {
+    const actual = await inspectCandidate({...input,partialResponse:{...input.partialResponse,...change}},ctx);
+    assert.equal(actual.reason,'PARTIAL_REQUEST');
+  }
+  const doc = {...input.documentResponse,method:undefined};
+  assert.equal((await inspectCandidate({...input,documentResponse:doc},ctx)).reason,'DOCUMENT_METHOD');
+  const restricted = {...input,documentResponse:{...input.documentResponse,status:429,retryAfter:'60'},
+    partialResponse:{...input.partialResponse,referer:'https://example.com/'}};
+  assert.deepEqual(await inspectCandidate(restricted,ctx),{decision:'BACKOFF',httpStatus:429,retryAfter:'60'});
 });

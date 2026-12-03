@@ -52,14 +52,19 @@ final class SwagkeyCandidateScript {
                 || u.username || u.password || u.port || u.hash || !/^[1-9]\\d*$/.test(idx || '')
                 || u.searchParams.getAll('idx').length > 1 || doc.url !== u.href || doc.redirected !== false)
               return fallback('DOCUMENT_IDENTITY');
+            const restricted = response => response && [429,403].includes(response.status);
+            const backoff = response => ({ decision:'BACKOFF', httpStatus:response.status,
+              retryAfter:typeof response.retryAfter === 'string' ? response.retryAfter.slice(0,128) : null });
+            if (restricted(doc)) return backoff(doc);
             if (partial && (partial.url !== u.origin + '/shop/load_option.cm'
                 || partial.redirected !== false || partial.productIdx !== idx
                 || partial.referer !== u.href)) return fallback('PARTIAL_IDENTITY');
-            for (const response of [doc, partial]) {
-              if (response && [429,403].includes(response.status)) return { decision:'BACKOFF',
-                httpStatus:response.status, retryAfter:typeof response.retryAfter === 'string'
-                  ? response.retryAfter.slice(0,128) : null };
-            }
+            if (restricted(partial)) return backoff(partial);
+            // Evidence must come from the request envelope, not inferred from
+            // a matching response hash or an option's product-bearing handler.
+            if (doc.method !== 'GET') return fallback('DOCUMENT_METHOD');
+            if (partial && (partial.method !== 'POST' || partial.requestType !== 'prod'
+                || partial.selectedRequireOptions !== '')) return fallback('PARTIAL_REQUEST');
             const gate = classify(input);
             if (gate.decision === 'BACKOFF') return gate;
             if (gate.decision === 'FALLBACK') return fallback(gate.reason);
