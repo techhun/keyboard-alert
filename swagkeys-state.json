@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-03T04:11:09.713Z",
+  "updatedAt": "2026-12-03T08:51:12.378Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -475,7 +475,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-03T04:11:09.693Z",
+    "updatedAt": "2026-12-03T08:51:11.921Z",
     "sources": {
       "reservations": {
         "items": [
@@ -629,7 +629,7 @@
             "brands": [
               "kbdfans"
             ],
-            "status": "생산 중",
+            "status": "배송 중",
             "saleStart": "2026-07-02",
             "saleEnd": "2026-07-27",
             "eta": "26년 4분기",
@@ -1481,5 +1481,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-12-03T08:51:11.940Z",
   "fallbackSince": {}
 }

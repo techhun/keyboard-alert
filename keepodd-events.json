@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T11:31:12.872Z",
+  "updatedAt": "2026-12-03T08:51:11.940Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3469,6 +3469,23 @@
       "maker": "Cannonkeys",
       "status": "공제 중",
       "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "89f1a90492a0ba51db60e37687311d43",
+      "source": "SWAGKEYS",
+      "name": "Agar Micro",
+      "eventType": "status_changed",
+      "before": "생산 중",
+      "after": "배송 중",
+      "occurredAt": "2026-12-03T08:51:11.940Z",
+      "categoryHint": "키보드",
+      "maker": "kbdfans",
+      "saleStart": "2026-07-02",
+      "saleEnd": "2026-07-27",
+      "status": "배송 중",
+      "note": "예약판매 2026-07-02 ~ 2026-07-27",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
     }
