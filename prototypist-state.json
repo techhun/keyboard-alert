@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-03T03:41:09.468Z",
+  "updatedAt": "2026-12-03T10:01:12.612Z",
   "rows": [
     {
       "sourceId": "keyboard",
@@ -1558,16 +1558,6 @@
       "sourceLabel": "Keyset",
       "sourceEmoji": "🧢",
       "sourceUrl": "https://prototypist.notion.site/119c46c4a89140e98b295ed0102eb94e?v=a13cd09931964dd596b125ea0013f5c6",
-      "itemUrl": "https://prototypist.notion.site/KKB-Emoji-3640423341548021b237d6a584f9c48e",
-      "product": "KKB Emoji",
-      "status": "In Quality Control",
-      "expectedShipping": "Q4 2026"
-    },
-    {
-      "sourceId": "keyset",
-      "sourceLabel": "Keyset",
-      "sourceEmoji": "🧢",
-      "sourceUrl": "https://prototypist.notion.site/119c46c4a89140e98b295ed0102eb94e?v=a13cd09931964dd596b125ea0013f5c6",
       "itemUrl": "https://prototypist.notion.site/SWG-Ferrofluid-3f7042334154809784ccd3ade77930bd",
       "product": "SWG Ferrofluid",
       "status": "In Quality Control",
@@ -1581,6 +1571,16 @@
       "itemUrl": "https://prototypist.notion.site/SWG-Bolch-36404233415480cfa432c40a51158339",
       "product": "SWG Bolch",
       "status": "In Quality Control",
+      "expectedShipping": "Q4 2026"
+    },
+    {
+      "sourceId": "keyset",
+      "sourceLabel": "Keyset",
+      "sourceEmoji": "🧢",
+      "sourceUrl": "https://prototypist.notion.site/119c46c4a89140e98b295ed0102eb94e?v=a13cd09931964dd596b125ea0013f5c6",
+      "itemUrl": "https://prototypist.notion.site/KKB-Emoji-3640423341548021b237d6a584f9c48e",
+      "product": "KKB Emoji",
+      "status": "Shipping to Customers",
       "expectedShipping": "Q4 2026"
     },
     {
