@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-03T13:41:11.945Z",
+  "updatedAt": "2026-12-03T14:31:08.928Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -292,13 +292,6 @@
     },
     {
       "category": "Keycap",
-      "product": "DCS Cream Cheese and Green R3",
-      "status": "Fulfilled!",
-      "eta": "",
-      "url": "https://novelkeys.com/products/dcs-cream-cheese-r3"
-    },
-    {
-      "category": "Keycap",
       "product": "CYL Gurokawa",
       "status": "In production.",
       "eta": "Q4 2026",
@@ -355,20 +348,6 @@
     },
     {
       "category": "Deskpad",
-      "product": "Masterpiece R2 Deskpad",
-      "status": "In transit to NovelKeys.",
-      "eta": "Q4 2026",
-      "url": "https://novelkeys.com/products/gmk-cyl-masterpiece-deskpad"
-    },
-    {
-      "category": "Deskpad",
-      "product": "GREG 2 Deskpad",
-      "status": "In production.",
-      "eta": "Q4 2026",
-      "url": "https://novelkeys.com/products/greg-2-deskpad"
-    },
-    {
-      "category": "Deskpad",
       "product": "Gurokawa Deskpads",
       "status": "Deskpads that were ordered alongside the keycaps will be shipped with the keycaps once they arrive.",
       "eta": "",
@@ -421,6 +400,9 @@
     "0f7233c67cca1611bd23b2ca": "2026-11-30T14:31:30.787Z",
     "d94acc7a1ee7e899ff490ce3": "2026-11-30T14:41:06.328Z",
     "be8235b1843827a03a1445f6": "2026-12-01T17:01:23.473Z",
-    "f0d180eddf360ea83313fe13": "2026-12-03T13:41:11.944Z"
+    "f0d180eddf360ea83313fe13": "2026-12-03T13:41:11.944Z",
+    "9741851bf79e0a42c5b7a85f": "2026-12-03T14:31:08.105Z",
+    "48874dafdcea898bb3fa3300": "2026-12-03T14:31:08.359Z",
+    "862dffb9372959b9225804a8": "2026-12-03T14:31:08.925Z"
   }
 }
