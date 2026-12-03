@@ -88,7 +88,9 @@ final class SwagkeyLightweightScript {
           const text = value => String(value || '').replace(/\\s+/g, ' ').trim();
           const purchase = scope => [...scope.querySelectorAll('button,a,input[type="button"],input[type="submit"]')]
             .some(el => !hidden(el) && !el.disabled && !el.hasAttribute('disabled')
-              && el.getAttribute('aria-disabled') !== 'true' && !el.matches('.disabled')
+              // Imweb retains mobile buy/cart anchors in sold-out wrappers.
+              // A disabled ancestor is not evidence of a usable purchase action.
+              && !el.closest('[disabled], [aria-disabled="true"], .disabled, .btn-soldout, .btn-soldout-before')
               && /^(구매하기|바로\\s*구매(?:하기)?|장바구니)$/.test(text(el.value || el.textContent)));
           const closed = /판매\\s*기간이\\s*마감된\\s*상품입니다/;
           const pending = /판매\\s*대기/;
@@ -108,16 +110,21 @@ final class SwagkeyLightweightScript {
                 || typeof meta.is_soldout !== 'boolean' || !hash(meta.options_hash)
                 || !['number','string'].includes(typeof meta.prod_edit_time)
                 || !String(meta.prod_edit_time).trim() || String(meta.prod_edit_time).length > 128) return unknown('DOCUMENT_METADATA');
+            // Validate uniqueness before removing hidden nodes. Hidden duplicate
+            // product forms/roots must not turn an ambiguous document into a match.
+            if (doc.querySelectorAll('#prod_options').length !== 1) return unknown('DOCUMENT_OPTION_ROOT');
+            if (doc.querySelectorAll('#prod_goods_form').length !== 1) return unknown('PURCHASE_SCOPE');
             // Never count script/style wording (present even on sale pages).
             for (const node of doc.querySelectorAll('script,style,noscript,template,iframe,object,embed')) node.remove();
             for (const node of [...doc.querySelectorAll('*')]) if (hidden(node)) node.remove();
             const roots = doc.querySelectorAll('#prod_options');
             if (roots.length !== 1) return unknown('DOCUMENT_OPTION_ROOT');
             const root = roots[0];
-            // Candidate selector only: verify actual purchase-area markup in paired
-            // captures before activation. Broad body text is a veto, not positive proof.
-            const scope = root.parentElement?.closest('.shop_view, ._shop_view, [data-product-code], [data-product-no]');
-            if (!scope || scope.querySelectorAll('#prod_options').length !== 1) return unknown('PURCHASE_SCOPE');
+            // The six 2026-12-02 captures use this form. The body.shop_view
+            // wrapper is lost during inert template parsing; never broaden to body.
+            const scope = doc.querySelector('#prod_goods_form.goods_form');
+            if (!scope || !scope.contains(root) || scope.querySelectorAll('#prod_options').length !== 1)
+              return unknown('PURCHASE_SCOPE');
             const area = text(scope.textContent);
             const body = text(doc.textContent);
             const buy = purchase(scope);

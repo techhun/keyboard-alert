@@ -367,8 +367,10 @@ const metadata49B = (overrides = {}) => ({prod_idx: 1228, require_option_count: 
 function document49B(overrides = {}, controls = '<button>구매하기</button>', extra = '') {
   return '<html><head><script>SITE_SHOP_DETAIL.initDetail(' + JSON.stringify(metadata49B(overrides))
     + '); const messages = ["판매 기간이 마감된 상품입니다", "판매대기"]; </script>'
-    + '<style>/* 판매대기 */</style></head><body><div class="shop_view"><div id="prod_options"></div>'
-    + controls + '</div>' + extra + '</body></html>';
+    + '<style>/* 판매대기 */</style></head><body class="shop_view"><div id="prod_detail">'
+    + '<div class="goods_form_wrap"><div id="prod_goods_form" class="goods_form">'
+    + '<div class="opt-group"><div id="goods_wrap"><div id="prod_options"></div></div></div>'
+    + controls + '</div></div></div>' + extra + '</body></html>';
 }
 function input49B(html, overrides = {}) {
   return { productUrl: url, documentResponse: { url, status: 200, redirected: false, html }, ...overrides };
@@ -424,7 +426,7 @@ test('49B group gates: zero, multi, conflicting or unknown', async () => {
     document49B({prod_idx:9999}), document49B({require_option_count:'1x'}),
     document49B({is_soldout:'false'}), document49B({is_soldout:true}),
     document49B({options_hash:''}), document49B({}, '<div>상품 설명</div>'),
-    document49B().replace('class="shop_view"', 'class="unknown"'),
+    document49B().replace('id="prod_goods_form"', 'id="unknown"'),
     document49B().replace('</head>', '<script>SITE_SHOP_DETAIL.initDetail({});</script></head>'),
     document49B().replace('"prod_idx":1228', 'prod_idx:1228'),
     document49B().replace('"prod_idx":1228', '"prod_idx":9999,"prod_idx":1228')
@@ -478,4 +480,89 @@ test('49B raw markup is inert and never initiates resource loads or executes scr
     '<script>window.__49B_EXECUTED__=true;fetch("https://example.com/")</script>'
     + '<img src="https://example.com/image"><iframe src="https://example.com/frame"></iframe>')));
   assert.equal(result.decision, 'PARTIAL_REQUIRED');
+});
+
+
+// Minimal contract fixtures derived from the six 2026-12-02 sanitized captures.
+// The full private capture archive is NOT committed. The raw body wrapper is
+// stripped by template parsing, and mobile sold-out controls remain in markup.
+const retainedSoldoutControls49B = '<div class="buy_btns mobile _mobile_action_btn_wrap">'
+  + '<div class="pay-box no-pay-btn btn-soldout"><div class="cart_btn_child _cart_btn_child">'
+  + '<a class="btn defualt-cart">장바구니</a></div>'
+  + '<a class="btn defualt buy bg-brand btn-soldout-before">구매하기</a></div></div>';
+test('49B captured purchase-form contract: body wrapper loss and retained sold-out mobile controls', async () => {
+  const valid = await inspect49B(input49B(document49B()));
+  assert.equal(valid.productStatus, 'SALE');
+  const soldMulti = await inspect49B(input49B(document49B({is_soldout:true,require_option_count:2}, retainedSoldoutControls49B)));
+  assert.equal(soldMulti.productStatus, 'OUTOFSTOCK');
+  assert.equal(soldMulti.reason, 'MULTI_GROUP');
+  const soldSingle = await inspect49B(input49B(document49B({is_soldout:true}, retainedSoldoutControls49B),
+    {partialResponse:partial49B(wrap(row('Sold',false,null)))}));
+  assert.equal(soldSingle.productStatus, 'OUTOFSTOCK');
+  assert.equal(soldSingle.reason, 'PARTIAL_IDENTITY_UNPROVEN');
+  const contradictory = await inspect49B(input49B(document49B({is_soldout:true},
+    retainedSoldoutControls49B + '<a class="btn _btn_buy">구매하기</a>')));
+  assert.equal(contradictory.reason, 'SOLDOUT_CONFLICT');
+  for (const markup of [retainedSoldoutControls49B,
+    '<div aria-disabled="true"><button>구매하기</button></div>',
+    '<fieldset disabled><button>구매하기</button></fieldset>',
+    '<div class="disabled"><a>장바구니</a></div>',
+    '<a class="btn-soldout-before">구매하기</a>']) {
+    const inactive = await inspect49B(input49B(document49B({is_soldout:false}, markup)));
+    assert.equal(inactive.decision, 'FALLBACK');
+    assert.equal(inactive.reason, 'SALE_UNVERIFIED');
+  }
+});
+test('49B purchase scope cannot be broadened or disambiguated by hiding duplicates', async () => {
+  for (const html of [
+    document49B().replace('id="prod_goods_form"', 'id="other"'),
+    document49B().replace('class="goods_form"', 'class="other"'),
+    document49B({}, undefined, '<div id="prod_goods_form" hidden></div>'),
+    document49B({}, undefined, '<div id="prod_goods_form" class="goods_form"></div>'),
+    document49B({}, undefined, '<div id="prod_options" hidden></div>'),
+    document49B().replace('<div id="prod_options"></div>','').replace('</body>','<div id="prod_options"></div></body>'),
+    document49B({}, '<div>설명</div>', '<a>구매하기</a>')
+  ]) {
+    const result = await inspect49B(input49B(html));
+    assert.equal(result.decision,'FALLBACK');
+    assert.equal(result.productStatus,'UNKNOWN');
+  }
+});
+
+// Optional read-only capture replay. Set this to the extracted private package
+// directory containing manifest.json, not a shop URL. No request headers were
+// preserved; the public Referer is reconstructed from the recorded product URL.
+// 1228's document and partial come from different rounds. This is compatibility
+// evidence, NOT simultaneous capture parity or production application coverage.
+const captureDir49B = process.env.RESTOCK_SWAGKEY_49B_CAPTURE_DIR;
+test('49B six sanitized original captures (offline, external archive)', {skip: !captureDir49B}, async () => {
+  const {resolve, sep} = await import('node:path');
+  const dir = resolve(captureDir49B);
+  const readCapture = path => {
+    const full = resolve(dir,path);
+    assert.ok(full.startsWith(dir + sep),'capture path escapes package');
+    return readFileSync(full,'utf8');
+  };
+  const manifest = JSON.parse(readCapture('manifest.json'));
+  const expected = {
+    '1228':['SALE','PARTIAL_CANDIDATE',null,10],
+    '1281':['SALE','DEFAULT_CANDIDATE',null,null],
+    '1178':['CLOSED','STATE_ONLY_CANDIDATE',null,null],
+    '1314':['OUTOFSTOCK','FALLBACK','MULTI_GROUP',null],
+    '1576':['SALE','PARTIAL_CANDIDATE',null,2],
+    '1802':['OUTOFSTOCK','FALLBACK','PARTIAL_IDENTITY_UNPROVEN',null]
+  };
+  assert.deepEqual(Object.keys(manifest.products).sort(),Object.keys(expected).sort());
+  for (const [idx,v] of Object.entries(manifest.products)) {
+    const html = readCapture(v.htmlFile);
+    const json = readCapture(v.partialFile);
+    const productUrl = v.request.requestUrl;
+    const input = {productUrl,documentResponse:{url:v.request.finalUrl,status:v.request.status,
+      redirected:v.request.redirect,html},partialResponse:{url:v.partialRequest.finalUrl,
+      status:v.partialRequest.status,redirected:v.partialRequest.redirect,
+      productIdx:idx,referer:productUrl,json}};
+    const actual = await inspect49B(input);
+    assert.deepEqual([actual.productStatus,actual.decision,actual.reason ?? null,actual.rowCount ?? null],expected[idx],idx);
+    console.log(JSON.stringify({idx,productStatus:actual.productStatus,decision:actual.decision,reason:actual.reason,rowCount:actual.rowCount}));
+  }
 });
