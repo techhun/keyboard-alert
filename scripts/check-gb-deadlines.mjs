@@ -1,7 +1,7 @@
 import { appendFile, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { dueGbReminders, discordGbReminder, reservedState, sentState, validateReminderState } from "./gb-deadline-core.mjs";
+import { dueGbReminders, discordGbReminder, reservedState, sentState, validateReminderState, shouldSkipEarlyScheduledGbReminder } from "./gb-deadline-core.mjs";
 
  const STATE_BRANCH = "gb-reminder-state";
 const STATE_FILE = "gb-deadline-state.json";
@@ -121,6 +121,10 @@ async function writeStepSummary({ degradedSources, skippedSources, sourceCounts 
 
 export async function runGbDeadlineCheck(now = new Date()) {
   const dryRun = (process.env.DRY_RUN ?? "").trim().toLowerCase() !== "false";
+  if (shouldSkipEarlyScheduledGbReminder(now, process.env.GITHUB_EVENT_NAME, dryRun)) {
+    console.log("Keyboard Alert GB scheduled backup skipped: before 08:00 KST; no Discord messages or state changes.");
+    return { dryRun: false, due: 0, sent: 0, skipped: 0, skipReason: "scheduled-before-primary", degraded: [], skippedSources: [] };
+  }
   // Read only the two verified watcher snapshots; no inventory/API lookups.
   // A vendor whose snapshot cannot be read is contained to that vendor.
   const readErrors = new Map();

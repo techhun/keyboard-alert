@@ -11,6 +11,14 @@ export function kstDay(now = new Date()) {
   return new Date(now.getTime() + KST_MS).toISOString().slice(0, 10);
 }
 
+// GitHub's daily 09:15 KST backup can arrive after midnight on the next day.
+// It must not send that day's reminders ahead of the 08:00 primary.
+export function shouldSkipEarlyScheduledGbReminder(now, eventName, dryRun) {
+  if (eventName !== "schedule" || dryRun) return false;
+  if (!(now instanceof Date) || !Number.isFinite(now.getTime())) throw new Error("Invalid reminder clock");
+  return new Date(now.getTime() + KST_MS).getUTCHours() < 8;
+}
+
 function dayTimestamp(day) {
   if (typeof day !== "string" || !VALID_DAY.test(day)) return NaN;
   const stamp = Date.parse(`${day}T00:00:00Z`);

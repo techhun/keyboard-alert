@@ -84,7 +84,7 @@ Fast/Slow 및 GB 주 스케줄 workflow는 선택적으로 Healthchecks.io Ping 
 | Slow | 20분 | 15분 | 최근 성공이 약 35분 이상 없을 때 감지 |
 | GB primary | 매일 08:00 KST (Cron `0 8 * * *`) | 30분 | 오전 정규 실행 누락/실패 감지 |
 
-GB의 cron-job.org 08:00 요청 body는 `{"ref":"main","inputs":{"dry_run":false,"primary":true}}`로 설정합니다. 기존 GitHub 예약 및 Pickle 예비 실행은 `primary`를 생략하여 주 실행 누락을 가리지 않도록 합니다. Dry-run은 heartbeat 및 시스템 오류 알림을 보내지 않습니다. 실발송 실행 자체가 실패하면 기존 시스템 Discord에도 오류 알림을 시도합니다. Heartbeat 성공은 workflow 완료 신호이며 개별 소스의 degraded/skipped 경고 또는 실제 Discord 수신을 보장하지 않습니다.
+GB의 cron-job.org 08:00 요청 body는 `{"ref":"main","inputs":{"dry_run":false,"primary":true}}`로 설정합니다. 기존 GitHub 예약 및 Pickle 예비 실행은 `primary`를 생략하여 주 실행 누락을 가리지 않도록 합니다. GitHub 자체 예약(`schedule`)이 자정을 넘어 지연되어 당일 08:00 KST 이전에 실행된 경우에는 발송 및 원장 변경 없이 종료합니다. 08:00 이후의 예비 발송, 명시적 dispatch, dry-run, 기존 중복 방지는 그대로 유지합니다. Dry-run은 heartbeat 및 시스템 오류 알림을 보내지 않습니다. 실발송 실행 자체가 실패하면 기존 시스템 Discord에도 오류 알림을 시도합니다. Heartbeat 성공은 workflow 완료 신호이며 개별 소스의 degraded/skipped 경고 또는 실제 Discord 수신을 보장하지 않습니다.
 
 Healthchecks.io Ping URL 자체가 인증 정보 역할을 하므로 저장소 코드나 로그에 직접 남기지 않고 GitHub Actions Secret으로만 관리합니다.
 
