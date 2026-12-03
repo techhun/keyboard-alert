@@ -165,7 +165,13 @@ async function transition(group, sourceKey, status, label, detail = '') {
   if (status === 'ok' && degraded.sources.length) status = 'degraded';
 
   if (status === 'degraded') {
-    const degradedSince = degraded.since || previous.degradedSince || now;
+    // Keep the continuous degraded episode clock until every fallback clears.
+    // A partially recovered source must not postpone the warning threshold.
+    const nowMs = Date.parse(now);
+    const validClocks = [previous.degradedSince, degraded.since]
+      .filter(value => typeof value === 'string' && Number.isFinite(Date.parse(value)) && Date.parse(value) <= nowMs)
+      .sort((a, b) => Date.parse(a) - Date.parse(b));
+    const degradedSince = validClocks[0] || now;
     const fallbackSources = degraded.sources.length
       ? degraded.sources
       : Array.isArray(previous.fallbackSources) ? previous.fallbackSources : [];

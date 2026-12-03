@@ -221,16 +221,18 @@ test('all four fallback sources are recorded and oldest active clock wins', () =
 
 test('partial recovery cannot clear an existing failure or degraded mode', () => {
   const since = new Date(Date.now() - 20 * 60000).toISOString();
+  const episodeStart = new Date(Date.now() - 90 * 60000).toISOString();
   const { source, stdout } = runTransition({
     status: 'fail', consecutiveFailures: 3, mode: 'degraded',
-    degradedSince: new Date(Date.now() - 90 * 60000).toISOString(),
+    degradedSince: episodeStart,
     fallbackSources: ['roadmap', 'instock']
   }, 'ok', {}, 'swagkeys', {}, { instock: since });
   assert.equal(source.status, 'fail');
   assert.equal(source.consecutiveFailures, 3);
   assert.equal(source.mode, 'degraded');
   assert.deepEqual(source.fallbackSources, ['instock']);
-  assert.equal(source.degradedSince, since);
+  assert.equal(source.degradedSince, episodeStart);
+  assert.match(stdout, /degraded warning not sent to Discord/);
   assert.doesNotMatch(stdout, /fail -> ok/);
 });
 
@@ -266,4 +268,40 @@ test('schedule-only degraded alerts preserve Pickle-only routing', () => {
   assert.equal(source.mode, 'degraded');
   assert.equal(source.degradedAlertedAt, undefined);
   assert.match(stdout, /degraded warning not sent to Discord \(Pickle reports this source\)/);
+});
+
+test('invalid or future episode clocks cannot defer degraded warning', () => {
+  const since = new Date(Date.now() - 90 * 60000).toISOString();
+  for (const previousClock of ['invalid', new Date(Date.now() + 3600000).toISOString()]) {
+    const { source, stdout } = runTransition({
+      status: 'ok', mode: 'degraded', degradedSince: previousClock
+    }, 'ok', {}, 'swagkeys', {}, { instock: since });
+    assert.equal(source.degradedSince, since);
+    assert.match(stdout, /degraded warning not sent to Discord/);
+  }
+});
+
+test('full recovery ends episode and later fallback starts a new clock', () => {
+  const first = new Date(Date.now() - 120 * 60000).toISOString();
+  const second = new Date(Date.now() - 10 * 60000).toISOString();
+  const { source: recovered } = runTransition({
+    status: 'ok', mode: 'degraded', degradedSince: first, fallbackSources: ['roadmap'], degradedAlertedAt: first
+  }, 'ok', {});
+  assert.deepEqual(recovered, { status: 'ok' });
+  const { source, stdout } = runTransition(recovered, 'ok', {}, 'swagkeys', {}, { reservations: second });
+  assert.equal(source.degradedSince, second);
+  assert.deepEqual(source.fallbackSources, ['reservations']);
+  assert.doesNotMatch(stdout, /degraded warning/);
+});
+
+test('continuous degraded episode keeps alert marker through partial recovery', () => {
+  const first = new Date(Date.now() - 120 * 60000).toISOString();
+  const second = new Date(Date.now() - 30 * 60000).toISOString();
+  const { source, stdout } = runTransition({
+    status: 'ok', mode: 'degraded', degradedSince: first, degradedAlertedAt: first, fallbackSources: ['roadmap', 'status']
+  }, 'ok', { status: second });
+  assert.equal(source.degradedSince, first);
+  assert.equal(source.degradedAlertedAt, first);
+  assert.deepEqual(source.fallbackSources, ['status']);
+  assert.doesNotMatch(stdout, /degraded warning/);
 });
