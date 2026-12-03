@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T08:51:11.940Z",
+  "updatedAt": "2026-12-03T09:21:08.664Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3486,6 +3486,38 @@
       "saleEnd": "2026-07-27",
       "status": "배송 중",
       "note": "예약판매 2026-07-02 ~ 2026-07-27",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "0d9132e44ecc440baf9a12dde5be228a",
+      "source": "SWAGKEYS",
+      "name": "Altair & Altair-X R2",
+      "eventType": "status_changed",
+      "before": "공제 중",
+      "after": "배송 중",
+      "occurredAt": "2026-12-03T09:21:08.664Z",
+      "categoryHint": "키보드",
+      "maker": "Cannonkeys",
+      "status": "배송 중",
+      "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "695bb0622a7f425ce87e3711c649b1a7",
+      "source": "SWAGKEYS",
+      "name": "SWS Beige",
+      "eventType": "status_changed",
+      "before": "공제 중",
+      "after": "생산 중",
+      "occurredAt": "2026-12-03T09:21:08.664Z",
+      "categoryHint": "키캡",
+      "maker": "Swagkeys",
+      "saleStart": "2026-11-18",
+      "saleEnd": "2026-12-02",
+      "status": "생산 중",
+      "note": "예약판매 2026-11-18 ~ 2026-12-02",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
     }

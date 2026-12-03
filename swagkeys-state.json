@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-03T08:51:12.378Z",
+  "updatedAt": "2026-12-03T09:21:08.664Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -475,7 +475,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-03T08:51:11.921Z",
+    "updatedAt": "2026-12-03T09:21:07.971Z",
     "sources": {
       "reservations": {
         "items": [
@@ -573,7 +573,7 @@
             "brands": [
               "Cannonkeys"
             ],
-            "status": "공제 중",
+            "status": "배송 중",
             "eta": "27년 1분기",
             "key": "키보드|altair & altair-x r2"
           },
@@ -752,7 +752,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "공제 중",
+            "status": "생산 중",
             "saleStart": "2026-11-18",
             "saleEnd": "2026-12-02",
             "eta": "26년 12월 31일",
@@ -1481,6 +1481,5 @@
     },
     "fallbackSince": {}
   },
-  "keepoddScheduleSeededAt": "2026-12-03T08:51:11.940Z",
   "fallbackSince": {}
 }
