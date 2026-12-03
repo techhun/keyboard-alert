@@ -6,8 +6,12 @@ import { chromium } from 'playwright';
 const source = readFileSync(new URL(
   '../android/restock-worker/app/src/main/java/com/techhun/keyboardalert/restock/SwagkeyScript.java',
   import.meta.url), 'utf8');
-const script = source.split('static final String SCRIPT = """')[1]
-  .split('""";')[0].replaceAll('\\\\', '\\');
+const javaScript = java => java.split('static final String SCRIPT = """')[1]
+  .split('"""')[0].replaceAll('\\\\','\\');
+const sharedRows = javaScript(readFileSync(new URL(
+  '../android/restock-worker/app/src/main/java/com/techhun/keyboardalert/restock/SwagkeyOptionRows.java',
+  import.meta.url),'utf8'));
+const script = javaScript(source).replace('/* SHARED_SWAGKEY_ROWS */',sharedRows);
 const legacy = readFileSync(new URL('./fixtures/restock-swagkey-1228-20261113.html', import.meta.url), 'utf8');
 const capturedV2 = readFileSync(new URL('./fixtures/restock-swagkey-1228-v2-20261128.html', import.meta.url), 'utf8');
 const url = 'https://www.swagkey.kr/227/?idx=1228';
@@ -565,4 +569,132 @@ test('49B six sanitized original captures (offline, external archive)', {skip: !
     assert.deepEqual([actual.productStatus,actual.decision,actual.reason ?? null,actual.rowCount ?? null],expected[idx],idx);
     console.log(JSON.stringify({idx,productStatus:actual.productStatus,decision:actual.decision,reason:actual.reason,rowCount:actual.rowCount}));
   }
+});
+
+
+// 49B-2A is an isolated admission contract; no HTTP or monitor integration.
+const candidateScript = javaScript(readFileSync(new URL(
+  '../android/restock-worker/app/src/main/java/com/techhun/keyboardalert/restock/SwagkeyCandidateScript.java',
+  import.meta.url),'utf8')).replace('/* LIGHTWEIGHT_CLASSIFIER */',lightweightScript)
+  .replace('/* SHARED_SWAGKEY_ROWS */',sharedRows);
+const candidateInput = (html, partial, cycle=7) => {
+  const input = input49B(html);
+  input.documentResponse.cycleId = cycle;
+  input.documentResponse.method = 'GET';
+  if (partial) input.partialResponse = {...partial,cycleId:cycle,method:'POST',
+    requestType:'prod',selectedRequireOptions:''};
+  return input;
+};
+const candidateContext = (ref, selectedIds, refCycle=7) => ({
+  active:true,productUrl:url,cycleId:7,reference:{cycleId:refCycle,result:ref},selectedIds
+});
+async function inspectCandidate(input,context) {
+  const page = await browser.newPage();
+  try {
+    let requests = 0;
+    await page.route('**/*', route => {requests++; return route.abort();});
+    const out = await page.evaluate(({code,input,context}) => {
+      const before = JSON.stringify({input,context});
+      const value = (0,eval)(code)(input,context);
+      return {value,unchanged:before === JSON.stringify({input,context}),
+        empty:document.body.children.length === 0};
+    },{code:candidateScript,input,context});
+    assert.equal(requests,0);
+    assert.equal(out.unchanged,true);
+    assert.equal(out.empty,true);
+    return out.value;
+  } finally { await page.close(); }
+}
+test('49B-2A shared row parser matches 49A complete snapshot and stable selected IDs', async () => {
+  const html = wrap(variants.map(v=>row(...v)).join(''));
+  const ref = await parse(html);
+  const ctx = candidateContext(ref,['imweb:Champagne / WKL','imweb:Silver / WK']);
+  const out = await inspectCandidate(candidateInput(document49B(),partial49B(html)),ctx);
+  assert.equal(out.decision,'CANDIDATE_ONLY');
+  assert.equal(out.parity,'SAME_CYCLE_MATCH');
+  assert.deepEqual(out.options,ref.options);
+  assert.deepEqual(out.options.map(o=>[o.id,o.available,o.stockQuantity]),
+    variants.map(([n,a,q])=>['imweb:'+n,a,a?q:0]));
+});
+test('49B-2A does not equate hash or historical stock with same-cycle parity', async () => {
+  const ref = await parse(wrap(row('A',true,2)+row('B',false,null)));
+  const changed = wrap(row('A',true,1)+row('B',true,null));
+  const input = candidateInput(document49B(),partial49B(changed));
+  const ctx = candidateContext(ref,['imweb:B']);
+  assert.equal((await inspectCandidate(input,ctx)).reason,'SNAPSHOT_MISMATCH');
+  const historical = await inspectCandidate(input,candidateContext(ref,['imweb:B'],6));
+  assert.equal(historical.decision,'CANDIDATE_ONLY');
+  assert.equal(historical.parity,'ID_SET_ONLY');
+  assert.deepEqual(historical.options.map(o=>[o.id,o.available,o.stockQuantity]),
+    [['imweb:A',true,1],['imweb:B',true,null]]);
+});
+test('49B-2A rejects missing extra duplicate foreign options and unverified selection', async () => {
+  const ref = await parse(wrap(row('A',true,2)+row('B',false,null)));
+  const ctx = candidateContext(ref,['imweb:A']);
+  for (const rows of [row('A',true,2),row('A',true,2)+row('B',false,null)+row('C',true,1),
+    row('A',true,2)+row('A',true,2),row('A',true,2,9999)+row('B',false,null),
+    row('A',true,2)+row('B',true,2147483648)]) {
+    assert.equal((await inspectCandidate(candidateInput(document49B(),partial49B(wrap(rows))),ctx)).decision,'FALLBACK');
+  }
+  const input = candidateInput(document49B(),partial49B(wrap(row('A',true,2)+row('B',false,null))));
+  for (const selectedIds of [[],['imweb:missing'],['imweb:A','imweb:A'],['A']])
+    assert.equal((await inspectCandidate(input,{...ctx,selectedIds})).reason,'SELECTION_MISMATCH');
+  assert.equal((await inspectCandidate(input,{...ctx,reference:null})).reason,'REFERENCE_REQUIRED');
+});
+test('49B-2A default needs same-cycle completed empty response, state-only never emits options', async () => {
+  const ref = await parse('<div id="prod_options"></div><button>구매하기</button>');
+  const ctx = candidateContext(ref,['default']);
+  const html = document49B({require_option_count:0});
+  const empty = partial49B('<div class="quantity"><input type="number"></div>');
+  const out = await inspectCandidate(candidateInput(html,empty),ctx);
+  assert.equal(out.decision,'CANDIDATE_ONLY');
+  assert.deepEqual(out.options,ref.options);
+  assert.equal((await inspectCandidate(candidateInput(html,null),ctx)).reason,'PARTIAL_REQUIRED');
+  assert.equal((await inspectCandidate(candidateInput(html,partial49B('<div class="option_title">옵션</div>')),ctx)).reason,'ZERO_GROUP_CONFLICT');
+  const closed = await inspectCandidate(candidateInput(document49B({},'<p>판매 기간이 마감된 상품입니다</p>'),null),ctx);
+  assert.deepEqual(closed,{decision:'STATE_ONLY',productStatus:'CLOSED'});
+  const pending = await inspectCandidate(candidateInput(document49B({},'<p>판매대기</p>'),null),ctx);
+  assert.deepEqual(pending,{decision:'STATE_ONLY',productStatus:'PENDING'});
+});
+test('49B-2A stale cycles discard and current restrictions precede early classifier decisions', async () => {
+  const ref = await parse(wrap(row('A',true,1)));
+  const ctx = candidateContext(ref,['imweb:A']);
+  const input = candidateInput(document49B(),partial49B(wrap(row('A',true,1))));
+  for (const c of [{...ctx,active:false},{...ctx,cycleId:8},{...ctx,productUrl:'https://www.swagkey.kr/227/?idx=9999'}])
+    assert.equal((await inspectCandidate(input,c)).decision,'DISCARD');
+  assert.equal((await inspectCandidate({...input,partialResponse:{...input.partialResponse,cycleId:6,status:429}},ctx)).decision,'DISCARD');
+  for (const status of [403,429]) {
+    for (const html of [document49B({require_option_count:0}),document49B({require_option_count:2}),
+      document49B({},'<p>판매대기</p>'),document49B()]) {
+      const out = await inspectCandidate(candidateInput(html,partial49B('',{status,retryAfter:'120'})),ctx);
+      assert.deepEqual(out,{decision:'BACKOFF',httpStatus:status,retryAfter:'120'});
+    }
+    const restricted = {...input,documentResponse:{...input.documentResponse,status,retryAfter:'60'}};
+    assert.deepEqual(await inspectCandidate(restricted,ctx),{decision:'BACKOFF',httpStatus:status,retryAfter:'60'});
+  }
+});
+test('49B-2A keeps deliberate multi-group and all-sold-out identity fallbacks', async () => {
+  const ref = await parse(wrap(row('A',true,1)));
+  const ctx = candidateContext(ref,['imweb:A']);
+  const multi = await inspectCandidate(candidateInput(document49B({require_option_count:2}),null),ctx);
+  assert.equal(multi.reason,'MULTI_GROUP');
+  const sold = await inspectCandidate(candidateInput(document49B({is_soldout:true},retainedSoldoutControls49B),
+    partial49B(wrap(row('A',false,null)))),ctx);
+  assert.equal(sold.reason,'PARTIAL_IDENTITY_UNPROVEN');
+});
+
+test('49B-2A requires initial request evidence and preserves document backoff despite an invalid partial envelope', async () => {
+  const ref = await parse(wrap(row('A',true,1)));
+  const ctx = candidateContext(ref,['imweb:A']);
+  const input = candidateInput(document49B(),partial49B(wrap(row('A',true,1))));
+  for (const change of [{method:'GET'},{requestType:'add'},{selectedRequireOptions:'group:value'},
+    {selectedRequireOptions:undefined}]) {
+    const actual = await inspectCandidate({...input,partialResponse:{...input.partialResponse,...change}},ctx);
+    assert.equal(actual.reason,'PARTIAL_REQUEST');
+  }
+  const doc = {...input.documentResponse,method:undefined};
+  assert.equal((await inspectCandidate({...input,documentResponse:doc},ctx)).reason,'DOCUMENT_METHOD');
+  const restricted = {...input,documentResponse:{...input.documentResponse,status:429,retryAfter:'60'},
+    partialResponse:{...input.partialResponse,referer:'https://example.com/'}};
+  assert.deepEqual(await inspectCandidate(restricted,ctx),{decision:'BACKOFF',httpStatus:429,retryAfter:'60'});
 });
