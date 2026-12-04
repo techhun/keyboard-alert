@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-03T16:31:14.348Z",
+  "updatedAt": "2026-12-04T14:31:46.675Z",
   "rows": [
     {
       "sourceId": "keyboard",
@@ -448,16 +448,6 @@
       "sourceLabel": "Keyboard",
       "sourceEmoji": "⌨️",
       "sourceUrl": "https://prototypist.notion.site/57d8169dada041f6b52b1d091e3e2c97?v=449c85bd9a29455fa8d1330e23680c5a",
-      "itemUrl": "https://prototypist.notion.site/S46-R3-40-364042334154803d9345d0b3c6db60c0",
-      "product": "S46 R3 40%",
-      "status": "In Quality Control",
-      "expectedShipping": "Q4 2026"
-    },
-    {
-      "sourceId": "keyboard",
-      "sourceLabel": "Keyboard",
-      "sourceEmoji": "⌨️",
-      "sourceUrl": "https://prototypist.notion.site/57d8169dada041f6b52b1d091e3e2c97?v=449c85bd9a29455fa8d1330e23680c5a",
       "itemUrl": "https://prototypist.notion.site/21XX-22904233415480e29398fdf5d2db9b3a",
       "product": "21XX",
       "status": "In Quality Control",
@@ -488,9 +478,19 @@
       "sourceLabel": "Keyboard",
       "sourceEmoji": "⌨️",
       "sourceUrl": "https://prototypist.notion.site/57d8169dada041f6b52b1d091e3e2c97?v=449c85bd9a29455fa8d1330e23680c5a",
+      "itemUrl": "https://prototypist.notion.site/S46-R3-40-364042334154803d9345d0b3c6db60c0",
+      "product": "S46 R3 40%",
+      "status": "Shipping to Customers",
+      "expectedShipping": "Q4 2026"
+    },
+    {
+      "sourceId": "keyboard",
+      "sourceLabel": "Keyboard",
+      "sourceEmoji": "⌨️",
+      "sourceUrl": "https://prototypist.notion.site/57d8169dada041f6b52b1d091e3e2c97?v=449c85bd9a29455fa8d1330e23680c5a",
       "itemUrl": "https://prototypist.notion.site/AK75-31804233415480a9aeddd19fd33c3d94",
       "product": "AK75",
-      "status": "Shipping to Customers",
+      "status": "Completed",
       "expectedShipping": "Q2 2026"
     },
     {
@@ -730,16 +730,6 @@
       "sourceUrl": "https://prototypist.notion.site/57d8169dada041f6b52b1d091e3e2c97?v=449c85bd9a29455fa8d1330e23680c5a",
       "itemUrl": "https://prototypist.notion.site/DK1-60-292042334154808c9cc6e8083cc89b13",
       "product": "DK1-60%",
-      "status": "Completed",
-      "expectedShipping": "Q2 2026"
-    },
-    {
-      "sourceId": "keyboard",
-      "sourceLabel": "Keyboard",
-      "sourceEmoji": "⌨️",
-      "sourceUrl": "https://prototypist.notion.site/57d8169dada041f6b52b1d091e3e2c97?v=449c85bd9a29455fa8d1330e23680c5a",
-      "itemUrl": "https://prototypist.notion.site/Matrix-Lab-Noos-Wing-292042334154809bb4add1ce4ffe9c8f",
-      "product": "Matrix Lab Noos Wing",
       "status": "Completed",
       "expectedShipping": "Q2 2026"
     },
@@ -1834,5 +1824,8 @@
       "expectedShipping": "Q3 2026"
     }
   ],
-  "fallbackSince": {}
+  "fallbackSince": {
+    "gmk": "2026-12-04T14:31:28.832Z",
+    "keyset": "2026-12-04T14:31:41.375Z"
+  }
 }
