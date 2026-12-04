@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-04T04:51:06.480Z",
+  "updatedAt": "2026-12-04T06:10:53.508Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -11,8 +11,8 @@
     "koyo": "2026-11-30"
   },
   "announcement": {
-    "heading": "업데이트(26.11.20)",
-    "content": "4분기 키캡의 일부가 2027년도 공제로 변경되었습니다. / A few keycap set GBs have been delayed until 2027.\nSWG Koyo의 키팅 및 렌더가 추가되었습니다. / SWG Koyo’s kitting and renders have been added."
+    "heading": "업데이트(26.12.04)",
+    "content": "SWG Cadet들의 주문 수량이 업데이트 되었습니다. / SWG Cadets order quantity has been updated.\n4분기 키캡의 일부가 2027년도 공제로 변경되었습니다. / A few keycap set GBs have been delayed until 2027."
   },
   "quarters": {
     "Q1": [
@@ -274,18 +274,6 @@
       "currentStatus": "생산 대기중 (Awaiting Production)"
     },
     {
-      "product": "TARS",
-      "groupBuy": 100,
-      "waitingProduction": 100,
-      "inProduction": 0,
-      "shipping": 0,
-      "fulfilled": 0,
-      "inStock": 0,
-      "colorMatching": "In Progress",
-      "eta": "2027-02-08",
-      "currentStatus": "생산 대기중 (Awaiting Production)"
-    },
-    {
       "product": "Midnight Rainbow",
       "groupBuy": 100,
       "waitingProduction": 100,
@@ -294,7 +282,19 @@
       "fulfilled": 0,
       "inStock": 0,
       "colorMatching": "Complete",
-      "eta": "",
+      "eta": "2027-01-29",
+      "currentStatus": "생산 대기중 (Awaiting Production)"
+    },
+    {
+      "product": "TARS",
+      "groupBuy": 100,
+      "waitingProduction": 100,
+      "inProduction": 0,
+      "shipping": 0,
+      "fulfilled": 0,
+      "inStock": 0,
+      "colorMatching": "In Progress",
+      "eta": "2027-02-12",
       "currentStatus": "생산 대기중 (Awaiting Production)"
     },
     {
@@ -306,7 +306,7 @@
       "fulfilled": 0,
       "inStock": 0,
       "colorMatching": "In Progress",
-      "eta": "",
+      "eta": "2027-02-26",
       "currentStatus": "생산 대기중 (Awaiting Production)"
     },
     {
@@ -318,7 +318,7 @@
       "fulfilled": 0,
       "inStock": 0,
       "colorMatching": "Complete",
-      "eta": "",
+      "eta": "2027-03-12",
       "currentStatus": "예약판매 진행중 (in GB)"
     },
     {
@@ -330,7 +330,7 @@
       "fulfilled": 0,
       "inStock": 0,
       "colorMatching": "In Progress",
-      "eta": "",
+      "eta": "2027-03-29",
       "currentStatus": "생산 대기중 (Awaiting Production)"
     },
     {
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-04T04:51:05.988Z",
+    "updatedAt": "2026-12-04T06:10:51.663Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1485,5 +1485,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-12-04T06:10:51.676Z",
   "fallbackSince": {}
 }
