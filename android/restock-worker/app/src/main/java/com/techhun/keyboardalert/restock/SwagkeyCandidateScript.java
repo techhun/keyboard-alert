@@ -106,7 +106,7 @@ final class SwagkeyCandidateScript {
             const ref = context.reference;
             if (!ref || !validCycle(ref.cycleId) || ref.cycleId > context.cycleId
                 || ref.result?.ok !== true || ref.result.pageUrl !== u.href
-                || (gate.decision === 'PARTIAL_CANDIDATE' && ref.result.source !== 'SWAGKEY_DOM'))
+                || (gate.decision === 'PARTIAL_CANDIDATE' ? ref.result.source !== 'SWAGKEY_DOM' : ref.result.source !== undefined))
               return fallback('REFERENCE_REQUIRED');
             const expected = indexOptions(ref.result.options, gate.decision);
             if (!expected || expected.size !== actual.size

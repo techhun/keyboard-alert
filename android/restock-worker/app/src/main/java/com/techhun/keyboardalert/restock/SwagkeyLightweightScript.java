@@ -20,6 +20,7 @@ final class SwagkeyLightweightScript {
                   || u.username || u.password || u.port || u.hash) return null;
               const query = u.searchParams.getAll('idx');
               const path = u.pathname.match(/^\\/shop_view\\/(\\d+)\\/?$/);
+              if (!path && !/^\\/(?:[1-9]\\d*|shop_view)\\/?$/.test(u.pathname)) return null;
               if (query.length > 1 || (query.length && path && query[0] !== path[1])) return null;
               const idx = query[0] || path?.[1] || '';
               if (!/^[1-9]\\d*$/.test(idx)) return null;
@@ -40,6 +41,24 @@ final class SwagkeyLightweightScript {
           const hash = value => typeof value === 'string' && /^[a-f0-9]{40}$/i.test(value);
           // Only accept a single strict JSON argument. Do not eval site JS. Unknown
           // object literal formats intentionally fall back until real fixtures prove them.
+          // JSON.parse accepts repeated keys (including escaped spellings).
+          // Scan complete JSON string tokens, decode property names, and reject
+          // duplicates of protected keys even in nested objects.
+          const protectedJson = (raw, required, optional = []) => {
+            const data = JSON.parse(raw);
+            if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+            const counts = new Map();
+            const protectedKeys = new Set([...required,...optional]);
+            for (const m of raw.matchAll(/"(?:\\\\.|[^"\\\\])*"\\s*(:)?/g)) {
+              if (!m[1]) continue;
+              const key = JSON.parse(m[0].slice(0,m[0].lastIndexOf(':')).trim());
+              if (protectedKeys.has(key)) counts.set(key,(counts.get(key)||0)+1);
+            }
+            const own = key => Object.prototype.hasOwnProperty.call(data,key);
+            if (required.some(key => !own(key) || counts.get(key) !== 1)
+                || optional.some(key => (counts.get(key)||0) !== (own(key)?1:0))) return null;
+            return data;
+          };
           const metadata = doc => {
             const matches = [];
             for (const node of doc.querySelectorAll('script:not([src])')) {
@@ -65,13 +84,10 @@ final class SwagkeyLightweightScript {
                 }
                 if (depth !== 0 || !/^\\s*\\)/.test(script.slice(i+1))) return null;
                 let data;
-                try { data = JSON.parse(script.slice(start, i + 1)); } catch (_) { return null; }
-                // Reject duplicated important fields rather than silently taking the
-                // last JSON value. Nested duplicate names also conservatively fall back.
-                const raw = script.slice(start, i + 1);
-                for (const key of ['prod_idx','require_option_count','is_soldout','options_hash','prod_edit_time']) {
-                  if ([...raw.matchAll(new RegExp('"' + key + '"\\\\s*:', 'g'))].length !== 1) return null;
-                }
+                try { data = protectedJson(script.slice(start,i+1),
+                  ['prod_idx','require_option_count','is_soldout','options_hash','prod_edit_time']); }
+                catch (_) { return null; }
+                if (!data) return null;
                 matches.push(data);
               }
             }
@@ -147,18 +163,16 @@ final class SwagkeyLightweightScript {
             // CLOSED/PENDING may display stale available options; keep the product
             // state distinct from option inventory. Never generate a stock snapshot.
             if (state === 'CLOSED' || state === 'PENDING') return { ...facts, decision: 'STATE_ONLY_CANDIDATE' };
-            if (groups === 0) {
-              if (root.querySelector(optionMarkers)) return fallback('ZERO_GROUP_CONFLICT');
-              return { ...facts, decision: 'DEFAULT_CANDIDATE' };
-            }
+            if (groups === 0 && doc.querySelector(optionMarkers)) return fallback('ZERO_GROUP_CONFLICT');
             const partial = input.partialResponse;
-            if (!partial) return { ...facts, decision: 'PARTIAL_REQUIRED' };
+            if (!partial) return { ...facts, decision: groups === 0 ? 'DEFAULT_CANDIDATE' : 'PARTIAL_REQUIRED' };
             if (partial.url !== expected.origin + '/shop/load_option.cm' || partial.redirected !== false
                 || partial.productIdx !== expected.idx || partial.referer !== expected.url) return fallback('PARTIAL_IDENTITY');
             if (partial.status === 429 || partial.status === 403) return limited(partial.status);
             if (partial.status !== 200 || !bounded(partial.json)) return fallback('PARTIAL_RESPONSE');
             let payload;
-            try { payload = JSON.parse(partial.json); } catch (_) { return fallback('PARTIAL_JSON'); }
+            try { payload = protectedJson(partial.json,['msg','options_hash','option_html'],['prod_idx']); }
+            catch (_) { return fallback('PARTIAL_JSON'); }
             if (!payload || payload.msg !== 'SUCCESS' || payload.options_hash !== meta.options_hash
                 || (Object.prototype.hasOwnProperty.call(payload, 'prod_idx') && String(payload.prod_idx) !== expected.idx)
                 || !bounded(payload.option_html)) return fallback('PARTIAL_METADATA');
@@ -166,8 +180,15 @@ final class SwagkeyLightweightScript {
             const partialRoots = fragment.querySelectorAll('#prod_options');
             if (partialRoots.length > 1) return fallback('PARTIAL_ROOT');
             const optionRoot = partialRoots[0] || fragment;
+            if (groups === 0) {
+              if (fragment.querySelector(optionMarkers)) return fallback('ZERO_GROUP_CONFLICT');
+              return { ...facts, decision: 'DEFAULT_CANDIDATE' };
+            }
+            // Never ignore required markers or groups elsewhere in the returned fragment.
+            if ([...fragment.querySelectorAll(optionMarkers)].some(el => !optionRoot.contains(el)))
+              return fallback('PARTIAL_OPTION_SCOPE');
             const rows = [...optionRoot.querySelectorAll('._form_select_wrap .dropdown-item a._requireOption')];
-            if (!rows.length || rows.length > 200 || rows.length !== optionRoot.querySelectorAll('a._requireOption').length)
+            if (!rows.length || rows.length > 200 || rows.length !== fragment.querySelectorAll('._requireOption').length)
               return fallback('PARTIAL_ROWS');
             const rowGroups = new Set(rows.map(row => row.closest('._form_select_wrap')));
             if (rowGroups.size !== 1 || rowGroups.has(null)) return fallback('PARTIAL_GROUPS');
