@@ -45,9 +45,20 @@ export const MAX_DELIVERY_ATTEMPTS = 6;
 export const MAX_EPISODES = 30;
 export const MARKER_VERSION = 2;
 // 카드 전달 실행이 살아 있는 동안(같은 시간대의 다른 실행) 카드를 또 열지 않는 유예 시간.
+// check.sh의 최악 소요(증거 수집 + 변동 수집)보다 넉넉해야 한다. check.sh 상단의
+// BUDGET 주석과 verification/check_sh_scenarios.py의 정합성 검사가 이 값을 함께 본다.
 export const DELIVERY_LEASE_MS = 10 * 60 * 1000;
 // 이 시간을 넘긴 lock 파일은 실행이 죽은 것으로 보고 회수한다.
 export const MARKER_LOCK_STALE_MS = 15 * 60 * 1000;
+// 수집 시점 snapshot이 이보다 오래되면 다른 실행의 증거를 재사용한 것으로 보고 멈춘다.
+export const SNAPSHOT_STALE_MS = 30 * 60 * 1000;
+// health 파일을 만든 commit 시각이 판정 대상 Slow 실행보다 이만큼 더 뒤면 다른(더 새로운)
+// 실행의 자료로 본다(시계 오차 허용치). health는 상태 전이 때만 커밋되므로 더 오래된 것은 정상.
+export const HEALTH_PERSIST_SKEW_MS = 10 * 60 * 1000;
+// Slow 워크플로의 SWAGKEYS 수집 단계 이름(정확히 일치해야 한다).
+export const SWAG_STEP_NAME = 'Check SWAGKEYS roadmap';
+const FIXED_SHA_RE = /^[0-9a-f]{40}$/i;
+const SHA256_RE = /^[0-9a-f]{64}$/i;
 
 const ACTIONABLE_ACTIONS = new Set(['alert', 'retry-alert', 'recover', 'retry-recover', 'escalate']);
 const CLOCK_FUTURE_TOLERANCE_MS = 5 * 60 * 1000;
@@ -104,6 +115,31 @@ export function normalizeMarker(raw) {
  * 마커 스키마 검사. corrupt면 그 내용으로는 아무 판정도 하지 않는다(fail-closed).
  * 읽을 수 있는 episode는 marker에 담아 돌려주므로 상태 확인용으로는 쓸 수 있다.
  */
+function inspectPending(pending, label, issues) {
+  if (typeof pending.intentId !== 'string' || !pending.intentId.trim()) {
+    issues.push({ code: 'pending-intent-missing', detail: label });
+  }
+  const attempts = Number(pending.attempts);
+  if (!Number.isFinite(attempts) || attempts < 0) {
+    issues.push({ code: 'pending-attempts-invalid', detail: label });
+  }
+  if (pending.createdAt !== undefined && pending.createdAt !== null && parseTimeMs(pending.createdAt) === null) {
+    issues.push({ code: 'pending-created-at-invalid', detail: label });
+  }
+  if (pending.leaseUntil !== undefined && pending.leaseUntil !== null && parseTimeMs(pending.leaseUntil) === null) {
+    issues.push({ code: 'pending-lease-invalid', detail: label });
+  }
+}
+
+function inspectDelivered(delivered, label, issues) {
+  if (parseTimeMs(delivered.notifiedAt) === null) {
+    issues.push({ code: 'delivered-time-invalid', detail: label });
+  }
+  if (delivered.attempts !== undefined && !Number.isFinite(Number(delivered.attempts))) {
+    issues.push({ code: 'delivered-attempts-invalid', detail: label });
+  }
+}
+
 export function inspectMarker(raw) {
   const issues = [];
   const marker = emptyMarker();
@@ -126,6 +162,7 @@ export function inspectMarker(raw) {
 
   if (!isPlainObject(raw.episodes)) {
     if (raw.episodes !== undefined) issues.push({ code: 'episodes-not-object', detail: typeof raw.episodes });
+    else if (Number(raw.version) === MARKER_VERSION) issues.push({ code: 'episodes-missing' });
     return { marker, corrupt: issues.length > 0, issues };
   }
 
@@ -138,15 +175,44 @@ export function inspectMarker(raw) {
       issues.push({ code: 'episode-degraded-since-invalid', detail: key });
       continue;
     }
-    for (const field of ['pendingAlert', 'pendingRecovery', 'deliveredAlert', 'deliveredRecovery']) {
+    if (!key.startsWith('swagkeys:')) {
+      issues.push({ code: 'episode-key-invalid', detail: key });
+    } else {
+      const keyMs = parseTimeMs(key.slice('swagkeys:'.length));
+      if (keyMs === null) issues.push({ code: 'episode-key-invalid', detail: key });
+      else if (keyMs !== parseTimeMs(value.degradedSince)) issues.push({ code: 'episode-key-mismatch', detail: key });
+    }
+    if (value.closedAt !== undefined && value.closedAt !== null) {
+      const closedMs = parseTimeMs(value.closedAt);
+      if (closedMs === null) issues.push({ code: 'episode-closed-at-invalid', detail: key });
+      else if (closedMs < parseTimeMs(value.degradedSince)) issues.push({ code: 'episode-closed-before-start', detail: key });
+    }
+    if (value.abandonedAt !== undefined && value.abandonedAt !== null && parseTimeMs(value.abandonedAt) === null) {
+      issues.push({ code: 'episode-abandoned-at-invalid', detail: key });
+    }
+    for (const field of ['pendingAlert', 'pendingRecovery', 'deliveredAlert', 'deliveredRecovery', 'pendingEscalate', 'deliveredEscalate']) {
       if (value[field] !== undefined && !isPlainObject(value[field])) {
         issues.push({ code: 'episode-field-invalid', detail: `${key}.${field}` });
       }
     }
-    for (const field of ['pendingAlert', 'pendingRecovery']) {
-      if (isPlainObject(value[field]) && !Number.isFinite(Number(value[field].attempts))) {
-        issues.push({ code: 'pending-attempts-invalid', detail: `${key}.${field}` });
-      }
+    for (const field of ['pendingAlert', 'pendingRecovery', 'pendingEscalate']) {
+      if (isPlainObject(value[field])) inspectPending(value[field], `${key}.${field}`, issues);
+    }
+    for (const field of ['deliveredAlert', 'deliveredRecovery', 'deliveredEscalate']) {
+      if (isPlainObject(value[field])) inspectDelivered(value[field], `${key}.${field}`, issues);
+    }
+    if (isPlainObject(value.pendingEscalate)
+      && !['alert', 'recovery'].includes(value.pendingEscalate.source)) {
+      issues.push({ code: 'escalate-source-invalid', detail: key });
+    }
+    if (isPlainObject(value.deliveredAlert) && isPlainObject(value.pendingAlert)) {
+      issues.push({ code: 'episode-alert-contradiction', detail: key });
+    }
+    if (isPlainObject(value.deliveredRecovery) && isPlainObject(value.pendingRecovery)) {
+      issues.push({ code: 'episode-recovery-contradiction', detail: key });
+    }
+    if (isPlainObject(value.deliveredEscalate) && isPlainObject(value.pendingEscalate)) {
+      issues.push({ code: 'episode-escalate-contradiction', detail: key });
     }
     marker.episodes[key] = clone(value);
   }
@@ -218,6 +284,15 @@ export function saveMarkerFile(file, marker) {
   fs.renameSync(tmp, file);
 }
 
+function isProcessAlive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return error?.code === 'EPERM';
+  }
+}
+
 /**
  * 마커 read-modify-write를 감싸는 advisory lock. 같은 시간대의 두 실행이 동시에
  * pending을 만들거나 지우지 않게 한다. lock을 못 잡으면 hold로 멈춘다.
@@ -230,8 +305,15 @@ export function acquireMarkerLock(file, { now = new Date().toISOString(), staleM
   if (dir && dir !== '.') fs.mkdirSync(dir, { recursive: true });
   const nowMs = parseTimeMs(now) ?? Date.now();
   const token = `${process.pid}-${nowMs}`;
+  const observe = () => {
+    try {
+      return { raw: fs.readFileSync(lockFile, 'utf8'), stat: fs.statSync(lockFile) };
+    } catch {
+      return null;
+    }
+  };
 
-  for (let attempt = 0; attempt < 2; attempt += 1) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
       const fd = fs.openSync(lockFile, 'wx');
       try {
@@ -263,36 +345,51 @@ export function acquireMarkerLock(file, { now = new Date().toISOString(), staleM
       if (!error || error.code !== 'EEXIST') {
         return { acquired: false, reason: 'marker-lock-error', detail: String(error?.message || error), lockFile, release };
       }
+      const observed = observe();
       let held = null;
       try {
-        held = JSON.parse(fs.readFileSync(lockFile, 'utf8'));
+        held = observed ? JSON.parse(observed.raw) : null;
       } catch {
         held = null;
       }
-      let heldMs = parseTimeMs(held?.at) ?? parseTimeMs(held?.atIso);
-      if (heldMs === null) {
-        try {
-          heldMs = Math.floor(fs.statSync(lockFile).mtimeMs);
-        } catch {
-          heldMs = null;
-        }
-      }
+      const heldMs = parseTimeMs(held?.at) ?? parseTimeMs(held?.atIso)
+        ?? (observed ? Math.floor(observed.stat.mtimeMs) : null);
       const ageMs = heldMs === null ? null : nowMs - heldMs;
-      const staleByClock = ageMs !== null && ageMs > staleMs;
-      const staleByMtime = (() => {
+      const stale = ageMs !== null && ageMs > staleMs;
+      const pid = Number(held?.pid);
+      const alive = Number.isInteger(pid) && pid > 0 ? isProcessAlive(pid) : null;
+      // 살아 있는 pid가 보유한 lock은 두 배로 오래된 경우에만 회수한다(실행 중인 mark/check 보호).
+      const reclaimable = stale && (alive !== true || ageMs > staleMs * 2);
+      if (attempt < 2 && reclaimable && observed) {
+        // 회수 경합: reclaim guard를 잡은 한 프로세스만, 자신이 관찰한 lock 그대로일 때만 지운다.
+        // (그 사이 새로 잡힌 lock을 훔치지 않는다.)
+        const guardFile = `${lockFile}.reclaim`;
+        let guard = null;
         try {
-          return nowMs - Math.floor(fs.statSync(lockFile).mtimeMs) > staleMs;
+          guard = fs.openSync(guardFile, 'wx');
         } catch {
-          return false;
+          guard = null;
         }
-      })();
-      if (attempt === 0 && (staleByClock || staleByMtime)) {
-        try {
-          fs.unlinkSync(lockFile);
-        } catch {
-          // 다른 실행이 먼저 회수했으면 다시 잡아 본다.
+        if (guard !== null) {
+          try {
+            const again = observe();
+            if (again && again.raw === observed.raw) {
+              try {
+                fs.unlinkSync(lockFile);
+              } catch {
+                // 다른 실행이 먼저 회수했으면 다시 잡아 본다.
+              }
+            }
+          } finally {
+            fs.closeSync(guard);
+            try {
+              fs.unlinkSync(guardFile);
+            } catch {
+              // 이미 없으면 그만.
+            }
+          }
+          continue;
         }
-        continue;
       }
       return {
         acquired: false,
@@ -390,8 +487,12 @@ export function summarizeSlowRun(raw, nowMs) {
     fresh: false,
     freshReason: 'run-lookup-failed',
     runId: null,
+    attempt: null,
     conclusion: null,
+    startedAt: null,
     finishedAt: null,
+    createdMs: null,
+    finishedMs: null,
     ageMs: null,
     swagStep: null,
     log: summarizeSwagLog('')
@@ -413,27 +514,74 @@ export function summarizeSlowRun(raw, nowMs) {
   const latest = completed[0];
   const conclusion = text(latest.run.conclusion) || 'unknown';
   const runId = latest.run.databaseId ?? null;
+  const startedMs = parseTimeMs(latest.run.createdAt);
+  const startedAt = startedMs === null ? null : new Date(startedMs).toISOString();
   const finishedAt = new Date(latest.finishedMs).toISOString();
   const ageMs = nowMs - latest.finishedMs;
+  const listAttempt = Number(latest.run.attempt);
 
   const view = isPlainObject(raw.view) ? raw.view : null;
   const viewRunId = view?.databaseId ?? null;
-  if (!view || (viewRunId !== null && runId !== null && String(viewRunId) !== String(runId))) {
+  // 실행 상세는 반드시 같은 실행 ID를 스스로 가져야 한다(ID가 없는 상세는 다른 실행일 수 있다).
+  if (!view || viewRunId === null || String(viewRunId).length === 0
+    || (runId !== null && String(viewRunId) !== String(runId))) {
     return {
       ...unavailable,
       available: true,
       reason: 'run-detail-unavailable',
       freshReason: 'run-detail-unavailable',
       runId,
+      attempt: Number.isFinite(listAttempt) ? listAttempt : null,
       conclusion,
+      startedAt,
       finishedAt,
+      createdMs: startedMs,
+      finishedMs: latest.finishedMs,
+      ageMs,
+      log: summarizeSwagLog(raw.log)
+    };
+  }
+  const viewAttempt = Number(view.attempt);
+  if (Number.isFinite(listAttempt) && Number.isFinite(viewAttempt) && listAttempt !== viewAttempt) {
+    return {
+      ...unavailable,
+      available: true,
+      reason: 'run-attempt-mismatch',
+      freshReason: 'run-attempt-mismatch',
+      runId,
+      attempt: listAttempt,
+      conclusion,
+      startedAt,
+      finishedAt,
+      createdMs: startedMs,
+      finishedMs: latest.finishedMs,
+      ageMs,
+      log: summarizeSwagLog(raw.log)
+    };
+  }
+  const attempt = Number.isFinite(viewAttempt) ? viewAttempt : (Number.isFinite(listAttempt) ? listAttempt : null);
+  const viewUpdatedMs = parseTimeMs(view.updatedAt);
+  if (viewUpdatedMs !== null && Math.abs(viewUpdatedMs - latest.finishedMs) > 1000) {
+    return {
+      ...unavailable,
+      available: true,
+      reason: 'run-detail-mismatch',
+      freshReason: 'run-detail-mismatch',
+      runId,
+      attempt,
+      conclusion,
+      startedAt,
+      finishedAt,
+      createdMs: startedMs,
+      finishedMs: latest.finishedMs,
       ageMs,
       log: summarizeSwagLog(raw.log)
     };
   }
 
   const steps = flattenSteps(view);
-  const swagStep = steps.find((step) => /SWAGKEYS/i.test(step.name)) || null;
+  // 단계 이름은 정확히 일치해야 한다(다른 이름의 단계를 SWAGKEYS 수집으로 오인하지 않는다).
+  const swagStep = steps.find((step) => step.name === SWAG_STEP_NAME) || null;
   const log = summarizeSwagLog(raw.log);
 
   let freshReason = '';
@@ -451,12 +599,59 @@ export function summarizeSlowRun(raw, nowMs) {
     fresh: freshReason === '',
     freshReason,
     runId,
+    attempt,
     conclusion,
+    startedAt,
     finishedAt,
+    createdMs: startedMs,
+    finishedMs: latest.finishedMs,
     ageMs,
     swagStep,
     log
   };
+}
+
+function stripAnsi(text) {
+  return String(text).replace(/\u001b\[[0-9;]*m/g, '');
+}
+
+/**
+ * `gh run view --log`는 각 줄을 `<job>\t<step>\t<timestamp> <message>`로 준다.
+ * 실제 실행 로그에는 (1) 다른 단계의 npm 테스트 이름·Checkout 브랜치 목록에도 "SWAGKEYS"가
+ * 들어가고, (2) 워크플로 YAML의 `run:` 블록(echo 'SWAGKEYS is temporarily unavailable…')이
+ * `##[group]Run` ~ `##[endgroup]` 사이에 그대로 찍힌다. 그 줄들을 판정에 쓰면 항상 하드 실패로
+ * 보이므로, SWAGKEYS 수집 단계 안에서 group 블록을 제외한 줄만 쓴다.
+ * step 컬럼이 없는 합성 로그(테스트·수동 캡처)는 전체 줄을 그대로 본다.
+ */
+function relevantSwagLines(logText) {
+  const out = [];
+  let inGroup = false;
+  let sawStepColumn = false;
+  for (const rawLine of logText.split(/\r?\n/)) {
+    const match = rawLine.match(/^[^\t]*\t([^\t]+)\t(.*)$/);
+    if (match) {
+      sawStepColumn = true;
+      const step = stripAnsi(match[1]).trim();
+      if (step !== SWAG_STEP_NAME) continue;
+      const message = match[2];
+      if (/##\[group\]Run\b/.test(message)) {
+        inGroup = true;
+        continue;
+      }
+      if (inGroup) {
+        if (/##\[endgroup\]/.test(message)) inGroup = false;
+        continue;
+      }
+      out.push(message);
+      continue;
+    }
+    if (!sawStepColumn) out.push(rawLine);
+  }
+  return out
+    .map(stripAnsi)
+    .filter((line) => /SWAGKEYS/i.test(line))
+    // 워크플로 스크립트가 echo로 출력하는 줄(실패 메시지 원문)은 실행 결과가 아니다.
+    .filter((line) => !/(^|\s)echo\s+['"]/.test(line));
 }
 
 /**
@@ -492,7 +687,7 @@ export function summarizeSwagLog(logText) {
     systemRecovered: false
   };
   if (typeof logText !== 'string' || !logText.trim()) return empty;
-  const lines = logText.split(/\r?\n/).filter((line) => /SWAGKEYS/i.test(line));
+  const lines = relevantSwagLines(logText);
   if (!lines.length) return empty;
 
   const fallbackSources = new Set();
@@ -646,6 +841,7 @@ export function decideDegradedAlert({
   marker,
   markerStatus = 'ok',
   snapshot = null,
+  healthDigest = '',
   now = new Date().toISOString()
 } = {}) {
   const nowMs = parseTimeMs(now);
@@ -677,22 +873,100 @@ export function decideDegradedAlert({
     swagStep: runInfo.swagStep ? runInfo.swagStep.conclusion : null,
     log: runInfo.log,
     logFallbackSources: runInfo.log.fallbackSources,
-    snapshot: snapshot ? { runId: snapshot.runId ?? null, healthRef: snapshot.healthRef ?? null } : null
+    snapshot: snapshot
+      ? {
+        runId: snapshot.runId ?? null,
+        attempt: snapshot.attempt ?? null,
+        healthRef: snapshot.healthRef ?? null,
+        healthCommitAt: snapshot.healthCommitAt ?? null,
+        collectedAt: snapshot.collectedAt ?? null
+      }
+      : null
   };
 
   const hold = (reason, extra = {}) => ({ action: 'hold', reason, evidence, marker: next, ...extra });
   const none = (reason, extra = {}) => ({ action: 'none', reason, evidence, marker: next, ...extra });
 
+  // 재시도 상한을 넘긴 알림/복구 카드를 운영자에게 한 번 더 알리는 카드(escalate).
+  // 카드 자체도 pending/intent/lease로 다룬다: 전달 전에 사라진 경우(출력 후 강제 종료)와
+  // 전달했는데 mark 전에 끝난 경우를 구분하고, 제한적으로 재시도한다.
+  const escalated = ({ episode, episodeKey, base, source, attempts, at }) => {
+    const pending = episode.pendingEscalate;
+    const delivered = episode.deliveredEscalate;
+    const payload = (extra) => ({ ...base, type: 'delivery-failed', escalateSource: source, ...extra });
+    if (delivered && delivered.source === source) {
+      return none('escalate-already-delivered', payload({ attempts }));
+    }
+    if (pending && isLeaseActive(pending, nowMs)) {
+      return none('delivery-in-flight', payload({
+        attempts,
+        escalateAttempts: pending.attempts,
+        intentId: pending.intentId,
+        leaseUntil: pending.leaseUntil
+      }));
+    }
+    if (pending && pending.source === source && Number(pending.attempts || 0) >= MAX_DELIVERY_ATTEMPTS) {
+      return none('escalate-retry-exhausted', payload({
+        attempts,
+        escalateAttempts: pending.attempts,
+        intentId: pending.intentId
+      }));
+    }
+    const retrying = Boolean(pending && pending.source === source);
+    const nextPending = pendingShape(retrying ? pending : null, at, nowMs, { episodeKey, kind: `escalate:${source}` });
+    nextPending.source = source;
+    episode.pendingEscalate = nextPending;
+    next.updatedAt = at;
+    pruneEpisodes(next, nowMs);
+    return {
+      action: 'escalate',
+      reason: retrying ? 'retry-escalate' : (source === 'alert' ? 'alert-retry-exhausted' : 'recovery-retry-exhausted'),
+      evidence,
+      marker: next,
+      ...payload({
+        attempts,
+        escalateAttempts: nextPending.attempts,
+        intentId: nextPending.intentId,
+        leaseUntil: nextPending.leaseUntil
+      })
+    };
+  };
+
   // 1) Slow 실행 자체를 확인할 수 없거나 최신이 아니면 아무것도 판정하지 않는다.
   if (!runInfo.available) return hold(runInfo.reason);
   if (!runInfo.fresh) return hold(runInfo.freshReason);
-  // 수집 시점에 묶은 실행·상태 파일 참조가 다르면 서로 다른 snapshot을 비교한 것이므로 멈춘다.
+  // 수집 시점에 묶은 실행·attempt·상태 파일 참조가 다르면 서로 다른 snapshot을 비교한 것이므로 멈춘다.
+  // healthRef는 이동하는 ref 이름이 아니라 수집 시점에 고정한 commit SHA여야 한다(다음 fetch로
+  // origin/watcher-state가 움직여도 같은 내용을 읽도록).
   if (snapshot) {
     if (snapshot.runId === undefined || snapshot.runId === null || String(snapshot.runId).length === 0) {
       return hold('run-snapshot-missing');
     }
     if (String(snapshot.runId) !== String(runInfo.runId ?? '')) return hold('run-snapshot-mismatch');
-    if (!snapshot.healthRef) return hold('health-ref-missing');
+    if (!FIXED_SHA_RE.test(String(snapshot.healthRef || ''))) return hold('health-ref-not-fixed');
+    const attempt = Number(snapshot.attempt);
+    if (snapshot.attempt === undefined || snapshot.attempt === null || snapshot.attempt === ''
+      || !Number.isFinite(attempt)) return hold('run-attempt-missing');
+    if (runInfo.attempt === null || attempt !== Number(runInfo.attempt)) return hold('run-attempt-mismatch');
+    const collectedMs = parseTimeMs(snapshot.collectedAt);
+    if (collectedMs === null || collectedMs > nowMs + CLOCK_FUTURE_TOLERANCE_MS) {
+      return hold('snapshot-collected-at-invalid');
+    }
+    if (nowMs - collectedMs > SNAPSHOT_STALE_MS) return hold('snapshot-stale');
+    const commitMs = parseTimeMs(snapshot.healthCommitAt);
+    if (commitMs === null) return hold('health-commit-missing');
+    // health 파일은 상태가 바뀔 때만 다시 커밋된다(system-health transition이 unchanged면 저장 안 함).
+    // 따라서 커밋 시각이 판정 대상 실행보다 오래된 것은 정상이다. 더 새로운 실행의 커밋이면
+    // 서로 다른 실행의 자료를 섞은 것이므로 멈춘다.
+    if (runInfo.finishedMs !== null && commitMs > runInfo.finishedMs + HEALTH_PERSIST_SKEW_MS) {
+      return hold('health-persist-newer');
+    }
+    if (!SHA256_RE.test(String(snapshot.healthSha256 || '')) || !SHA256_RE.test(String(healthDigest || ''))) {
+      return hold('health-digest-missing');
+    }
+    if (String(snapshot.healthSha256).toLowerCase() !== String(healthDigest).toLowerCase()) {
+      return hold('health-digest-mismatch');
+    }
   }
   if (runInfo.log.hardFail || healthInfo.hardFail) return hold('swagkeys-hard-fail');
   if (!healthInfo.available) return hold(healthInfo.reason);
@@ -745,24 +1019,9 @@ export function decideDegradedAlert({
       });
     }
     if (pending && Number(pending.attempts || 0) >= MAX_DELIVERY_ATTEMPTS) {
-      // 재시도를 조용히 멈추면 사용자는 영원히 모른다. 운영자 카드는 episode당 1회만 연다.
-      if (!episode.alertExhaustedAt) {
-        episode.alertExhaustedAt = now;
-        episode.alertEscalatedAt = now;
-        next.updatedAt = now;
-        pruneEpisodes(next, nowMs);
-        return {
-          action: 'escalate',
-          reason: 'alert-retry-exhausted',
-          evidence,
-          marker: next,
-          ...base,
-          type: 'delivery-failed',
-          attempts: pending.attempts,
-          intentId: pending.intentId
-        };
-      }
-      return none('retry-exhausted', { ...base, attempts: pending.attempts });
+      // 재시도를 조용히 멈추면 사용자는 영원히 모른다. 운영자 카드(escalate)를 연다.
+      if (!episode.alertExhaustedAt) episode.alertExhaustedAt = now;
+      return escalated({ episode, episodeKey, base, source: 'alert', attempts: pending.attempts, at: now });
     }
 
     const retrying = Boolean(pending);
@@ -826,27 +1085,28 @@ export function decideDegradedAlert({
   };
   if (episode.deliveredRecovery) return none('recovery-already-delivered', base);
 
+  // 알림 카드가 아직 전달 중(lease)이면 복구 카드를 먼저 열지 않고 전달 결과를 기다린다.
+  if (episode.pendingAlert && isLeaseActive(episode.pendingAlert, nowMs)) {
+    return none('alert-delivery-in-flight', {
+      ...base,
+      attempts: episode.pendingAlert.attempts,
+      intentId: episode.pendingAlert.intentId
+    });
+  }
+  // lease가 지난 pendingAlert는 전달 여부를 확인할 수 없다 → 미전달로 간주하고 정리한다.
+  // 카드가 실제로 도착했더라도 복구 카드가 미전달 사실을 한 번 더 알리므로 사용자는 놓치지 않는다.
+  if (episode.pendingAlert) {
+    episode.undeliveredAlertAttempts = Number(episode.pendingAlert.attempts || 0);
+    delete episode.pendingAlert;
+  }
+
   const pending = episode.pendingRecovery;
   if (pending && isLeaseActive(pending, nowMs)) {
     return none('delivery-in-flight', { ...base, attempts: pending.attempts, intentId: pending.intentId, leaseUntil: pending.leaseUntil });
   }
   if (pending && Number(pending.attempts || 0) >= MAX_DELIVERY_ATTEMPTS) {
-    if (!episode.recoveryExhaustedAt) {
-      episode.recoveryExhaustedAt = now;
-      next.updatedAt = now;
-      pruneEpisodes(next, nowMs);
-      return {
-        action: 'escalate',
-        reason: 'recovery-retry-exhausted',
-        evidence,
-        marker: next,
-        ...base,
-        type: 'delivery-failed',
-        attempts: pending.attempts,
-        intentId: pending.intentId
-      };
-    }
-    return none('retry-exhausted', { ...base, attempts: pending.attempts });
+    if (!episode.recoveryExhaustedAt) episode.recoveryExhaustedAt = now;
+    return escalated({ episode, episodeKey, base, source: 'recovery', attempts: pending.attempts, at: now });
   }
 
   const retrying = Boolean(pending);
@@ -876,17 +1136,44 @@ export function markDelivered(marker, { episodeKey, kind, intentId = '', now = n
   const nowMs = parseTimeMs(now);
   if (nowMs === null) throw new Error(`Invalid now: ${now}`);
   if (!episodeKey) throw new Error('episodeKey is required');
-  if (!['alert', 'recover'].includes(kind)) throw new Error(`Unknown kind: ${kind}`);
+  if (!['alert', 'recover', 'escalate'].includes(kind)) throw new Error(`Unknown kind: ${kind}`);
   const next = normalizeMarker(marker);
   const episode = next.episodes[episodeKey];
   if (!episode) return { marker: next, updated: false, reason: 'episode-not-found' };
   if (episode.abandonedAt) return { marker: next, updated: false, reason: 'episode-abandoned' };
+
+  if (kind === 'escalate') {
+    if (episode.deliveredEscalate) return { marker: next, updated: false, reason: 'already-delivered' };
+    if (episode.closedAt) return { marker: next, updated: false, reason: 'episode-closed' };
+    const escalatePending = episode.pendingEscalate;
+    if (!isPlainObject(escalatePending)) return { marker: next, updated: false, reason: 'no-pending-intent' };
+    if (intentId && escalatePending.intentId && intentId !== escalatePending.intentId) {
+      return { marker: next, updated: false, reason: 'intent-mismatch', expectedIntentId: escalatePending.intentId };
+    }
+    episode.deliveredEscalate = {
+      notifiedAt: now,
+      channel,
+      attempts: Number(escalatePending.attempts || 0) || 1,
+      intentId: escalatePending.intentId || null,
+      source: escalatePending.source || 'alert'
+    };
+    delete episode.pendingEscalate;
+    if (episode.deliveredEscalate.source === 'recovery') {
+      // 복구 카드도 상한을 넘겨 더 보낼 카드가 없다. 열린 episode가 영원히 남지 않게 닫는다.
+      episode.closedAt = now;
+      episode.closedReason = episode.deliveredAlert ? 'delivery-failed-closed' : 'alert-undelivered-delivery-failed';
+    }
+    next.updatedAt = now;
+    return { marker: next, updated: true, reason: '' };
+  }
 
   const pendingField = kind === 'alert' ? 'pendingAlert' : 'pendingRecovery';
   const deliveredField = kind === 'alert' ? 'deliveredAlert' : 'deliveredRecovery';
   const pending = episode[pendingField];
 
   if (episode[deliveredField]) return { marker: next, updated: false, reason: 'already-delivered' };
+  // 닫힌 episode의 늦은 알림 mark는 기록하지 않는다(복구 카드가 미전달 사실을 이미 알렸다).
+  if (episode.closedAt) return { marker: next, updated: false, reason: 'episode-closed' };
   if (!isPlainObject(pending)) return { marker: next, updated: false, reason: 'no-pending-intent' };
   if (intentId && pending.intentId && intentId !== pending.intentId) {
     return { marker: next, updated: false, reason: 'intent-mismatch', expectedIntentId: pending.intentId };
@@ -901,7 +1188,6 @@ export function markDelivered(marker, { episodeKey, kind, intentId = '', now = n
     };
     delete episode.pendingAlert;
     delete episode.alertExhaustedAt;
-    delete episode.alertEscalatedAt;
   } else {
     episode.deliveredRecovery = {
       notifiedAt: now,
@@ -911,6 +1197,11 @@ export function markDelivered(marker, { episodeKey, kind, intentId = '', now = n
     };
     delete episode.pendingRecovery;
     delete episode.recoveryExhaustedAt;
+    // 복구 중에도 전달되지 않은 알림 intent가 남아 있으면 시도 횟수만 남기고 정리한다.
+    if (isPlainObject(episode.pendingAlert)) {
+      episode.undeliveredAlertAttempts = Number(episode.pendingAlert.attempts || 0);
+      delete episode.pendingAlert;
+    }
     episode.recoveredAt = episode.recoveredAt || now;
     episode.closedAt = now;
     episode.closedReason = episode.deliveredAlert ? 'delivered' : 'alert-undelivered';
@@ -939,6 +1230,11 @@ export function summarizeMarker(marker) {
         recoveryDeliveredAt: episode.deliveredRecovery?.notifiedAt || null,
         recoveryPendingAttempts: Number(episode.pendingRecovery?.attempts || 0),
         recoveryPendingIntent: episode.pendingRecovery?.intentId || null,
+        escalateDeliveredAt: episode.deliveredEscalate?.notifiedAt || null,
+        escalateSource: episode.deliveredEscalate?.source || episode.pendingEscalate?.source || null,
+        escalatePendingAttempts: Number(episode.pendingEscalate?.attempts || 0),
+        escalatePendingIntent: episode.pendingEscalate?.intentId || null,
+        undeliveredAlertAttempts: Number(episode.undeliveredAlertAttempts || 0),
         undeliveredAlert: Boolean(isEpisodeOpen(episode) ? !episode.deliveredAlert && (episode.pendingAlert || episode.alertExhaustedAt) : episode.closedReason === 'alert-undelivered'),
         abandonedAt: episode.abandonedAt || null,
         abandonedReason: episode.abandonedReason || null,

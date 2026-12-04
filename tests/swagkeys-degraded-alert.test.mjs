@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 import {
   DEGRADED_ALERT_AFTER_MS,
@@ -95,12 +96,14 @@ const LOG_HARD_FAIL = [
   'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-03T23:51:34.6899999Z [system] SWAGKEYS: ok -> fail after 3 consecutive runs'
 ].join('\n');
 
-function slowRun({ nowMs = NOW_MS, ageMinutes = 4, conclusion = 'success', stepConclusion = 'success', log = LOG_FRESH, runId = 47223215878 } = {}) {
+function slowRun({ nowMs = NOW_MS, ageMinutes = 4, conclusion = 'success', stepConclusion = 'success', log = LOG_FRESH, runId = 47223215878, attempt = 1 } = {}) {
   const finishedAt = new Date(nowMs - ageMinutes * 60 * 1000).toISOString();
   return {
-    runs: [{ databaseId: runId, status: 'completed', conclusion, createdAt: finishedAt, updatedAt: finishedAt }],
+    runs: [{ databaseId: runId, attempt, status: 'completed', conclusion, createdAt: finishedAt, updatedAt: finishedAt }],
     view: {
       databaseId: runId,
+      attempt,
+      updatedAt: finishedAt,
       jobs: [{ name: 'monitor-slow', steps: [{ name: 'Check SWAGKEYS roadmap', conclusion: stepConclusion }] }]
     },
     log
@@ -509,7 +512,13 @@ test('P1: a delivery that exhausted its retries raises one operator card, then s
       firstSeenAt: since,
       lastSeenAt: since,
       fallbackSources: ['status'],
-      pendingAlert: { createdAt: since, attempts: MAX_DELIVERY_ATTEMPTS, lastAttemptAt: minutesAgo(60) }
+      pendingAlert: {
+        intentId: `swagkeys:${since}|alert|6`,
+        createdAt: since,
+        attempts: MAX_DELIVERY_ATTEMPTS,
+        lastAttemptAt: minutesAgo(60),
+        leaseUntil: minutesAgo(50)
+      }
     }
   });
   const decision = decideDegradedAlert({
@@ -524,15 +533,87 @@ test('P1: a delivery that exhausted its retries raises one operator card, then s
   assert.equal(decision.attempts, MAX_DELIVERY_ATTEMPTS);
   assert.ok(decision.marker.episodes[`swagkeys:${since}`].alertExhaustedAt);
   assert.equal(decision.marker.episodes[`swagkeys:${since}`].pendingAlert.attempts, MAX_DELIVERY_ATTEMPTS);
+  const escalatePending = decision.marker.episodes[`swagkeys:${since}`].pendingEscalate;
+  assert.equal(escalatePending.source, 'alert');
+  assert.equal(escalatePending.attempts, 1);
+  assert.equal(escalatePending.intentId, decision.intentId);
+
+  // 전달 전 lease 동안은 운영자 카드를 다시 열지 않는다.
+  const inFlight = decideDegradedAlert({
+    health: healthDegraded({ since }),
+    slowRun: slowRun({ nowMs: Date.parse(minutesAgo(-5)), log: LOG_DEGRADED_STATUS }),
+    marker: decision.marker,
+    now: minutesAgo(-5)
+  });
+  assert.equal(inFlight.action, 'none');
+  assert.equal(inFlight.reason, 'delivery-in-flight');
+  assert.equal(inFlight.marker.episodes[`swagkeys:${since}`].pendingEscalate.attempts, 1);
+  assert.equal(inFlight.escalateAttempts, 1);
+
+  // lease가 지나면 같은 운영자 카드를 한 번 더 열 수 있다(전달 실패 자동 재개).
+  const retried = decideDegradedAlert({
+    health: healthDegraded({ since }),
+    slowRun: slowRun({ nowMs: Date.parse(minutesAgo(-61)), log: LOG_DEGRADED_STATUS }),
+    marker: decision.marker,
+    now: minutesAgo(-61)
+  });
+  assert.equal(retried.action, 'escalate');
+  assert.equal(retried.reason, 'retry-escalate');
+  assert.equal(retried.attempts, MAX_DELIVERY_ATTEMPTS);
+  assert.equal(retried.escalateAttempts, 2);
+
+  // 운영자 카드를 실제로 보냈다면 mark --kind escalate로 닫고, 그 뒤에는 조용하다.
+  const marked = markDelivered(decision.marker, {
+    episodeKey: decision.episodeKey,
+    kind: 'escalate',
+    intentId: decision.intentId,
+    now: NOW
+  });
+  assert.equal(marked.updated, true);
+  assert.equal(marked.marker.episodes[`swagkeys:${since}`].deliveredEscalate.source, 'alert');
+  assert.equal(marked.marker.episodes[`swagkeys:${since}`].pendingEscalate, undefined);
+  assert.equal(marked.marker.episodes[`swagkeys:${since}`].closedAt, undefined, '알림 episode는 복구 전까지 열린 채로 둔다');
 
   const again = decideDegradedAlert({
     health: healthDegraded({ since }),
-    slowRun: slowRun({ nowMs: Date.parse(minutesAgo(-60)), log: LOG_DEGRADED_STATUS }),
-    marker: decision.marker,
-    now: minutesAgo(-60)
+    slowRun: slowRun({ nowMs: Date.parse(minutesAgo(-120)), log: LOG_DEGRADED_STATUS }),
+    marker: marked.marker,
+    now: minutesAgo(-120)
   });
   assert.equal(again.action, 'none');
-  assert.equal(again.reason, 'retry-exhausted');
+  assert.equal(again.reason, 'escalate-already-delivered');
+
+  // escalate를 보내지 못한 채 6회가 지나면 조용히 멈추고 status에만 남긴다.
+  const stuck = markerWith({
+    key: `swagkeys:${since}`,
+    value: {
+      degradedSince: since,
+      firstSeenAt: since,
+      fallbackSources: ['status'],
+      alertExhaustedAt: since,
+      pendingAlert: {
+        intentId: `swagkeys:${since}|alert|6`,
+        createdAt: since,
+        attempts: 6,
+        leaseUntil: minutesAgo(50)
+      },
+      pendingEscalate: {
+        intentId: `swagkeys:${since}|escalate:alert|6`,
+        source: 'alert',
+        createdAt: since,
+        attempts: MAX_DELIVERY_ATTEMPTS,
+        leaseUntil: minutesAgo(50)
+      }
+    }
+  });
+  const exhausted = decideDegradedAlert({
+    health: healthDegraded({ since }),
+    slowRun: slowRun({ log: LOG_DEGRADED_STATUS }),
+    marker: stuck,
+    now: NOW
+  });
+  assert.equal(exhausted.action, 'none');
+  assert.equal(exhausted.reason, 'escalate-retry-exhausted');
 });
 
 test('markDelivered is idempotent and refuses unknown episodes', () => {
@@ -654,7 +735,7 @@ test('CLI restart: pending survives a new process, delivery is recorded once, no
   assert.equal(Object.keys(JSON.parse(fs.readFileSync(markerFile, 'utf8')).episodes).length, 1);
 
   // the card was sent: mark delivered, then a later process must stay quiet
-  const mark = run(['mark', '--episode', payload.episodeKey, '--kind', 'alert', '--marker', markerFile, '--now', NOW]);
+  const mark = run(['mark', '--episode', payload.episodeKey, '--kind', 'alert', '--intent', secondPayload.intentId, '--marker', markerFile, '--now', NOW]);
   assert.equal(mark.code, 0);
   assert.equal(JSON.parse(mark.stdout).updated, true);
   const third = check(minutesAgo(-60));
@@ -668,7 +749,7 @@ test('CLI restart: pending survives a new process, delivery is recorded once, no
   assert.equal(recovery.code, 0);
   const recoveryPayload = JSON.parse(recovery.stdout.trim().slice('SWAGKEYS_DEGRADED_ALERT_JSON='.length));
   assert.equal(recoveryPayload.type, 'recovered');
-  const markRecovery = run(['mark', '--episode', payload.episodeKey, '--kind', 'recover', '--marker', markerFile, '--now', minutesAgo(-120)]);
+  const markRecovery = run(['mark', '--episode', payload.episodeKey, '--kind', 'recover', '--intent', recoveryPayload.intentId, '--marker', markerFile, '--now', minutesAgo(-120)]);
   assert.equal(markRecovery.code, 0);
   const status = JSON.parse(execFileSync(process.execPath, [CLI, 'status', '--marker', markerFile], { encoding: 'utf8' }));
   assert.equal(status.episodes.length, 1);
@@ -984,21 +1065,78 @@ test('P1: a second evaluation inside the delivery lease does not open a duplicat
 
 test('P1: the collected snapshot must belong to the run being judged', () => {
   const since = hoursAgo(4);
-  const base = { health: healthDegraded({ since }), slowRun: slowRun({ log: LOG_DEGRADED_STATUS }), marker: emptyMarker(), now: NOW };
-  const bound = decideDegradedAlert({ ...base, snapshot: { runId: 47223215878, healthRef: 'deadbeef' } });
+  const sha = 'a'.repeat(40);
+  const digest = 'b'.repeat(64);
+  const base = {
+    health: healthDegraded({ since }),
+    slowRun: slowRun({ log: LOG_DEGRADED_STATUS }),
+    marker: emptyMarker(),
+    healthDigest: digest,
+    now: NOW
+  };
+  const snapshot = (extra = {}) => ({
+    runId: 47223215878,
+    attempt: 1,
+    healthRef: sha,
+    healthCommitAt: minutesAgo(4),
+    healthSha256: digest,
+    collectedAt: NOW,
+    ...extra
+  });
+
+  const bound = decideDegradedAlert({ ...base, snapshot: snapshot() });
   assert.equal(bound.action, 'alert');
 
-  const wrongRun = decideDegradedAlert({ ...base, snapshot: { runId: 999, healthRef: 'deadbeef' } });
+  const wrongRun = decideDegradedAlert({ ...base, snapshot: snapshot({ runId: 999 }) });
   assert.equal(wrongRun.action, 'hold');
   assert.equal(wrongRun.reason, 'run-snapshot-mismatch');
 
-  const noRef = decideDegradedAlert({ ...base, snapshot: { runId: 47223215878, healthRef: '' } });
-  assert.equal(noRef.action, 'hold');
-  assert.equal(noRef.reason, 'health-ref-missing');
+  // 이동하는 ref 이름은 고정 SHA가 아니다.
+  const refName = decideDegradedAlert({ ...base, snapshot: snapshot({ healthRef: 'origin/watcher-state' }) });
+  assert.equal(refName.action, 'hold');
+  assert.equal(refName.reason, 'health-ref-not-fixed');
 
-  const noRun = decideDegradedAlert({ ...base, snapshot: { runId: null, healthRef: 'deadbeef' } });
+  const noRef = decideDegradedAlert({ ...base, snapshot: snapshot({ healthRef: '' }) });
+  assert.equal(noRef.action, 'hold');
+  assert.equal(noRef.reason, 'health-ref-not-fixed');
+
+  const noRun = decideDegradedAlert({ ...base, snapshot: snapshot({ runId: null }) });
   assert.equal(noRun.action, 'hold');
   assert.equal(noRun.reason, 'run-snapshot-missing');
+
+  const noAttempt = decideDegradedAlert({ ...base, snapshot: snapshot({ attempt: null }) });
+  assert.equal(noAttempt.action, 'hold');
+  assert.equal(noAttempt.reason, 'run-attempt-missing');
+
+  const wrongAttempt = decideDegradedAlert({ ...base, snapshot: snapshot({ attempt: 2 }) });
+  assert.equal(wrongAttempt.action, 'hold');
+  assert.equal(wrongAttempt.reason, 'run-attempt-mismatch');
+
+  // health commit이 판정 대상 실행보다 뒤에 찍혔으면 다른(더 새로운) 실행의 상태 파일이다.
+  const newer = decideDegradedAlert({ ...base, snapshot: snapshot({ healthCommitAt: minutesAgo(-30) }) });
+  assert.equal(newer.action, 'hold');
+  assert.equal(newer.reason, 'health-persist-newer');
+
+  // health는 상태 전이 때만 커밋되므로 오래된 commit은 정상이다(오래된 updatedAt과 같은 이유).
+  const oldCommit = decideDegradedAlert({ ...base, snapshot: snapshot({ healthCommitAt: hoursAgo(3) }) });
+  assert.equal(oldCommit.action, 'alert');
+
+  const digestMismatch = decideDegradedAlert({ ...base, snapshot: snapshot({ healthSha256: 'c'.repeat(64) }) });
+  assert.equal(digestMismatch.action, 'hold');
+  assert.equal(digestMismatch.reason, 'health-digest-mismatch');
+
+  const noDigest = decideDegradedAlert({ ...base, healthDigest: '', snapshot: snapshot() });
+  assert.equal(noDigest.action, 'hold');
+  assert.equal(noDigest.reason, 'health-digest-missing');
+
+  const staleSnapshot = decideDegradedAlert({
+    ...base,
+    now: minutesAgo(-90),
+    slowRun: slowRun({ nowMs: Date.parse(minutesAgo(-90)), log: LOG_DEGRADED_STATUS }),
+    snapshot: snapshot()
+  });
+  assert.equal(staleSnapshot.action, 'hold');
+  assert.equal(staleSnapshot.reason, 'snapshot-stale');
 });
 
 test('P1: a held lock blocks a second process from rewriting the marker', () => {
@@ -1047,4 +1185,303 @@ test('an acquired lock can be released and re-acquired', () => {
   const third = acquireMarkerLock(markerFile, { now: NOW });
   assert.equal(third.acquired, true);
   third.release();
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ChatGPT #50 추가 P1 보완 회귀 (2026-12-04, 두 번째 묶음)
+// ─────────────────────────────────────────────────────────────────────────────
+
+test('P2: a syntactically valid but contradictory marker is corrupt (fail-closed)', () => {
+  const since = hoursAgo(4);
+  const key = `swagkeys:${since}`;
+
+  const noEpisodes = inspectMarker({ version: 2, updatedAt: NOW });
+  assert.equal(noEpisodes.corrupt, true);
+  assert.ok(noEpisodes.issues.some((issue) => issue.code === 'episodes-missing'));
+
+  const emptyDelivered = inspectMarker({
+    version: 2,
+    episodes: { [key]: { degradedSince: since, deliveredAlert: {} } }
+  });
+  assert.equal(emptyDelivered.corrupt, true);
+  assert.ok(emptyDelivered.issues.some((issue) => issue.code === 'delivered-time-invalid'));
+
+  const missingIntent = inspectMarker({
+    version: 2,
+    episodes: { [key]: { degradedSince: since, pendingAlert: { createdAt: since, attempts: 2 } } }
+  });
+  assert.equal(missingIntent.corrupt, true);
+  assert.ok(missingIntent.issues.some((issue) => issue.code === 'pending-intent-missing'));
+
+  const keyMismatch = inspectMarker({
+    version: 2,
+    episodes: { 'swagkeys:2026-01-01T00:00:00.000Z': { degradedSince: since } }
+  });
+  assert.equal(keyMismatch.corrupt, true);
+  assert.ok(keyMismatch.issues.some((issue) => issue.code === 'episode-key-mismatch'));
+
+  const contradiction = inspectMarker({
+    version: 2,
+    episodes: {
+      [key]: {
+        degradedSince: since,
+        deliveredAlert: { notifiedAt: NOW, attempts: 1, intentId: `${key}|alert|1` },
+        pendingAlert: { intentId: `${key}|alert|2`, createdAt: NOW, attempts: 2, leaseUntil: NOW }
+      }
+    }
+  });
+  assert.equal(contradiction.corrupt, true);
+  assert.ok(contradiction.issues.some((issue) => issue.code === 'episode-alert-contradiction'));
+
+  const closedBeforeStart = inspectMarker({
+    version: 2,
+    episodes: { [key]: { degradedSince: since, closedAt: hoursAgo(6) } }
+  });
+  assert.equal(closedBeforeStart.corrupt, true);
+  assert.ok(closedBeforeStart.issues.some((issue) => issue.code === 'episode-closed-before-start'));
+
+  const healthy = inspectMarker({
+    version: 2,
+    episodes: { [key]: { degradedSince: since, pendingAlert: { intentId: `${key}|alert|1`, createdAt: since, attempts: 1, leaseUntil: NOW } } }
+  });
+  assert.equal(healthy.corrupt, false);
+});
+
+test('P2: run detail must be the same run with the exact SWAGKEYS step', () => {
+  const since = hoursAgo(4);
+  const base = { health: healthDegraded({ since }), marker: emptyMarker(), now: NOW };
+
+  const noId = slowRun({ log: LOG_DEGRADED_STATUS });
+  delete noId.view.databaseId;
+  const missingId = decideDegradedAlert({ ...base, slowRun: noId });
+  assert.equal(missingId.action, 'hold');
+  assert.equal(missingId.reason, 'run-detail-unavailable');
+
+  const renamed = slowRun({ log: LOG_DEGRADED_STATUS });
+  renamed.view.jobs[0].steps[0].name = 'Check SWAGKEYS roadmap (renamed)';
+  const renamedStep = decideDegradedAlert({ ...base, slowRun: renamed });
+  assert.equal(renamedStep.action, 'hold');
+  assert.equal(renamedStep.reason, 'swagkeys-step-missing');
+
+  const attemptMismatch = slowRun({ log: LOG_DEGRADED_STATUS });
+  attemptMismatch.view.attempt = 2;
+  const attemptDecision = decideDegradedAlert({ ...base, slowRun: attemptMismatch });
+  assert.equal(attemptDecision.action, 'hold');
+  assert.equal(attemptDecision.reason, 'run-attempt-mismatch');
+
+  const updatedMismatch = slowRun({ log: LOG_DEGRADED_STATUS });
+  updatedMismatch.view.updatedAt = minutesAgo(30);
+  const updatedDecision = decideDegradedAlert({ ...base, slowRun: updatedMismatch });
+  assert.equal(updatedDecision.action, 'hold');
+  assert.equal(updatedDecision.reason, 'run-detail-mismatch');
+});
+
+test('P2: recovery waits for an in-flight alert card and does not close over it silently', () => {
+  const since = hoursAgo(4);
+  const marker = markerWith({
+    key: `swagkeys:${since}`,
+    value: {
+      degradedSince: since,
+      firstSeenAt: since,
+      fallbackSources: ['status'],
+      pendingAlert: {
+        intentId: `swagkeys:${since}|alert|2`,
+        createdAt: since,
+        attempts: 2,
+        lastAttemptAt: minutesAgo(5),
+        leaseUntil: minutesAgo(-5)
+      }
+    }
+  });
+
+  const inFlight = decideDegradedAlert({
+    health: healthOk(),
+    slowRun: slowRun({ log: LOG_FRESH }),
+    marker,
+    now: NOW
+  });
+  assert.equal(inFlight.action, 'none');
+  assert.equal(inFlight.reason, 'alert-delivery-in-flight');
+
+  const later = minutesAgo(-30);
+  const recovered = decideDegradedAlert({
+    health: healthOk(),
+    slowRun: slowRun({ nowMs: Date.parse(later), log: LOG_FRESH }),
+    marker,
+    now: later
+  });
+  assert.equal(recovered.action, 'recover');
+  assert.equal(recovered.undeliveredAlert, true);
+  const episode = recovered.marker.episodes[`swagkeys:${since}`];
+  assert.equal(episode.pendingAlert, undefined, '전달 여부를 확인할 수 없는 알림 intent는 미전달로 정리한다');
+  assert.equal(episode.undeliveredAlertAttempts, 2);
+  assert.equal(episode.deliveredAlert, undefined);
+
+  const closed = markDelivered(recovered.marker, {
+    episodeKey: recovered.episodeKey,
+    kind: 'recover',
+    intentId: recovered.intentId,
+    now: later
+  });
+  assert.equal(closed.updated, true);
+  assert.equal(closed.marker.episodes[`swagkeys:${since}`].closedReason, 'alert-undelivered');
+
+  // 닫힌 뒤 도착한 알림 mark는 닫힌 episode를 되돌리지 않는다.
+  const late = markDelivered(closed.marker, {
+    episodeKey: recovered.episodeKey,
+    kind: 'alert',
+    intentId: `swagkeys:${since}|alert|2`,
+    now: minutesAgo(-20)
+  });
+  assert.equal(late.updated, false);
+  assert.equal(late.reason, 'episode-closed');
+});
+
+test('P2: a recovery escalate that is delivered closes the episode instead of leaving it open forever', () => {
+  const since = hoursAgo(6);
+  const marker = markerWith({
+    key: `swagkeys:${since}`,
+    value: {
+      degradedSince: since,
+      firstSeenAt: since,
+      fallbackSources: ['status'],
+      deliveredAlert: { notifiedAt: hoursAgo(5), attempts: 1, intentId: `swagkeys:${since}|alert|1` },
+      pendingRecovery: {
+        intentId: `swagkeys:${since}|recover|6`,
+        createdAt: hoursAgo(1),
+        attempts: MAX_DELIVERY_ATTEMPTS,
+        leaseUntil: minutesAgo(50)
+      }
+    }
+  });
+  const decision = decideDegradedAlert({
+    health: healthOk(),
+    slowRun: slowRun({ log: LOG_FRESH }),
+    marker,
+    now: NOW
+  });
+  assert.equal(decision.action, 'escalate');
+  assert.equal(decision.reason, 'recovery-retry-exhausted');
+  assert.equal(decision.escalateSource, 'recovery');
+  assert.equal(decision.marker.episodes[`swagkeys:${since}`].pendingEscalate.source, 'recovery');
+
+  const marked = markDelivered(decision.marker, {
+    episodeKey: decision.episodeKey,
+    kind: 'escalate',
+    intentId: decision.intentId,
+    now: NOW
+  });
+  assert.equal(marked.updated, true);
+  assert.equal(marked.marker.episodes[`swagkeys:${since}`].closedReason, 'delivery-failed-closed');
+  assert.equal(marked.marker.episodes[`swagkeys:${since}`].closedAt, NOW);
+});
+
+test('P2: CLI mark requires the intent token handed out with the pending card', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'swagkeys-degraded-intent-'));
+  const markerFile = path.join(dir, 'degraded-alert.json');
+  const since = hoursAgo(4);
+  const alerted = decideDegradedAlert({
+    health: healthDegraded({ since }),
+    slowRun: slowRun({ log: LOG_DEGRADED_STATUS }),
+    marker: emptyMarker(),
+    now: NOW
+  });
+  saveMarkerFile(markerFile, alerted.marker);
+
+  const noIntent = runCli(['mark', '--episode', alerted.episodeKey, '--kind', 'alert', '--marker', markerFile, '--now', NOW]);
+  assert.equal(noIntent.code, 2);
+  assert.match(noIntent.stderr, /requires --intent/);
+  assert.equal(JSON.parse(fs.readFileSync(markerFile, 'utf8')).episodes[alerted.episodeKey].deliveredAlert, undefined);
+
+  const withIntent = runCli(['mark', '--episode', alerted.episodeKey, '--kind', 'alert', '--intent', alerted.intentId, '--marker', markerFile, '--now', NOW]);
+  assert.equal(withIntent.code, 0, withIntent.stderr);
+  assert.equal(JSON.parse(withIntent.stdout).updated, true);
+});
+
+test('P2: CLI holds when the snapshot file is missing and ties the health digest to the snapshot', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'swagkeys-degraded-snapshot-'));
+  const since = hoursAgo(4);
+  const inputs = writeInputs(dir, { healthRaw: healthDegraded({ since }), log: LOG_DEGRADED_STATUS, runIso: NOW });
+  const markerFile = path.join(dir, 'degraded-alert.json');
+  const run = JSON.parse(fs.readFileSync(inputs.runFile, 'utf8'));
+
+  const missing = runCli([
+    'check', '--health', inputs.healthFile, '--slow-run', inputs.runFile, '--swag-log', inputs.logFile,
+    '--snapshot', path.join(dir, 'missing-snapshot.json'), '--marker', markerFile, '--now', NOW
+  ]);
+  assert.equal(missing.code, 1);
+  assert.match(missing.stderr, /run-snapshot-missing/);
+  assert.equal(fs.existsSync(markerFile), false, '증거 없이 pending을 만들지 않는다');
+
+  const digest = createHash('sha256').update(fs.readFileSync(inputs.healthFile)).digest('hex');
+  const snapshot = {
+    runId: run.runs[0].databaseId,
+    attempt: run.runs[0].attempt,
+    healthRef: 'e'.repeat(40),
+    healthCommitAt: run.runs[0].createdAt,
+    healthSha256: digest,
+    collectedAt: NOW
+  };
+  const snapshotFile = path.join(dir, 'snapshot.json');
+  fs.writeFileSync(snapshotFile, JSON.stringify(snapshot));
+  const bound = runCli([
+    'check', '--health', inputs.healthFile, '--slow-run', inputs.runFile, '--swag-log', inputs.logFile,
+    '--snapshot', snapshotFile, '--marker', markerFile, '--now', NOW
+  ]);
+  assert.equal(bound.code, 0, bound.stderr);
+  assert.equal(JSON.parse(bound.stdout.trim().slice('SWAGKEYS_DEGRADED_ALERT_JSON='.length)).action, 'alert');
+
+  const wrongDigest = { ...snapshot, healthSha256: 'f'.repeat(64) };
+  fs.writeFileSync(snapshotFile, JSON.stringify(wrongDigest));
+  const mismatched = runCli([
+    'check', '--health', inputs.healthFile, '--slow-run', inputs.runFile, '--swag-log', inputs.logFile,
+    '--snapshot', snapshotFile, '--marker', path.join(dir, 'other-marker.json'), '--now', NOW
+  ]);
+  assert.equal(mismatched.code, 1);
+  assert.match(mismatched.stderr, /health-digest-mismatch/);
+});
+
+test('P2: a stale unreadable lock is reclaimed without leaving a guard file behind', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'swagkeys-degraded-lock3-'));
+  const markerFile = path.join(dir, 'degraded-alert.json');
+  const lockFile = `${markerFile}.lock`;
+  fs.writeFileSync(lockFile, 'not-json');
+  const old = new Date(NOW_MS - 2 * 60 * 60 * 1000);
+  fs.utimesSync(lockFile, old, old);
+  const lock = acquireMarkerLock(markerFile, { now: NOW });
+  assert.equal(lock.acquired, true);
+  lock.release();
+  assert.deepEqual(fs.readdirSync(dir), []);
+});
+
+test('P2: real gh logs — script echo and other steps are not SWAGKEYS failures', () => {
+  const realLog = [
+    'monitor-slow\tCheckout\t2026-12-04T09:40:25.8594354Z  * [new branch]        feat/swagkeys-degraded-chat-alert -> origin/feat/swagkeys-degraded-chat-alert',
+    'monitor-slow\tRun regression tests\t2026-12-04T09:40:29.7619973Z ✔ SWAGKEYS stored fallback sources do not produce events (0.153317ms)',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:03.2750927Z ##[group]Run status=ok',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:03.2752271Z if ! npm run check:swagkeys; then',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:03.2752976Z   echo \'SWAGKEYS is temporarily unavailable after its built-in retries. Keeping the previous verified state and continuing.\'',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:03.2753469Z fi',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:03.2785254Z ##[endgroup]',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:05.4635588Z SWAGKEYS 예약판매 품목 현황: 45 rows (fresh)',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:05.7323198Z SWAGKEYS 일반 품목 입고 현황: 54 rows (fresh)',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:05.7453059Z SWAGKEYS announcement: 업데이트(26.12.04)',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:05.7453823Z SWAGKEYS status rows: 23',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:05.7488396Z SWAGKEYS GB starts due: 0',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:05.7489698Z No SWAGKEYS state update needed.',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:05.8696944Z [system] SWAGKEYS: unchanged (ok)'
+  ].join('\n');
+  const summary = summarizeSwagLog(realLog);
+  assert.equal(summary.available, true);
+  assert.equal(summary.hardFail, false, 'echo된 워크플로 스크립트는 하드 실패가 아니다');
+  assert.equal(summary.degraded, false, '다른 단계의 테스트 이름·브랜치 목록은 fallback 근거가 아니다');
+  assert.equal(summary.unattributedFallback, false);
+  assert.equal(summary.explicitFresh, true);
+
+  // 실제 실패 출력은 여전히 하드 실패로 읽는다.
+  const failed = summarizeSwagLog([
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:03.2785254Z ##[endgroup]',
+    'monitor-slow\tCheck SWAGKEYS roadmap\t2026-12-04T09:41:05.8690000Z SWAGKEYS is temporarily unavailable after its built-in retries. Keeping the previous verified state and continuing.'
+  ].join('\n'));
+  assert.equal(failed.hardFail, true);
 });

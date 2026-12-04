@@ -13,6 +13,7 @@
 // 이 CLI는 Discord/웹훅/네트워크를 전혀 사용하지 않는다. 전달은 피클 채팅(AI 실행)이 맡는다.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 import {
   acquireMarkerLock,
@@ -82,13 +83,15 @@ function main() {
   const now = typeof options.now === 'string' ? options.now : new Date().toISOString();
 
   if (command === 'check') {
-    const markerInfo = readMarkerFile(markerPath);
+    // lock을 먼저 잡고 그 안에서 마커를 읽는다. 읽기와 lock 사이에 다른 실행의 mark가
+    // 지나가면 오래된 마커로 덮어쓰는 경합이 생긴다(P1-E).
     const lock = acquireMarkerLock(markerPath, { now });
     if (!lock.acquired) {
       process.stderr.write(`swagkeys-degraded-alert: hold (${lock.reason}: ${lock.detail || ''})\n`);
       return 1;
     }
     try {
+      const markerInfo = readMarkerFile(markerPath);
       const slowRunRaw = options['slow-run'] ? readJson(options['slow-run']) : null;
       const slowRun = options['slow-run']
         ? {
@@ -97,16 +100,38 @@ function main() {
           lookupError: slowRunRaw ? String(slowRunRaw.lookupError || '') : 'slow-run-file-unreadable'
         }
         : { runs: [], view: null, lookupError: 'slow-run-not-provided' };
+      const healthText = readText(options.health);
+      const healthDigest = options.health && healthText
+        ? createHash('sha256').update(healthText).digest('hex')
+        : '';
+      // --snapshot을 넘겼는데 읽을 수 없으면 판정을 멈춘다(증거 없이 알림/복구를 단정하지 않는다).
       const snapshotRaw = options.snapshot ? readJson(options.snapshot) : null;
-      const snapshot = snapshotRaw && typeof snapshotRaw === 'object'
-        ? { runId: snapshotRaw.runId ?? null, healthRef: snapshotRaw.healthRef ?? null, collectedAt: snapshotRaw.collectedAt ?? null }
-        : null;
+      const snapshot = !options.snapshot
+        ? null
+        : (snapshotRaw && typeof snapshotRaw === 'object' && !Array.isArray(snapshotRaw)
+          ? {
+            runId: snapshotRaw.runId ?? null,
+            attempt: snapshotRaw.attempt ?? null,
+            healthRef: snapshotRaw.healthRef ?? null,
+            healthCommitAt: snapshotRaw.healthCommitAt ?? null,
+            healthSha256: snapshotRaw.healthSha256 ?? null,
+            collectedAt: snapshotRaw.collectedAt ?? null
+          }
+          : {
+            runId: null,
+            attempt: null,
+            healthRef: null,
+            healthCommitAt: null,
+            healthSha256: null,
+            collectedAt: null
+          });
       const decision = decideDegradedAlert({
         health: readJson(options.health),
         slowRun: { ...slowRun, log: readText(options['swag-log']) },
         marker: markerInfo.marker,
         markerStatus: markerInfo.status,
         snapshot,
+        healthDigest,
         now
       });
 
@@ -137,8 +162,10 @@ function main() {
         fallbackSources: decision.fallbackSources || [],
         undeliveredAlert: Boolean(decision.undeliveredAlert),
         attempts: decision.attempts,
+        escalateAttempts: decision.escalateAttempts || null,
         intentId: decision.intentId || null,
         leaseUntil: decision.leaseUntil || null,
+        escalateSource: decision.escalateSource || null,
         runId: decision.evidence?.runId ?? null,
         runFinishedAt: decision.evidence?.runFinishedAt ?? null,
         healthStatus: decision.evidence?.healthStatus ?? null,
@@ -152,13 +179,18 @@ function main() {
   }
 
   if (command === 'mark') {
-    const kind = options.kind === 'alert' || options.kind === 'recover' ? options.kind : '';
+    const kind = ['alert', 'recover', 'escalate'].includes(options.kind) ? options.kind : '';
     if (!kind) {
-      process.stderr.write('mark requires --kind alert|recover\n');
+      process.stderr.write('mark requires --kind alert|recover|escalate\n');
       return 2;
     }
     if (!options.episode) {
       process.stderr.write('mark requires --episode <episodeKey>\n');
+      return 2;
+    }
+    // v2 마커는 카드와 함께 발급한 intent 토큰이 있어야만 완료를 기록한다(누락 시 완료 금지).
+    if (typeof options.intent !== 'string' || !options.intent.trim()) {
+      process.stderr.write('mark requires --intent <intentId> (the token handed out with the pending card)\n');
       return 2;
     }
     const lock = acquireMarkerLock(markerPath, { now });
@@ -205,7 +237,7 @@ function main() {
     return 0;
   }
 
-  process.stderr.write('Usage: swagkeys-degraded-alert.mjs check|mark|status [--health f] [--slow-run f] [--swag-log f] [--snapshot f] [--marker f] [--now iso] [--episode key --kind alert|recover --intent id]\n');
+  process.stderr.write('Usage: swagkeys-degraded-alert.mjs check|mark|status [--health f] [--slow-run f] [--swag-log f] [--snapshot f] [--marker f] [--now iso] [--episode key --kind alert|recover|escalate --intent id]\n');
   return 2;
 }
 
