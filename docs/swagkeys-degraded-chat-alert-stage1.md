@@ -93,7 +93,7 @@ Slow 워크플로는 10분마다 SWAGKEYS 원본 4곳을 읽고, 일부가 실�
 2. `git -C <repo> fetch origin watcher-state` 후에만 `system-health-slow.json`을 읽는다. **fetch가 실패하면
    캐시된 ref를 쓰지 않는다**(판정 hold). 성공하면 `rev-parse --verify origin/watcher-state^{commit}`로
    **그 시점의 commit SHA를 고정**하고 `git show <SHA>:system-health-slow.json`으로 읽는다(그 사이 ref가
-   움직여도 같은 내용). commit 시각(%ct)과 sha256도 함께 기록한다.
+   움직여도 같은 내용). health 파일을 마지막으로 바꾼 commit 시각(%ct, tip이 아닌 path 기준)과 sha256도 함께 기록한다.
 3. `gh run list -w keyboard-alert-slow.yml -L 5` → 최신 완료 실행의 `--json …attempt,jobs`와 `--log`(SWAGKEYS 줄만)을 받고,
    `snapshot.json`(runId·attempt·runUpdatedAt·healthRef=SHA·healthCommitAt·healthSha256·collectedAt)에 묶는다.
 4. 증거 수집(python)이 실패하면 `lookupError`로 기록하고 snapshot을 null로 덮어 판정을 hold로 만든다(조용히 넘기지 않음).
