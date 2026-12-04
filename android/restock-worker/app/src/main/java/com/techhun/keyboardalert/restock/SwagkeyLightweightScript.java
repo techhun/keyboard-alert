@@ -20,7 +20,7 @@ final class SwagkeyLightweightScript {
                   || u.username || u.password || u.port || u.hash) return null;
               const query = u.searchParams.getAll('idx');
               const path = u.pathname.match(/^\\/shop_view\\/(\\d+)\\/?$/);
-              if (!path && !/^\\/[1-9]\\d*\\/?$/.test(u.pathname)) return null;
+              if (!path && !/^\\/(?:[1-9]\\d*|shop_view)\\/?$/.test(u.pathname)) return null;
               if (query.length > 1 || (query.length && path && query[0] !== path[1])) return null;
               const idx = query[0] || path?.[1] || '';
               if (!/^[1-9]\\d*$/.test(idx)) return null;

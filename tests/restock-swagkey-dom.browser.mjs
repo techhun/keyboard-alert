@@ -436,8 +436,15 @@ test('49B group gates: zero, multi, conflicting or unknown', async () => {
     document49B().replace('"prod_idx":1228', '"prod_idx":9999,"prod_idx":1228')
   ]) assert.equal((await inspect49B(input49B(html))).decision, 'FALLBACK');
 });
+// Use a partial response fixture for candidate tests. The existing full DOM
+// wrap() includes a separate delivery row (착불), which is not part of any
+// of the six preserved partial responses. Do not silently ignore ambiguous
+// required rows outside an explicit option root in the lightweight path.
+const partialWrap = rows => '<div id="prod_options"><div class="option_title">옵션</div>'
+  + '<div class="_form_select_wrap">' + rows + '</div></div>';
+
 test('49B partial gate validates identity, hash, group structure and status without stock writes', async () => {
-  const html = wrap(row('Grey / WK', true, 2));
+  const html = partialWrap(row('Grey / WK', true, 2));
   const good = await inspect49B(input49B(document49B(), {partialResponse: partial49B(html)}));
   assert.equal(good.decision, 'PARTIAL_CANDIDATE');
   assert.equal(good.rowCount, 1);
@@ -450,14 +457,14 @@ test('49B partial gate validates identity, hash, group structure and status with
     partial49B(html, {redirected:true}),
     partial49B(html, {json:'not json'}),
     partial49B(html, {}, {msg:'ERROR'}),
-    partial49B(wrap('')),
-    partial49B(wrap(row('Grey / WK', true, 2, 9999))),
-    partial49B(wrap(row('Grey / WK', false, null))),
+    partial49B(partialWrap('')),
+    partial49B(partialWrap(row('Grey / WK', true, 2, 9999))),
+    partial49B(partialWrap(row('Grey / WK', false, null))),
     partial49B('<div id="prod_options"><div class="_form_select_wrap">' + row('A', true, 1)
       + '</div><div class="_form_select_wrap">' + row('B', true, 1) + '</div></div>')
   ]) assert.equal((await inspect49B(input49B(document49B(), {partialResponse:partial}))).decision, 'FALLBACK');
   // A matching hash is not an unchanged-stock result; inspect the response.
-  const changed = await inspect49B(input49B(document49B(), {partialResponse:partial49B(wrap(row('Grey / WK', true, 1)))}));
+  const changed = await inspect49B(input49B(document49B(), {partialResponse:partial49B(partialWrap(row('Grey / WK', true, 1)))}));
   assert.equal(changed.decision, 'PARTIAL_CANDIDATE');
   const closed = await inspect49B(input49B(document49B({}, '<p>판매 기간이 마감된 상품입니다</p>'), {partialResponse:partial49B(html)}));
   assert.equal(closed.productStatus, 'CLOSED');
@@ -501,7 +508,7 @@ test('49B captured purchase-form contract: body wrapper loss and retained sold-o
   assert.equal(soldMulti.productStatus, 'OUTOFSTOCK');
   assert.equal(soldMulti.reason, 'MULTI_GROUP');
   const soldSingle = await inspect49B(input49B(document49B({is_soldout:true}, retainedSoldoutControls49B),
-    {partialResponse:partial49B(wrap(row('Sold',false,null)))}));
+    {partialResponse:partial49B(partialWrap(row('Sold',false,null)))}));
   assert.equal(soldSingle.productStatus, 'OUTOFSTOCK');
   assert.equal(soldSingle.reason, 'PARTIAL_IDENTITY_UNPROVEN');
   const contradictory = await inspect49B(input49B(document49B({is_soldout:true},
@@ -606,7 +613,7 @@ async function inspectCandidate(input,context) {
   } finally { await page.close(); }
 }
 test('49B-2A shared row parser matches 49A complete snapshot and stable selected IDs', async () => {
-  const html = wrap(variants.map(v=>row(...v)).join(''));
+  const html = partialWrap(variants.map(v=>row(...v)).join(''));
   const ref = await parse(html);
   const ctx = candidateContext(ref,['imweb:Champagne / WKL','imweb:Silver / WK']);
   const out = await inspectCandidate(candidateInput(document49B(),partial49B(html)),ctx);
@@ -617,8 +624,8 @@ test('49B-2A shared row parser matches 49A complete snapshot and stable selected
     variants.map(([n,a,q])=>['imweb:'+n,a,a?q:0]));
 });
 test('49B-2A does not equate hash or historical stock with same-cycle parity', async () => {
-  const ref = await parse(wrap(row('A',true,2)+row('B',false,null)));
-  const changed = wrap(row('A',true,1)+row('B',true,null));
+  const ref = await parse(partialWrap(row('A',true,2)+row('B',false,null)));
+  const changed = partialWrap(row('A',true,1)+row('B',true,null));
   const input = candidateInput(document49B(),partial49B(changed));
   const ctx = candidateContext(ref,['imweb:B']);
   assert.equal((await inspectCandidate(input,ctx)).reason,'SNAPSHOT_MISMATCH');
@@ -629,14 +636,14 @@ test('49B-2A does not equate hash or historical stock with same-cycle parity', a
     [['imweb:A',true,1],['imweb:B',true,null]]);
 });
 test('49B-2A rejects missing extra duplicate foreign options and unverified selection', async () => {
-  const ref = await parse(wrap(row('A',true,2)+row('B',false,null)));
+  const ref = await parse(partialWrap(row('A',true,2)+row('B',false,null)));
   const ctx = candidateContext(ref,['imweb:A']);
   for (const rows of [row('A',true,2),row('A',true,2)+row('B',false,null)+row('C',true,1),
     row('A',true,2)+row('A',true,2),row('A',true,2,9999)+row('B',false,null),
     row('A',true,2)+row('B',true,2147483648)]) {
-    assert.equal((await inspectCandidate(candidateInput(document49B(),partial49B(wrap(rows))),ctx)).decision,'FALLBACK');
+    assert.equal((await inspectCandidate(candidateInput(document49B(),partial49B(partialWrap(rows))),ctx)).decision,'FALLBACK');
   }
-  const input = candidateInput(document49B(),partial49B(wrap(row('A',true,2)+row('B',false,null))));
+  const input = candidateInput(document49B(),partial49B(partialWrap(row('A',true,2)+row('B',false,null))));
   for (const selectedIds of [[],['imweb:missing'],['imweb:A','imweb:A'],['A']])
     assert.equal((await inspectCandidate(input,{...ctx,selectedIds})).reason,'SELECTION_MISMATCH');
   assert.equal((await inspectCandidate(input,{...ctx,reference:null})).reason,'REFERENCE_REQUIRED');
@@ -657,9 +664,9 @@ test('49B-2A default needs same-cycle completed empty response, state-only never
   assert.deepEqual(pending,{decision:'STATE_ONLY',productStatus:'PENDING'});
 });
 test('49B-2A stale cycles discard and current restrictions precede early classifier decisions', async () => {
-  const ref = await parse(wrap(row('A',true,1)));
+  const ref = await parse(partialWrap(row('A',true,1)));
   const ctx = candidateContext(ref,['imweb:A']);
-  const input = candidateInput(document49B(),partial49B(wrap(row('A',true,1))));
+  const input = candidateInput(document49B(),partial49B(partialWrap(row('A',true,1))));
   for (const c of [{...ctx,active:false},{...ctx,cycleId:8},{...ctx,productUrl:'https://www.swagkey.kr/227/?idx=9999'}])
     assert.equal((await inspectCandidate(input,c)).decision,'DISCARD');
   assert.equal((await inspectCandidate({...input,partialResponse:{...input.partialResponse,cycleId:6,status:429}},ctx)).decision,'DISCARD');
@@ -674,19 +681,19 @@ test('49B-2A stale cycles discard and current restrictions precede early classif
   }
 });
 test('49B-2A keeps deliberate multi-group and all-sold-out identity fallbacks', async () => {
-  const ref = await parse(wrap(row('A',true,1)));
+  const ref = await parse(partialWrap(row('A',true,1)));
   const ctx = candidateContext(ref,['imweb:A']);
   const multi = await inspectCandidate(candidateInput(document49B({require_option_count:2}),null),ctx);
   assert.equal(multi.reason,'MULTI_GROUP');
   const sold = await inspectCandidate(candidateInput(document49B({is_soldout:true},retainedSoldoutControls49B),
-    partial49B(wrap(row('A',false,null)))),ctx);
+    partial49B(partialWrap(row('A',false,null)))),ctx);
   assert.equal(sold.reason,'PARTIAL_IDENTITY_UNPROVEN');
 });
 
 test('49B-2A requires initial request evidence and preserves document backoff despite an invalid partial envelope', async () => {
-  const ref = await parse(wrap(row('A',true,1)));
+  const ref = await parse(partialWrap(row('A',true,1)));
   const ctx = candidateContext(ref,['imweb:A']);
-  const input = candidateInput(document49B(),partial49B(wrap(row('A',true,1))));
+  const input = candidateInput(document49B(),partial49B(partialWrap(row('A',true,1))));
   for (const change of [{method:'GET'},{requestType:'add'},{selectedRequireOptions:'group:value'},
     {selectedRequireOptions:undefined}]) {
     const actual = await inspectCandidate({...input,partialResponse:{...input.partialResponse,...change}},ctx);
@@ -711,7 +718,7 @@ async function cycleScenario(run, args={}) {
   try {
     let requests = 0;
     await page.route('**/*', route => {requests++;return route.abort();});
-    const full = await parse(wrap(row('A',true,2)+row('B',false,null)));
+    const full = await parse(partialWrap(row('A',true,2)+row('B',false,null)));
     const defaultFull = await parse('<div id="prod_options"></div><button>구매하기</button>');
     const out = await page.evaluate(({code,fn,fixtures}) => {
       let now=100, siteLimited=false;
@@ -745,7 +752,7 @@ async function cycleScenario(run, args={}) {
       return (0,eval)('('+fn+')')({c,create,configure,seed,doc,complete,fakeTransport,fixtures,send,attest,
         setNow:v=>{now=v;},setLimited:v=>{siteLimited=v;},target});
     },{code:cycleScript,fn:run.toString(),fixtures:{url,full,defaultFull,doc:document49B(),
-      partial:partial49B(wrap(row('A',true,1)+row('B',true,null))).json,
+      partial:partial49B(partialWrap(row('A',true,1)+row('B',true,null))).json,
       closed:document49B({},'<p>판매 기간이 마감된 상품입니다</p>'),
       pending:document49B({},'<p>판매대기</p>'),multi:document49B({require_option_count:2}),
       defaultDoc:document49B({require_option_count:0}),
@@ -951,7 +958,7 @@ test('49B-2 hardening rejects escaped duplicate metadata and partial fields',asy
   const ambiguous=document49B({require_option_count:2}).replace('"require_option_count":2',
     '"require_option_count":2,"require_option_coun\\u0074":0');
   assert.equal((await inspect49B(input49B(ambiguous))).reason,'DOCUMENT_METADATA');
-  const partial=partial49B(wrap(row('A',true,1)));
+  const partial=partial49B(partialWrap(row('A',true,1)));
   partial.json=partial.json.replace('"msg":"SUCCESS"','"msg":"FAIL","m\\u0073g":"SUCCESS"');
   assert.equal((await inspect49B(input49B(document49B(),{partialResponse:partial}))).reason,'PARTIAL_METADATA');
   const zero=partial49B('<div class="quantity"></div>');
@@ -959,9 +966,9 @@ test('49B-2 hardening rejects escaped duplicate metadata and partial fields',asy
   assert.equal((await inspect49B(input49B(document49B({require_option_count:0}),{partialResponse:zero}))).reason,'PARTIAL_METADATA');
 });
 test('49B-2 hardening rejects required options outside the declared root',async()=>{
-  const html=wrap(row('A',true,1))+'<div class="_form_select_wrap">'+row('B',true,2)+'</div>';
+  const html=partialWrap(row('A',true,1))+'<div class="_form_select_wrap">'+row('B',true,2)+'</div>';
   const input=candidateInput(document49B(),partial49B(html));
-  const ref=await parse(wrap(row('A',true,1)));
+  const ref=await parse(partialWrap(row('A',true,1)));
   const actual=await inspectCandidate(input,candidateContext(ref,['imweb:A'],6));
   assert.equal(actual.reason,'PARTIAL_OPTION_SCOPE');
 });
@@ -970,7 +977,8 @@ test('49B-2 hardening allows only observed product route shapes for lightweight 
     const invalid=['https://www.swagkey.kr/shop/load_option.cm?idx=1228',
       'https://www.swagkey.kr/?idx=1228','https://www.swagkey.kr/shop_view/1281?idx=1228'];
     const denied=invalid.map(productUrl=>[configure(c,{...target,productUrl}),c.start()]);
-    const allowed=['https://www.swagkey.kr/227/?idx=1228','https://www.swagkey.kr/shop_view/1228'];
+    const allowed=['https://www.swagkey.kr/227/?idx=1228','https://www.swagkey.kr/shop_view/1228',
+      'https://www.swagkey.kr/shop_view/?idx=1228'];
     return {denied,allowed:allowed.map(productUrl=>configure(c,{...target,productUrl}))};
   });
   for (const [config,start] of out.denied) {
@@ -1081,4 +1089,14 @@ test('49B-2 hardening two-step baseline expiry and current restriction precedenc
   });
   assert.equal(out.expired.reason,'REFERENCE_EXPIRED');
   assert.equal(out.limited.decision,'BACKOFF');
+});
+
+test('49B-2 hardening separates full DOM delivery row from partial response admission',async()=>{
+  const html=wrap(row('A',true,1));
+  const full=await parse(html);
+  assert.deepEqual(full.options.map(o=>o.id),['imweb:A']);
+  const uncertain=await inspect49B(input49B(document49B(),{partialResponse:partial49B(html)}));
+  assert.equal(uncertain.reason,'PARTIAL_OPTION_SCOPE');
+  const valid=await inspect49B(input49B(document49B(),{partialResponse:partial49B(partialWrap(row('A',true,1)))}));
+  assert.equal(valid.decision,'PARTIAL_CANDIDATE');
 });

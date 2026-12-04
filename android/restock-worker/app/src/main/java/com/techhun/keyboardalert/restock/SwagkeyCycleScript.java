@@ -43,7 +43,7 @@ final class SwagkeyCycleScript {
               if (u.protocol !== 'https:' || !['www.swagkey.kr','swagkey.kr'].includes(u.hostname)
                   || u.username || u.password || u.port || u.hash || u.href !== value) return null;
               const q = u.searchParams.getAll('idx'), p = u.pathname.match(/^\\/shop_view\\/(\\d+)\\/?$/);
-              if (!p && !/^\\/[1-9]\\d*\\/?$/.test(u.pathname)) return null;
+              if (!p && !/^\\/(?:[1-9]\\d*|shop_view)\\/?$/.test(u.pathname)) return null;
               if (q.length > 1 || (q.length && p && q[0] !== p[1])) return null;
               const idx = q[0] || p?.[1] || '';
               return /^[1-9]\\d*$/.test(idx) ? {url:u.href,origin:u.origin,idx} : null;
