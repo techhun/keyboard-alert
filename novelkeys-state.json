@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-03T14:31:08.928Z",
+  "updatedAt": "2026-12-04T03:41:15.380Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -293,7 +293,7 @@
     {
       "category": "Keycap",
       "product": "CYL Gurokawa",
-      "status": "In production.",
+      "status": "Shipping to customers.",
       "eta": "Q4 2026",
       "url": "https://novelkeys.com/products/gmk-cyl-gurokawa-keycaps"
     },
@@ -349,8 +349,8 @@
     {
       "category": "Deskpad",
       "product": "Gurokawa Deskpads",
-      "status": "Deskpads that were ordered alongside the keycaps will be shipped with the keycaps once they arrive.",
-      "eta": "",
+      "status": "Shipping to customers.",
+      "eta": "Q1 2026",
       "url": "https://novelkeys.com/products/gurokawa-deskpads"
     },
     {
@@ -403,6 +403,8 @@
     "f0d180eddf360ea83313fe13": "2026-12-03T13:41:11.944Z",
     "9741851bf79e0a42c5b7a85f": "2026-12-03T14:31:08.105Z",
     "48874dafdcea898bb3fa3300": "2026-12-03T14:31:08.359Z",
-    "862dffb9372959b9225804a8": "2026-12-03T14:31:08.925Z"
+    "862dffb9372959b9225804a8": "2026-12-03T14:31:08.925Z",
+    "65019fc7a3b67f11d1817a23": "2026-12-04T03:41:15.083Z",
+    "583bf886b81dd24af755c9df": "2026-12-04T03:41:15.379Z"
   }
 }
