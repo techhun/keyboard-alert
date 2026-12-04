@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T06:10:53.508Z",
+  "updatedAt": "2026-12-04T08:37:30.649Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3627,6 +3627,19 @@
       "note": "컬러매칭 Complete",
       "quarter": "Q4",
       "sourceUrl": "https://swagkeys.notion.site/3b5f75d536018064b051e6a663b41d35",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "a24822a500db325231ecc6b57c5c73d2",
+      "source": "SWAGKEYS",
+      "name": "Class60 V2",
+      "eventType": "eta_changed",
+      "after": "27년 12월 초 공제 시작",
+      "occurredAt": "2026-12-04T08:37:30.649Z",
+      "categoryHint": "키보드",
+      "maker": "MM Studio",
+      "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-04T08:11:20.929Z",
+  "updatedAt": "2026-12-04T08:37:30.649Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-04T08:11:17.940Z",
+    "updatedAt": "2026-12-04T08:37:30.376Z",
     "sources": {
       "reservations": {
         "items": [
@@ -671,6 +671,7 @@
             "brands": [
               "MM Studio"
             ],
+            "eta": "27년 12월 초 공제 시작",
             "key": "키보드|class60 v2"
           },
           {
@@ -1516,6 +1517,5 @@
     },
     "fallbackSince": {}
   },
-  "keepoddScheduleSeededAt": "2026-12-04T08:11:17.952Z",
   "fallbackSince": {}
 }
