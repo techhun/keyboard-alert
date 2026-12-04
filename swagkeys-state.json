@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-04T04:37:15.832Z",
+  "updatedAt": "2026-12-04T04:51:06.480Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-04T04:37:15.329Z",
+    "updatedAt": "2026-12-04T04:51:05.988Z",
     "sources": {
       "reservations": {
         "items": [
@@ -611,7 +611,7 @@
             "brands": [
               "NBH"
             ],
-            "status": "생산 중",
+            "status": "배송 중",
             "saleStart": "2025-12-02",
             "saleEnd": "2025-12-15",
             "eta": "26년 3분기 말 예상",
@@ -1485,6 +1485,5 @@
     },
     "fallbackSince": {}
   },
-  "keepoddScheduleSeededAt": "2026-12-04T04:37:15.356Z",
   "fallbackSince": {}
 }

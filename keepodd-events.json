@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T09:21:08.664Z",
+  "updatedAt": "2026-12-04T04:51:06.480Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3518,6 +3518,23 @@
       "saleEnd": "2026-12-02",
       "status": "생산 중",
       "note": "예약판매 2026-11-18 ~ 2026-12-02",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "dd760405d3cf3ab862b0323b51c69403",
+      "source": "SWAGKEYS",
+      "name": "Shy60",
+      "eventType": "status_changed",
+      "before": "생산 중",
+      "after": "배송 중",
+      "occurredAt": "2026-12-04T04:51:06.480Z",
+      "categoryHint": "키보드",
+      "maker": "NBH",
+      "saleStart": "2025-12-02",
+      "saleEnd": "2025-12-15",
+      "status": "배송 중",
+      "note": "예약판매 2025-12-02 ~ 2025-12-15",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
     }
