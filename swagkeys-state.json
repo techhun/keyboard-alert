@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-04T07:21:17.791Z",
+  "updatedAt": "2026-12-04T08:11:20.929Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-04T07:21:17.777Z",
+    "updatedAt": "2026-12-04T08:11:17.940Z",
     "sources": {
       "reservations": {
         "items": [
@@ -517,6 +517,16 @@
             "key": "패드류|cybermat r3"
           },
           {
+            "product": "Altair & Altair-X R2",
+            "category": "키보드",
+            "brands": [
+              "Cannonkeys"
+            ],
+            "status": "배송 중",
+            "eta": "27년 1분기",
+            "key": "키보드|altair & altair-x r2"
+          },
+          {
             "product": "NP-R 넘패드",
             "category": "키보드",
             "brands": [
@@ -528,6 +538,42 @@
             "eta": "27년 1분기",
             "url": "https://geekhack.org/index.php?topic=126401.msg3214089#msg3214089",
             "key": "키보드|np-r 넘패드"
+          },
+          {
+            "product": "Shy60",
+            "category": "키보드",
+            "brands": [
+              "NBH"
+            ],
+            "status": "배송 중",
+            "saleStart": "2025-12-02",
+            "saleEnd": "2025-12-15",
+            "eta": "26년 3분기 말 예상",
+            "key": "키보드|shy60"
+          },
+          {
+            "product": "Agar Micro",
+            "category": "키보드",
+            "brands": [
+              "kbdfans"
+            ],
+            "status": "배송 중",
+            "saleStart": "2026-07-02",
+            "saleEnd": "2026-07-27",
+            "eta": "26년 4분기",
+            "key": "키보드|agar micro"
+          },
+          {
+            "product": "[Raffle] Aria80",
+            "category": "키보드",
+            "brands": [
+              "Owlab"
+            ],
+            "status": "생산 중",
+            "saleStart": "2026-11-27",
+            "saleEnd": "2026-11-29",
+            "eta": "26년 12월 말",
+            "key": "키보드|[raffle] aria80"
           },
           {
             "product": "Cloudline V2.1",
@@ -560,16 +606,6 @@
             "saleEnd": "2026-09-30",
             "eta": "27년 2분기",
             "key": "키보드|deacon (래플)"
-          },
-          {
-            "product": "Altair & Altair-X R2",
-            "category": "키보드",
-            "brands": [
-              "Cannonkeys"
-            ],
-            "status": "배송 중",
-            "eta": "27년 1분기",
-            "key": "키보드|altair & altair-x r2"
           },
           {
             "product": "Motif65",
@@ -606,30 +642,6 @@
             "key": "키보드|schema"
           },
           {
-            "product": "Shy60",
-            "category": "키보드",
-            "brands": [
-              "NBH"
-            ],
-            "status": "배송 중",
-            "saleStart": "2025-12-02",
-            "saleEnd": "2025-12-15",
-            "eta": "26년 3분기 말 예상",
-            "key": "키보드|shy60"
-          },
-          {
-            "product": "Agar Micro",
-            "category": "키보드",
-            "brands": [
-              "kbdfans"
-            ],
-            "status": "배송 중",
-            "saleStart": "2026-07-02",
-            "saleEnd": "2026-07-27",
-            "eta": "26년 4분기",
-            "key": "키보드|agar micro"
-          },
-          {
             "product": "Dia",
             "category": "키보드",
             "brands": [
@@ -640,18 +652,6 @@
             "saleEnd": "2026-09-22",
             "eta": "27년 3분기",
             "key": "키보드|dia"
-          },
-          {
-            "product": "[Raffle] Aria80",
-            "category": "키보드",
-            "brands": [
-              "Owlab"
-            ],
-            "status": "생산 중",
-            "saleStart": "2026-11-27",
-            "saleEnd": "2026-11-29",
-            "eta": "26년 12월 말",
-            "key": "키보드|[raffle] aria80"
           },
           {
             "product": "[Pre-order] NEO80 Cu",
@@ -1221,6 +1221,36 @@
             "key": "키보드|evo75s"
           },
           {
+            "product": "RAMA Caps",
+            "category": "키캡",
+            "brands": [
+              "RAMA"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월",
+            "key": "키캡|rama caps"
+          },
+          {
+            "product": "3 in 1 풀러",
+            "category": "툴",
+            "brands": [
+              "Gateron"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월",
+            "key": "툴|3 in 1 풀러"
+          },
+          {
+            "product": "L Orange",
+            "category": "스위치",
+            "brands": [
+              "Wingtree"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월",
+            "key": "스위치|l orange"
+          },
+          {
             "product": "세라키 핑크 크레이즈 각인",
             "category": "키캡",
             "brands": [
@@ -1236,7 +1266,7 @@
             "brands": [
               "HMX"
             ],
-            "status": "배송 중",
+            "status": "판매 예정",
             "eta": "26년 12월 초",
             "key": "스위치|centifolia rose"
           },
@@ -1293,7 +1323,8 @@
             "brands": [
               "Swagkeys,Wingtree"
             ],
-            "eta": "27년 1분기",
+            "status": "배송 중",
+            "eta": "26년 12월",
             "key": "스위치|특주 택타일 스위치"
           },
           {
@@ -1302,7 +1333,7 @@
             "brands": [
               "Wingtree"
             ],
-            "status": "생산 중",
+            "status": "판매중",
             "eta": "26년 11월 말",
             "key": "스위치|각설탕"
           },
@@ -1331,7 +1362,7 @@
               "Unionwell"
             ],
             "status": "생산 중",
-            "eta": "26년 11월",
+            "eta": "26년 12월",
             "key": "스위치|he evo 유리축"
           },
           {
@@ -1360,7 +1391,7 @@
             "brands": [
               "Wingtree"
             ],
-            "status": "생산 중",
+            "status": "판매중",
             "eta": "26년 4분기",
             "key": "스위치|골든애플"
           },
@@ -1370,7 +1401,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "26년 11월 말",
             "key": "툴|sw 나이트 스테빌라이저 스크류인 버전"
           },
@@ -1485,5 +1516,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-12-04T08:11:17.952Z",
   "fallbackSince": {}
 }
