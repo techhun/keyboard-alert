@@ -16,9 +16,14 @@ final class SwagkeyCycleScript {
           const positive = n => Number.isSafeInteger(n) && n > 0;
           if (typeof clock !== 'function' || !positive(policy?.baselineTtlMs)
               || !positive(policy?.timeoutMs) || !positive(policy?.maxCandidates)
-              || typeof policy?.siteBlocked !== 'function') throw Error('POLICY_REQUIRED');
+              || typeof policy?.siteBlocked !== 'function' || typeof policy?.verifyFull !== 'function')
+            throw Error('POLICY_REQUIRED');
           const ttl = policy.baselineTtlMs, timeout = policy.timeoutMs, maxUses = policy.maxCandidates;
-          const siteBlocked = policy.siteBlocked;
+          const siteBlocked = policy.siteBlocked, verifyFull = policy.verifyFull;
+          // Single outstanding dispatch across all target generations. A plan
+          // is not sent evidence. The trusted adapter must mark before sending,
+          // deliver one terminal outcome, or confirm physical termination.
+          let dispatched = null;
           let target = null, generation = 0, serial = 0, lastTime = -1;
           let baseline = null, active = null, restriction = null, blockedUntil = null;
           const result = (decision, reason) => ({decision,reason});
@@ -38,6 +43,7 @@ final class SwagkeyCycleScript {
               if (u.protocol !== 'https:' || !['www.swagkey.kr','swagkey.kr'].includes(u.hostname)
                   || u.username || u.password || u.port || u.hash || u.href !== value) return null;
               const q = u.searchParams.getAll('idx'), p = u.pathname.match(/^\\/shop_view\\/(\\d+)\\/?$/);
+              if (!p && !/^\\/[1-9]\\d*\\/?$/.test(u.pathname)) return null;
               if (q.length > 1 || (q.length && p && q[0] !== p[1])) return null;
               const idx = q[0] || p?.[1] || '';
               return /^[1-9]\\d*$/.test(idx) ? {url:u.href,origin:u.origin,idx} : null;
@@ -103,6 +109,9 @@ final class SwagkeyCycleScript {
               active = null; baseline = null;
               return result('DEFER','SITE_COOLDOWN');
             }
+            // Expire without issuing a replacement request in this call.
+            if (active && now >= active.deadline) return finish('FALLBACK','TIMEOUT');
+            if (dispatched) return result('DEFER','TRANSPORT_DRAIN');
             if (active) return result('BUSY','ACTIVE_CYCLE');
             if (!Number.isSafeInteger(serial + 1) || !Number.isSafeInteger(now + timeout))
               return result('DISCARD','COUNTER_EXHAUSTED');
@@ -116,6 +125,30 @@ final class SwagkeyCycleScript {
           };
           const current = (token, kind) => active && token === active.token
             && token.kind === kind && token.generation === generation;
+          const markSent = token => {
+            if (!active || token !== active.token || dispatched) return false;
+            const now = clockNow();
+            if (now === null || blocked(now) || now >= active.deadline
+                || (token.kind !== 'FULL' && !fresh(now))) {
+              active = null; baseline = null;
+              return false;
+            }
+            dispatched = token;
+            return true;
+          };
+          // Acknowledgement is not cancellation itself. The adapter must first
+          // deliver any observed restriction and prove the physical I/O ended.
+          const confirmTerminated = token => {
+            if (!dispatched || token !== dispatched) return false;
+            dispatched = null;
+            if (active?.token === token) { active = null; baseline = null; }
+            return true;
+          };
+          const consume = token => {
+            if (!dispatched || token !== dispatched) return false;
+            dispatched = null;
+            return true;
+          };
           // Copy a bounded, canonical baseline. This entry is reserved for
           // trusted full-path integration; candidates cannot refresh it.
           const fullOptions = r => {
@@ -139,30 +172,45 @@ final class SwagkeyCycleScript {
             return target.selectedIds.every(id => seen.has(id)) ? out : null;
           };
           const completeFull = (token, r) => {
+            if (token?.kind !== 'FULL' || !consume(token)) return result('DISCARD','STALE_RESPONSE');
+            if (r?.checkSerial === token.cycleId && r.pageUrl === token.url
+                && r.error === 'RATE_LIMITED' && [403,429].includes(r.status)) return limit(r);
             if (!current(token,'FULL')) return result('DISCARD','STALE_RESPONSE');
             const now = clockNow();
             if (now === null) return result('DISCARD','CLOCK_INVALID');
-            if (r?.checkSerial === token.cycleId && r.pageUrl === target.url
-                && r.error === 'RATE_LIMITED' && [403,429].includes(r.status)) return limit(r);
-            if (blocked(now)) return finish('DEFER','SITE_COOLDOWN');
+             if (blocked(now)) return finish('DEFER','SITE_COOLDOWN');
             if (now >= active.deadline) return finish('FALLBACK','TIMEOUT');
             if (r?.ok !== true || r.pageUrl !== target.url || r.checkSerial !== token.cycleId)
               return finish('FALLBACK','FULL_REFERENCE_INVALID');
             const options = fullOptions(r);
             if (!options) return finish('FALLBACK','FULL_REFERENCE_INVALID');
+            // The verifier is a trusted adapter boundary, not a flag supplied
+            // by the result. It must independently attest the full DOM snapshot.
+            let proof;
+            try { proof = verifyFull(token); } catch (_) { proof = null; }
+            if (!proof || proof.complete !== true || proof.token !== token
+                || proof.result?.ok !== true || proof.result.pageUrl !== target.url
+                || proof.result.source !== r.source) return finish('FALLBACK','FULL_PROOF_REQUIRED');
+            const verified = fullOptions(proof.result);
+            if (!verified || verified.length !== options.length
+                || options.some(o => !verified.some(v => v.id === o.id
+                    && v.optionName1 === o.optionName1 && v.available === o.available
+                    && v.stockQuantity === o.stockQuantity)))
+              return finish('FALLBACK','FULL_PROOF_MISMATCH');
             baseline = {generation,at:now,uses:0,reference:{cycleId:token.cycleId,
               result:{ok:true,pageUrl:target.url,source:r.source,options}}};
             active = null;
             return {decision:'BASELINE_READY'};
           };
           const receive = (token, response) => {
-            if (!active || token !== active.token || !['DOCUMENT','PARTIAL'].includes(token.kind)
-                || token.generation !== generation) return result('DISCARD','STALE_RESPONSE');
+            if (!['DOCUMENT','PARTIAL'].includes(token?.kind) || !consume(token))
+              return result('DISCARD','STALE_RESPONSE');
+            // A genuine dispatched terminal limit survives generation changes,
+            // cancellation, timeout and clock failure. Consume exactly once.
+            if ([429,403].includes(response?.status)) return limit(response);
+            if (!current(token,token.kind)) return result('DISCARD','STALE_RESPONSE');
             const now = clockNow();
             if (now === null) return result('DISCARD','CLOCK_INVALID');
-            // A current response's restriction is terminal even if its body or
-            // final URL is unusable; never turn a recognized limit into fallback.
-            if ([429,403].includes(response?.status)) return limit(response);
             if (blocked(now)) return finish('DEFER','SITE_COOLDOWN');
             if (now >= active.deadline) return finish('FALLBACK','TIMEOUT');
             if (!fresh(now)) return finish('FALLBACK','REFERENCE_EXPIRED');
@@ -212,7 +260,7 @@ final class SwagkeyCycleScript {
             return now >= active.deadline ? finish('FALLBACK','TIMEOUT') : result('PENDING','ACTIVE_CYCLE');
           };
           const cancel = () => finish('DISCARD','CANCELLED');
-          return Object.freeze({configure,start,receive,completeFull,expire,cancel,setCooldownDeadline});
+          return Object.freeze({configure,start,markSent,confirmTerminated,receive,completeFull,expire,cancel,setCooldownDeadline});
         })
         """.replace("/* LIGHTWEIGHT_CLASSIFIER */", SwagkeyLightweightScript.SCRIPT)
             .replace("/* CANDIDATE_CONTRACT */", SwagkeyCandidateScript.SCRIPT);

@@ -712,30 +712,39 @@ async function cycleScenario(run, args={}) {
     let requests = 0;
     await page.route('**/*', route => {requests++;return route.abort();});
     const full = await parse(wrap(row('A',true,2)+row('B',false,null)));
+    const defaultFull = await parse('<div id="prod_options"></div><button>구매하기</button>');
     const out = await page.evaluate(({code,fn,fixtures}) => {
       let now=100, siteLimited=false;
+      const proofs = new WeakMap();
       const create = (overrides={}) => (0,eval)(code)(()=>now,
-        {baselineTtlMs:1000,timeoutMs:50,maxCandidates:2,siteBlocked:()=>siteLimited,...overrides});
+        {baselineTtlMs:1000,timeoutMs:50,maxCandidates:2,siteBlocked:()=>siteLimited,
+          verifyFull:token=>proofs.get(token),...overrides});
+      const send = (machine,token) => { if (!machine.markSent(token)) throw Error('dispatch rejected'); };
+      const attest = (token,ref) => proofs.set(token,{token,complete:true,result:structuredClone(ref)});
       const c=create();
       const target={productUrl:fixtures.url,selectedIds:['imweb:A']};
       const fakeTransport=(req,body,overrides={})=>({sent:{method:req.method,url:req.url,
         referer:req.referer,body:req.body},url:req.url,redirected:false,status:200,body,...overrides});
       const configure=(machine=c, config=target)=>machine.configure(config);
-      const seed=(machine=c,ref=fixtures.full)=>{
+      const seed=(machine=c,ref=fixtures.full,verified=fixtures.full)=>{
         const start=machine.start(true);
+        send(machine,start.request);
+        if (verified) attest(start.request,verified);
         return machine.completeFull(start.request,{...ref,checkSerial:start.request.cycleId});
       };
       const doc=(machine=c,html=fixtures.doc,overrides={})=>{
         const start=machine.start();
+        send(machine,start.request);
         return machine.receive(start.request,fakeTransport(start.request,html,overrides));
       };
       const complete=(machine=c,html=fixtures.doc,json=fixtures.partial)=>{
         const next=doc(machine,html);
+        send(machine,next.request);
         return machine.receive(next.request,fakeTransport(next.request,json));
       };
-      return (0,eval)('('+fn+')')({c,create,configure,seed,doc,complete,fakeTransport,fixtures,
+      return (0,eval)('('+fn+')')({c,create,configure,seed,doc,complete,fakeTransport,fixtures,send,attest,
         setNow:v=>{now=v;},setLimited:v=>{siteLimited=v;},target});
-    },{code:cycleScript,fn:run.toString(),fixtures:{url,full,doc:document49B(),
+    },{code:cycleScript,fn:run.toString(),fixtures:{url,full,defaultFull,doc:document49B(),
       partial:partial49B(wrap(row('A',true,1)+row('B',true,null))).json,
       closed:document49B({},'<p>판매 기간이 마감된 상품입니다</p>'),
       pending:document49B({},'<p>판매대기</p>'),multi:document49B({require_option_count:2}),
@@ -748,11 +757,13 @@ async function cycleScenario(run, args={}) {
   } finally {await page.close();}
 }
 test('49B-2B full baseline then two sequential request plans reuse the actual candidate contract', async ()=>{
-  const out=await cycleScenario(({c,configure,seed,doc,fakeTransport,fixtures})=>{
+  const out=await cycleScenario(({c,configure,seed,doc,fakeTransport,fixtures,send})=>{
     const configured=configure(), seeded=seed();
     const d=c.start(), busy=c.start();
+    send(c,d.request);
     const p=c.receive(d.request,fakeTransport(d.request,fixtures.doc));
     const duplicate=c.receive(d.request,fakeTransport(d.request,fixtures.doc));
+    send(c,p.request);
     const final=c.receive(p.request,fakeTransport(p.request,fixtures.partial));
     const replay=c.receive(p.request,fakeTransport(p.request,fixtures.partial));
     return {configured,seeded,d,busy,p,duplicate,final,replay,frozen:Object.isFrozen(p.request)};
@@ -776,9 +787,10 @@ test('49B-2B full baseline then two sequential request plans reuse the actual ca
   assert.equal(out.frozen,true);
 });
 test('49B-2B only a current full-path result may seed the bounded selected-ID baseline', async ()=>{
-  const out=await cycleScenario(({c,configure,fixtures,seed})=>{
+  const out=await cycleScenario(({c,configure,fixtures,seed,send})=>{
     configure();
     const missing=c.start();
+    send(c,missing.request);
     const bad=c.completeFull(missing.request,{...fixtures.full,checkSerial:999});
     const foreign=seed(c,{...fixtures.full,pageUrl:'https://www.swagkey.kr/227/?idx=9999'});
     const candidate=seed(c,{...fixtures.full,source:'CANDIDATE_ONLY'});
@@ -829,9 +841,10 @@ test('49B-2B cancellation and configuration changes discard late or copied token
   assert.equal(out.next.decision,'FULL_PATH_REQUIRED');
 });
 test('49B-2B timeout and clock rollback invalidate the active round without retry', async ()=>{
-  const out=await cycleScenario(({c,create,configure,seed,doc,fakeTransport,fixtures,setNow})=>{
+  const out=await cycleScenario(({c,create,configure,seed,doc,fakeTransport,fixtures,setNow,send})=>{
     configure();seed();
     const d=c.start();
+    send(c,d.request);
     setNow(149);
     const waiting=c.expire();
     setNow(150);
@@ -840,6 +853,7 @@ test('49B-2B timeout and clock rollback invalidate the active round without retr
     const next=c.start();
     const other=create();configure(other);seed(other);
     const p=doc(other);
+    send(other,p.request);
     setNow(200);
     const partialTimeout=other.receive(p.request,fakeTransport(p.request,fixtures.partial));
     setNow(199);
@@ -854,9 +868,10 @@ test('49B-2B timeout and clock rollback invalidate the active round without retr
   assert.equal(out.backwards.reason,'CLOCK_INVALID');
 });
 test('49B-2B current limits latch across settings; only acknowledged site deadline permits full path', async ()=>{
-  const out=await cycleScenario(({c,configure,seed,doc,fakeTransport,fixtures,setNow,setLimited})=>{
+  const out=await cycleScenario(({c,configure,seed,doc,fakeTransport,fixtures,setNow,setLimited,send})=>{
     configure();seed();
     const d=c.start();
+    send(c,d.request);
     const limited=c.receive(d.request,{status:429,retryAfter:'120'});
     const held=c.start();
     configure();
@@ -879,9 +894,10 @@ test('49B-2B current limits latch across settings; only acknowledged site deadli
   assert.equal(out.resumed.decision,'FULL_PATH_REQUIRED');
 });
 test('49B-2B partial restrictions precede invalid envelopes; other bad envelopes fail closed', async ()=>{
-  const out=await cycleScenario(({c,create,configure,seed,doc,fakeTransport,fixtures})=>{
+  const out=await cycleScenario(({c,create,configure,seed,doc,fakeTransport,fixtures,send})=>{
     configure();seed();
     const p=doc();
+    send(c,p.request);
     const limited=c.receive(p.request,{status:403,retryAfter:'300'});
     const held=c.start();
     const failures=[];
@@ -889,10 +905,12 @@ test('49B-2B partial restrictions precede invalid envelopes; other bad envelopes
       {status:500},{body:''},{body:'한'.repeat(700000)}]) {
       const m=create();configure(m);seed(m);
       const d=m.start();
+      send(m,d.request);
       failures.push(m.receive(d.request,fakeTransport(d.request,fixtures.doc,override)));
     }
     const m=create();configure(m);seed(m);
     const next=doc(m);
+    send(m,next.request);
     const mismatched=m.receive(next.request,fakeTransport(next.request,fixtures.partial,
       {sent:{method:'POST',url:next.request.url,referer:next.request.referer,
         body:next.request.body+'&selected_require_options=changed'}}));
@@ -904,7 +922,7 @@ test('49B-2B partial restrictions precede invalid envelopes; other bad envelopes
   assert.equal(out.mismatched.reason,'TRANSPORT_IDENTITY');
 });
 test('49B-2B closed and pending never issue partial plans; multi-group falls back and default needs POST', async ()=>{
-  const out=await cycleScenario(({c,create,configure,seed,doc,fixtures,fakeTransport,target})=>{
+  const out=await cycleScenario(({c,create,configure,seed,doc,fixtures,fakeTransport,target,send})=>{
     configure();seed();
     const closed=doc(c,fixtures.closed);
     seed();
@@ -913,8 +931,9 @@ test('49B-2B closed and pending never issue partial plans; multi-group falls bac
     const multi=doc(c,fixtures.multi);
     const m=create();configure(m,{...target,selectedIds:['default']});
     seed(m,{ok:true,pageUrl:fixtures.url,options:[{id:'default',optionName1:'기본 상품',
-      optionName2:null,optionName3:null,stockQuantity:null,available:true}]});
+      optionName2:null,optionName3:null,stockQuantity:null,available:true}]},fixtures.defaultFull);
     const p=doc(m,fixtures.defaultDoc);
+    send(m,p.request);
     const zero=m.receive(p.request,fakeTransport(p.request,fixtures.defaultPartial));
     return {closed,pending,multi,p,zero};
   });
@@ -924,4 +943,142 @@ test('49B-2B closed and pending never issue partial plans; multi-group falls bac
   assert.equal(out.p.request.method,'POST');
   assert.equal(out.zero.decision,'CANDIDATE_ONLY');
   assert.deepEqual(out.zero.options.map(o=>[o.id,o.available,o.stockQuantity]),[['default',true,null]]);
+});
+
+
+// Independent QA regressions: actual Chromium selectors and decoded JSON keys.
+test('49B-2 hardening rejects escaped duplicate metadata and partial fields',async()=>{
+  const ambiguous=document49B({require_option_count:2}).replace('"require_option_count":2',
+    '"require_option_count":2,"require_option_coun\\u0074":0');
+  assert.equal((await inspect49B(input49B(ambiguous))).reason,'DOCUMENT_METADATA');
+  const partial=partial49B(wrap(row('A',true,1)));
+  partial.json=partial.json.replace('"msg":"SUCCESS"','"msg":"FAIL","m\\u0073g":"SUCCESS"');
+  assert.equal((await inspect49B(input49B(document49B(),{partialResponse:partial}))).reason,'PARTIAL_METADATA');
+  const zero=partial49B('<div class="quantity"></div>');
+  zero.json=zero.json.replace('"msg":"SUCCESS"','"msg":"FAIL","m\\u0073g":"SUCCESS"');
+  assert.equal((await inspect49B(input49B(document49B({require_option_count:0}),{partialResponse:zero}))).reason,'PARTIAL_METADATA');
+});
+test('49B-2 hardening rejects required options outside the declared root',async()=>{
+  const html=wrap(row('A',true,1))+'<div class="_form_select_wrap">'+row('B',true,2)+'</div>';
+  const input=candidateInput(document49B(),partial49B(html));
+  const ref=await parse(wrap(row('A',true,1)));
+  const actual=await inspectCandidate(input,candidateContext(ref,['imweb:A'],6));
+  assert.equal(actual.reason,'PARTIAL_OPTION_SCOPE');
+});
+test('49B-2 hardening allows only observed product route shapes for lightweight plans',async()=>{
+  const out=await cycleScenario(({c,configure,target})=>{
+    const invalid=['https://www.swagkey.kr/shop/load_option.cm?idx=1228',
+      'https://www.swagkey.kr/?idx=1228','https://www.swagkey.kr/shop_view/1281?idx=1228'];
+    const denied=invalid.map(productUrl=>[configure(c,{...target,productUrl}),c.start()]);
+    const allowed=['https://www.swagkey.kr/227/?idx=1228','https://www.swagkey.kr/shop_view/1228'];
+    return {denied,allowed:allowed.map(productUrl=>configure(c,{...target,productUrl}))};
+  });
+  for (const [config,start] of out.denied) {
+    assert.equal(config.reason,'INVALID_TARGET');assert.equal(start.reason,'NO_TARGET');
+  }
+  assert.ok(out.allowed.every(x=>x.decision==='CONFIGURED'));
+});
+test('49B-2 hardening dispatched late limits survive timeout, cancel, generation and clock failure exactly once',async()=>{
+  const out=await cycleScenario(({create,configure,seed,send,setNow,target})=>{
+    const cases=[];
+    for (const mode of ['timeout','cancel','generation','clock','full']) {
+      setNow(100);
+      const m=create();configure(m);
+      if(mode!=='full') seed(m);
+      const t=m.start().request;send(m,t);
+      if(mode==='timeout'){setNow(150);m.expire();}
+      if(mode==='cancel'||mode==='full')m.cancel();
+      if(mode==='generation')configure(m,{...target,selectedIds:['imweb:B']});
+      if(mode==='clock')setNow(99);
+      const drained=mode==='clock'?null:m.start();
+      const late=mode==='full'?m.completeFull(t,{checkSerial:t.cycleId,pageUrl:t.url,error:'RATE_LIMITED',status:403}):
+        m.receive(t,{status:429,retryAfter:'120'});
+      const duplicate=m.receive(t,{status:429,retryAfter:'120'});
+      setNow(160);
+      cases.push({mode,drained,late,duplicate,next:m.start()});
+    }
+    return cases;
+  });
+  for(const v of out){
+    if(v.drained)assert.equal(v.drained.reason,'TRANSPORT_DRAIN',v.mode);
+    assert.equal(v.late.decision,'BACKOFF',v.mode);
+    assert.equal(v.duplicate.decision,'DISCARD',v.mode);
+    assert.equal(v.next.decision,'DEFER',v.mode);
+  }
+});
+test('49B-2 hardening plans alone never count as sent; drain requires exact termination',async()=>{
+  const out=await cycleScenario(({c,configure,seed,send,setNow,fixtures,fakeTransport})=>{
+    configure();seed();
+    const plan=c.start().request;
+    const unissued=c.receive(plan,{status:429});
+    const copied=c.markSent({...plan});
+    send(c,plan);
+    const repeat=c.markSent(plan);
+    c.cancel();
+    const waiting=c.start();
+    const fake=c.confirmTerminated({...plan});
+    const stillWaiting=c.start();
+    const done=c.confirmTerminated(plan);
+    const replay=c.receive(plan,{status:429});
+    const next=c.start();
+    return {unissued,copied,repeat,waiting,fake,stillWaiting,done,replay,next};
+  });
+  for(const k of ['unissued','replay'])assert.equal(out[k].decision,'DISCARD');
+  for(const k of ['copied','repeat','fake'])assert.equal(out[k],false);
+  for(const k of ['waiting','stillWaiting'])assert.equal(out[k].reason,'TRANSPORT_DRAIN');
+  assert.equal(out.done,true);
+  assert.equal(out.next.decision,'FULL_PATH_REQUIRED');
+});
+test('49B-2 hardening timeout at start and at POST dispatch does not issue replacement work',async()=>{
+  const out=await cycleScenario(({c,create,configure,seed,doc,send,setNow,fixtures,fakeTransport})=>{
+    configure();seed();
+    const plan=c.start().request;send(c,plan);
+    setNow(150);
+    const expired=c.start(), drained=c.start();
+    c.confirmTerminated(plan);
+    const next=c.start();
+    const m=create({baselineTtlMs:100,timeoutMs:50});setNow(100);configure(m);seed(m);
+    setNow(199);
+    const p=doc(m);
+    setNow(200);
+    const rejected=m.markSent(p.request);
+    return {expired,drained,next,rejected,after:m.start()};
+  });
+  assert.equal(out.expired.reason,'TIMEOUT');
+  assert.equal(out.drained.reason,'TRANSPORT_DRAIN');
+  assert.equal(out.next.decision,'FULL_PATH_REQUIRED');
+  assert.equal(out.rejected,false);
+  assert.equal(out.after.decision,'FULL_PATH_REQUIRED');
+});
+test('49B-2 hardening full reference requires separate full DOM proof, not shape or source',async()=>{
+  const out=await cycleScenario(({c,create,configure,seed,fixtures,target})=>{
+    configure();
+    const missing=seed(c,fixtures.full,null);
+    const selectedOnly=seed(c,{...fixtures.full,options:[fixtures.full.options[0]]});
+    const changed=seed(c,{...fixtures.full,options:fixtures.full.options.map((o,i)=>i===0?{...o,stockQuantity:1}:o)});
+    const good=seed();
+    const m=create();configure(m,{...target,selectedIds:['default']});
+    const arbitraryDefault=seed(m,fixtures.defaultFull,null);
+    const defaultGood=seed(m,fixtures.defaultFull,fixtures.defaultFull);
+    return {missing,selectedOnly,changed,good,arbitraryDefault,defaultGood};
+  });
+  assert.equal(out.missing.reason,'FULL_PROOF_REQUIRED');
+  assert.equal(out.selectedOnly.reason,'FULL_PROOF_MISMATCH');
+  assert.equal(out.changed.reason,'FULL_PROOF_MISMATCH');
+  assert.equal(out.arbitraryDefault.reason,'FULL_PROOF_REQUIRED');
+  assert.equal(out.good.decision,'BASELINE_READY');
+  assert.equal(out.defaultGood.decision,'BASELINE_READY');
+});
+test('49B-2 hardening two-step baseline expiry and current restriction precedence',async()=>{
+  const out=await cycleScenario(({create,configure,seed,doc,send,setNow,fixtures,fakeTransport})=>{
+    const m=create({baselineTtlMs:100,maxCandidates:4});configure(m);seed(m);
+    setNow(199);const p=doc(m);send(m,p.request);
+    setNow(200);const expired=m.receive(p.request,fakeTransport(p.request,fixtures.partial));
+    setNow(100);const z=create({baselineTtlMs:100});configure(z);seed(z);
+    setNow(199);const next=doc(z);send(z,next.request);
+    setNow(200);const limited=z.receive(next.request,{status:403});
+    return {expired,limited};
+  });
+  assert.equal(out.expired.reason,'REFERENCE_EXPIRED');
+  assert.equal(out.limited.decision,'BACKOFF');
 });
