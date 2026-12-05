@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-05T21:10:52.459Z",
+  "updatedAt": "2026-12-05T21:22:35.963Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-05T21:10:52.445Z",
+    "updatedAt": "2026-12-05T21:22:35.952Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1520,5 +1520,8 @@
       "instock": "2026-12-05T21:10:52.445Z"
     }
   },
-  "fallbackSince": {}
+  "fallbackSince": {
+    "roadmap": "2026-12-05T21:21:56.565Z",
+    "status": "2026-12-05T21:22:35.766Z"
+  }
 }
