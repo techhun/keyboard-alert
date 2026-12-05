@@ -6,6 +6,9 @@ package com.techhun.keyboardalert.restock;
  * implementation, product mutation, or alert sink. A trusted transport must
  * emit a single terminal callback only after I/O has physically terminated.
  * Full capture must come from the same existing WebView visit, not a new POST.
+ * The trusted site owner supplies one shared siteCooldown object across adapter
+ * instances in the same monotonic clock domain. It is not Android persistence;
+ * actual process restart, settings/dispatch atomicity and quarantine remain gates.
  */
 final class SwagkeyShadowAdapterScript {
     private SwagkeyShadowAdapterScript() {}
@@ -25,7 +28,12 @@ final class SwagkeyShadowAdapterScript {
               'claimSwagkeyDispatch','releaseSwagkeyDispatch'].some(k=>typeof ports[k] !== 'function'))
             throw Error('TRUSTED_PORTS_REQUIRED');
           const proofs = new WeakMap();
-          let pending = null, configured = null, target = null, event = null;
+          // Never allocate a per-adapter default: all adapters for this site
+          // must retain the same monotonic deadline until it expires.
+          const siteCooldown = ports.siteCooldown;
+          if (!siteCooldown || !integer(siteCooldown.monotonicUntil))
+            throw Error('SHARED_COOLDOWN_REQUIRED');
+          let pending = null, configured = null, target = null;
           let policyFault = false, launching = false, last = outcome('IDLE','NOT_STARTED');
           const remaining = () => {
             const value = ports.remainingSwagkeyRateLimitMillis();
@@ -34,7 +42,11 @@ final class SwagkeyShadowAdapterScript {
           };
           const machine = makeCycle(ports.monotonicNow, {
             baselineTtlMs:ports.baselineTtlMs, timeoutMs:ports.timeoutMs, maxCandidates:ports.maxCandidates,
-            siteBlocked:()=>policyFault || remaining() > 0,
+            siteBlocked:()=>{
+              if (policyFault) return true;
+              const now = ports.monotonicNow(), until = siteCooldown.monotonicUntil;
+              return !integer(now) || !integer(until) || now < until || remaining() > 0;
+            },
             verifyFull:token=>proofs.get(token)
           });
           const snapshotTarget = () => {
@@ -67,26 +79,37 @@ final class SwagkeyShadowAdapterScript {
             requestCancel();
             return true;
           };
-          const acknowledge = () => {
-            if (!event || policyFault) return;
-            try {
-              const mono = ports.monotonicNow(), wall = ports.wallNow(), rest = remaining();
-              if (!integer(mono) || !integer(wall) || !integer(event.until)) return;
-              // Persisted policy is wall-clock based; cycle is monotonic.
-              // Retain the delay even if the wall clock changes afterwards.
-              const delay = Math.max(1,rest,event.until-wall);
-              if (!Number.isSafeInteger(mono+delay)) return;
-              if (machine.setCooldownDeadline(event.signal,mono+delay)) event = null;
-            } catch (_) { /* keep the local restriction latched */ }
+          const timeSnapshot = () => {
+            try { return {mono:ports.monotonicNow(),wall:ports.wallNow()}; }
+            catch (_) { return {mono:NaN,wall:NaN}; }
+          };
+          const persistRestriction = signal => {
+            // Sample before the policy call: a wall jump between its durable
+            // write and return must not erase the acknowledged duration.
+            const before = timeSnapshot();
+            const until = ports.extendSwagkeyRateLimit(signal.httpStatus,signal.retryAfter);
+            const after = timeSnapshot(), rest = remaining();
+            if (![before.mono,before.wall,after.mono,after.wall,until].every(integer)
+                || after.mono < before.mono || until <= before.wall
+                || (rest === 0 && until > after.wall)) throw Error('COOLDOWN_PERSISTENCE');
+            const delay = Math.max(rest,until-before.wall,until-after.wall);
+            const deadline = after.mono+delay, previous = siteCooldown.monotonicUntil;
+            if (!integer(deadline) || deadline <= after.mono || !integer(previous))
+              throw Error('COOLDOWN_CLOCK');
+            const sharedDeadline = Math.max(previous,deadline);
+            // Publish the shared deadline before releasing the site's lease.
+            // Unknown write/acknowledgement must quarantine the lease, not retry.
+            siteCooldown.monotonicUntil = sharedDeadline;
+            if (siteCooldown.monotonicUntil !== sharedDeadline
+                || !machine.setCooldownDeadline(signal,sharedDeadline))
+              throw Error('COOLDOWN_ACKNOWLEDGEMENT');
           };
           const publish = result => {
             if (result.decision === 'BACKOFF') {
               // A stale-product limit still belongs to the site. Do not call
               // applySwagkeyRateLimit (which mutates the current product).
               try {
-                const until = ports.extendSwagkeyRateLimit(result.httpStatus,result.retryAfter);
-                if (!integer(until)) throw Error('COOLDOWN_PERSISTENCE');
-                event = {signal:result,until}; acknowledge();
+                persistRestriction(result);
               } catch (_) {
                 // Unknown persistence outcome: no automatic retry/double extension.
                 policyFault = true;
@@ -108,7 +131,8 @@ final class SwagkeyShadowAdapterScript {
           const fullResult = (token,record,config) => {
             if (!config || record?.url !== token.url || record.redirected !== false
                 || record.status !== 200 || record.documentSent?.method !== 'GET'
-                || record.documentSent.url !== token.url || !bounded(record.renderedHtml)
+                || record.documentSent.url !== token.url || record.documentSent.body !== null
+                || record.documentSent.referer !== null || !bounded(record.renderedHtml)
                 || !bounded(record.documentHtml)) return null;
             const partial = record.initialPartial;
             if (!partial || partial.redirected !== false || partial.status !== 200
@@ -120,7 +144,10 @@ final class SwagkeyShadowAdapterScript {
                 || partial.url !== endpoint || !bounded(sent.body)) return null;
             const params = new URLSearchParams(sent.body);
             const exact = (key,value)=>params.getAll(key).length === 1 && params.get(key) === value;
-            if (!exact('type','prod') || !exact('prod_idx',idx) || !exact('selected_require_options',''))
+            // Initial POST has exactly the four observed plan fields; unknown
+            // aliases and duplicates do not prove the same request.
+            if ([...params.keys()].length !== 4 || !exact('type','prod')
+                || !exact('prod_idx',idx) || !exact('selected_require_options',''))
               return null;
             const input = {productUrl:token.url,documentResponse:{cycleId:token.cycleId,method:'GET',
               url:token.url,redirected:false,status:200,html:record.documentHtml},
@@ -152,31 +179,47 @@ final class SwagkeyShadowAdapterScript {
             if (gate.decision === 'PARTIAL_CANDIDATE' &&
                 (rows.length !== gate.rowCount || new Set(rows.map(r=>r.closest('._form_select_wrap'))).size !== 1))
               return null;
-            // Legacy parser uses document and bridge, but never changes the
-            // detached document. Capture bridge output privately, no live callback.
-            // Template parsing merges HEAD/BODY. Script/style message strings
-            // are not rendered body text; do not feed them to productClosed().
-            // Rendered visibility/layout parity remains a real WebView gate.
-            for (const el of tree.querySelectorAll('script,style,noscript,template,iframe,object,embed')) el.remove();
-            let result = null, sends = 0;
-            const dom = {querySelector:s=>tree.querySelector(s),querySelectorAll:s=>tree.querySelectorAll(s),
-              // The original zero-group parser verifies the captured empty
-              // response in its own inert template. Expose only that operation.
-              createElement:tag=>{
-                if (tag !== 'template') throw Error('INERT_TEMPLATE_ONLY');
-                return document.createElement('template');
-              },
-              body:tree,title:tree.querySelector('title')?.textContent || ''};
-            const capture = JSON.parse(partial.body);
-            const w = {__RESTOCK_SWAGKEY_CHECK_SERIAL__:token.cycleId,
-              __RESTOCK_SWAGKEY_CAPTURE__:{pageUrl:token.url,idx,state:'CAPTURED',status:200,html:capture.option_html},
-              RestockBridge:{onResult:value=>{sends++;result=JSON.parse(value);}}};
-            parseFull(dom,u,w);
-            if (sends !== 1 || result?.ok !== true || result.pageUrl !== token.url
-                || result.checkSerial !== token.cycleId) return null;
-            const checked = candidate(input,{active:true,cycleId:token.cycleId,productUrl:token.url,
-              selectedIds:config.selectedIds,reference:{cycleId:token.cycleId,result}});
-            if (checked.decision !== 'CANDIDATE_ONLY' || checked.parity !== 'SAME_CYCLE_MATCH') return null;
+            // Reuse the original row parser for both captured DOM and any
+            // positive raw-document row evidence. Never infer rows from a
+            // normally empty raw root; require parity if rows were observed.
+            const parseTree = snapshot => {
+              for (const el of snapshot.querySelectorAll('script,style,noscript,template,iframe,object,embed')) el.remove();
+              let result = null, sends = 0;
+              const dom = {querySelector:s=>snapshot.querySelector(s),querySelectorAll:s=>snapshot.querySelectorAll(s),
+                createElement:tag=>{
+                  if (tag !== 'template') throw Error('INERT_TEMPLATE_ONLY');
+                  return document.createElement('template');
+                },
+                body:snapshot,title:snapshot.querySelector('title')?.textContent || ''};
+              const capture = JSON.parse(partial.body);
+              const w = {__RESTOCK_SWAGKEY_CHECK_SERIAL__:token.cycleId,
+                __RESTOCK_SWAGKEY_CAPTURE__:{pageUrl:token.url,idx,state:'CAPTURED',status:200,html:capture.option_html},
+                RestockBridge:{onResult:value=>{sends++;result=JSON.parse(value);}}};
+              parseFull(dom,u,w);
+              return sends === 1 && result?.ok === true && result.pageUrl === token.url
+                && result.checkSerial === token.cycleId ? result : null;
+            };
+            const sameCycle = result => {
+              if (!result) return false;
+              const checked = candidate(input,{active:true,cycleId:token.cycleId,productUrl:token.url,
+                selectedIds:config.selectedIds,reference:{cycleId:token.cycleId,result}});
+              return checked.decision === 'CANDIDATE_ONLY' && checked.parity === 'SAME_CYCLE_MATCH';
+            };
+            const result = parseTree(tree);
+            if (!sameCycle(result)) return null;
+            const raw = document.createElement('template');
+            raw.innerHTML = record.documentHtml;
+            const rawTree = raw.content;
+            const observed = [...rawTree.querySelectorAll('._requireOption, [onclick*="selectRequireOption"]')];
+            if (observed.length) {
+              const rawRoot = rawTree.querySelector('#prod_options');
+              if (!rawRoot || gate.decision !== 'PARTIAL_CANDIDATE'
+                  || observed.some(el=>!rawRoot.contains(el))) return null;
+              const rawRows = [...rawRoot.querySelectorAll('._form_select_wrap .dropdown-item a._requireOption')];
+              if (rawRows.length !== gate.rowCount || rawRoot.querySelectorAll('._requireOption').length !== rawRows.length
+                  || new Set(rawRows.map(r=>r.closest('._form_select_wrap'))).size !== 1
+                  || !sameCycle(parseTree(rawTree))) return null;
+            }
             proofs.set(token,{token,complete:true,result:JSON.parse(JSON.stringify(result))});
             return result;
           };
@@ -242,9 +285,24 @@ final class SwagkeyShadowAdapterScript {
             } catch (_) {
               policyFault=true;machine.cancel();return publish(outcome('DEFER','SITE_LEASE_UNCERTAIN'));
             }
+            // Claim may run owner code that changes settings. Check again
+            // before recording a send, then again after clock/policy callbacks.
+            // The real owner must make the last check and launch atomic.
+            if (refreshTarget() || !target) {
+              machine.cancel();
+              if (!release(plan.request)) return {...last};
+              return publish(outcome('DISCARD','TARGET_CHANGED'));
+            }
             if (!machine.markSent(plan.request)) {
-              release(plan.request);
+              if (!release(plan.request)) return {...last};
               return publish(outcome('DEFER','DISPATCH_REJECTED'));
+            }
+            if (refreshTarget() || !target) {
+              // No I/O was started for this token.
+              machine.confirmTerminated(plan.request);
+              machine.cancel();
+              if (!release(plan.request)) return {...last};
+              return publish(outcome('DISCARD','TARGET_CHANGED'));
             }
             const entry = {token:plan.request,configKey:configured,target,ended:false,cancelRequested:false,handle:null};
             pending = entry; launching = true;
@@ -266,7 +324,7 @@ final class SwagkeyShadowAdapterScript {
           };
           const start = (forceFull = false) => {
             if (launching) return publish(outcome('BUSY','LAUNCH_IN_PROGRESS'));
-            refreshTarget();acknowledge();
+            refreshTarget();
             if (!target) return publish(outcome('DISCARD','NO_TARGET'));
             const plan = machine.start(forceFull);
             if (plan.decision === 'REQUEST' || plan.decision === 'FULL_PATH_REQUIRED') return dispatch(plan);
@@ -274,7 +332,7 @@ final class SwagkeyShadowAdapterScript {
             return publish(plan);
           };
           const tick = () => {
-            refreshTarget();acknowledge();
+            refreshTarget();
             const out = machine.expire();
             if (pending && out.decision !== 'PENDING') requestCancel();
             return publish(out);

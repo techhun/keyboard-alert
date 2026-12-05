@@ -1117,6 +1117,10 @@ async function adapterScenario(run) {
     const html=document49B(), fullRows=row('A',true,2)+row('B',false,null);
     const rendered=html.replace('<div id="prod_options"></div>',partialWrap(fullRows));
     const fullJson=partial49B(partialWrap(fullRows)).json;
+    const single=partialWrap(row('A',true,2));
+    const singleRendered=html.replace('<div id="prod_options"></div>',single);
+    const singleJson=partial49B(single).json;
+    const differentRaw=html.replace('<div id="prod_options"></div>',partialWrap(row('A',true,3)+row('B',false,null)));
     const zeroHtml=document49B({require_option_count:0});
     const zeroSold=document49B({require_option_count:0,is_soldout:true},'<button disabled>품절된 상품입니다</button>');
     const zeroJson=partial49B('<div class="quantity"><input type="number"></div>').json;
@@ -1124,6 +1128,8 @@ async function adapterScenario(run) {
       let mono=100,wall=100000,target={enabled:true,siteType:'swagkey_imweb',
         productId:'swagkey-1228',revision:'1',productUrl:fixtures.url,selectedIds:['imweb:A']};
       let until=0,extendThrows=false,synchronous=false,lease=null;
+      let invalidUntil,afterPersist=null,onClaim=null;
+      const siteCooldown={monotonicUntil:0};
       const launched=[],limits=[],store={availability:{'imweb:A':false},lastProductStatus:'OUTOFSTOCK'},
         alerts=[],naverUntil=0;
       const endpoint=new URL(fixtures.url).origin+'/shop/load_option.cm';
@@ -1131,20 +1137,21 @@ async function adapterScenario(run) {
         sent:{method:'POST',url:endpoint,referer:fixtures.url,
           body:'type=prod&prod_idx=1228&selected_require_options=&__=2026-12-02+08%3A00%3A00'}});
       const full=()=>({kind:'RESPONSE',status:200,url:fixtures.url,redirected:false,
-        documentSent:{method:'GET',url:fixtures.url},documentHtml:fixtures.html,
+        documentSent:{method:'GET',url:fixtures.url,referer:null,body:null},documentHtml:fixtures.html,
         renderedHtml:fixtures.rendered,initialPartial:partial()});
       const response=(request,body,extra={})=>({kind:'RESPONSE',status:200,url:request.url,
         redirected:false,body,sent:{method:request.method,url:request.url,
           referer:request.referer,body:request.body},...extra});
       const create=()=> (0,eval)(code)({monotonicNow:()=>mono,wallNow:()=>wall,
-        baselineTtlMs:1000,timeoutMs:50,maxCandidates:2,readTarget:()=>target,
+        baselineTtlMs:1000,timeoutMs:50,maxCandidates:2,readTarget:()=>target,siteCooldown,
         remainingSwagkeyRateLimitMillis:()=>Math.max(0,until-wall),
         extendSwagkeyRateLimit:(status,retryAfter)=>{
           limits.push({status,retryAfter});if(extendThrows)throw Error('persistence');
-          until=Math.max(until,wall+300);return until; // fake existing policy, not production timing
+          if (invalidUntil !== undefined) return invalidUntil;
+          until=Math.max(until,wall+300);afterPersist?.();return until; // fake existing policy, not production timing
         },
         claimSwagkeyDispatch:token=>{
-          if(lease)return false;lease=token;return true;
+          if(lease)return false;lease=token;onClaim?.(token);return true;
         },
         releaseSwagkeyDispatch:token=>{
           if(lease!==token)return false;lease=null;return true;
@@ -1166,8 +1173,10 @@ async function adapterScenario(run) {
         limits:structuredClone(limits),count:launched.length,leased:lease!==null});
       return (0,eval)('('+fn+')')({adapter,create,current,deliver,seed,doc,full,response,partial,snapshot,fixtures,launched,
         change:v=>{target={...target,...v};},setMono:v=>{mono=v;},setWall:v=>{wall=v;},
-        setUntil:v=>{until=v;},failPolicy:()=>{extendThrows=true;},sync:()=>{synchronous=true;}});
+        setUntil:v=>{until=v;},failPolicy:()=>{extendThrows=true;},sync:()=>{synchronous=true;},
+        invalidPolicy:v=>{invalidUntil=v;},afterPersist:fn=>{afterPersist=fn;},onClaim:fn=>{onClaim=fn;}});
     },{code:adapterScript,fn:run.toString(),fixtures:{url,html,rendered,fullJson,zeroHtml,zeroSold,zeroJson,
+      singleRendered,singleJson,differentRaw,
       changedJson:partial49B(partialWrap(row('A',true,1)+row('B',true,null))).json,
       closed:document49B({},'<p>판매 기간이 마감된 상품입니다</p>')}});
     assert.equal(network,0);
@@ -1296,4 +1305,88 @@ test('49B-2C-1 zero-group baseline uses original default parser and verified ini
   });
   assert.equal(o.seeded.decision,'BASELINE_READY',JSON.stringify(o.seeded));
   assert.deepEqual(o.shadow,{decision:'SHADOW_ONLY',parity:'ID_SET_ONLY',productStatus:'OUTOFSTOCK',optionCount:1});
+});
+
+test('49B-2C-1 F1 target changes during partial lease claim before dispatch',async()=>{
+  const o=await adapterScenario(({adapter,seed,doc,change,onClaim,snapshot,launched})=>{
+    seed();
+    onClaim(token=>{if(token.kind==='PARTIAL')change({enabled:false,revision:'2'});});
+    doc();
+    return {kinds:launched.map(e=>e.request.kind),status:adapter.status(),after:snapshot()};
+  });
+  assert.deepEqual(o.kinds,['FULL','DOCUMENT']);
+  assert.equal(o.status.reason,'TARGET_CHANGED');
+  assert.equal(o.after.leased,false);
+});
+test('49B-2C-1 F2 nonfuture or unconfirmed policy acknowledgement quarantines lease',async()=>{
+  for(const value of [0,100000,100300]){
+    const o=await adapterScenario(({adapter,create,invalidPolicy,deliver,snapshot})=>{
+      adapter.start();invalidPolicy(value);deliver({kind:'RESPONSE',status:429,retryAfter:'120'});
+      return {fault:adapter.status().policyFault,other:create().start(),after:snapshot()};
+    });
+    assert.equal(o.fault,true,String(value));
+    assert.equal(o.other.decision,'DEFER');
+    assert.equal(o.after.leased,true);
+    assert.equal(o.after.count,1);
+    assert.equal(o.after.limits.length,1);
+  }
+});
+test('49B-2C-1 F3 wall jump between policy persistence and acknowledgement retains deadline',async()=>{
+  const o=await adapterScenario(({adapter,create,deliver,setWall,setMono,afterPersist,snapshot})=>{
+    adapter.start();afterPersist(()=>setWall(1100000));
+    deliver({kind:'RESPONSE',status:429,retryAfter:'120'});
+    const receipt=adapter.start(), before=snapshot();
+    setMono(101);const early=adapter.start(),other=create().start(),during=snapshot();
+    setMono(400);const resumed=adapter.start();
+    return {receipt,before,early,other,during,resumed,after:snapshot()};
+  });
+  for(const x of [o.receipt,o.early,o.other])assert.equal(x.decision,'DEFER');
+  assert.equal(o.during.count,1);
+  assert.equal(o.before.leased,false);
+  assert.equal(o.resumed.decision,'IN_FLIGHT');
+  assert.equal(o.after.count,2);
+});
+test('49B-2C-1 F4 shared monotonic cooldown survives adapter recreation and wall jump',async()=>{
+  const o=await adapterScenario(({adapter,create,deliver,setWall,setMono,snapshot})=>{
+    adapter.start();deliver({kind:'RESPONSE',status:429,retryAfter:'120'});
+    const before=create().start();setWall(1100000);setMono(101);
+    const old=adapter.start(),recreated=create().start(),during=snapshot();
+    setMono(400);const resumed=create().start();
+    return {before,old,recreated,during,resumed,after:snapshot()};
+  });
+  for(const x of [o.before,o.old,o.recreated])assert.equal(x.decision,'DEFER');
+  assert.equal(o.during.count,1);
+  assert.equal(o.resumed.decision,'IN_FLIGHT');
+  assert.equal(o.after.count,2);
+});
+test('49B-2C-1 F5 raw positive option evidence cannot contradict paired snapshots',async()=>{
+  const o=await adapterScenario(({create,full,deliver,fixtures,current})=>{
+    const bad=full();bad.documentHtml=fixtures.rendered;bad.renderedHtml=fixtures.singleRendered;
+    bad.initialPartial.body=fixtures.singleJson;
+    const other=full();other.documentHtml=fixtures.differentRaw;
+    const good=full();good.documentHtml=fixtures.rendered;
+    return [bad,other,good,full()].map(f=>{
+      const a=create();a.start();deliver(f);const result=a.status().decision;
+      a.start();const next=current().request.kind;deliver({kind:'STOPPED'});
+      return [result,next];
+    });
+  });
+  assert.deepEqual(o,[['FALLBACK','FULL'],['FALLBACK','FULL'],['BASELINE_READY','DOCUMENT'],['BASELINE_READY','DOCUMENT']]);
+});
+test('49B-2C-1 F6 full initial request attestation rejects body, referer and unknown fields',async()=>{
+  const o=await adapterScenario(({create,full,deliver,current})=>{
+    const mutations=[
+      f=>{f.documentSent.body='synthetic=value';},
+      f=>{delete f.documentSent.body;},
+      f=>{f.documentSent.referer='https://example.invalid/';},
+      f=>{f.initialPartial.sent.body+='&selectedRequireOptions=abc';},
+      f=>{f.initialPartial.sent.body+='&prod_idx=1228';}
+    ];
+    return mutations.map(mutate=>{
+      const a=create(),f=full();mutate(f);a.start();deliver(f);
+      const result=a.status().decision;a.start();const next=current().request.kind;deliver({kind:'STOPPED'});
+      return [result,next];
+    });
+  });
+  assert.ok(o.every(x=>x[0]==='FALLBACK' && x[1]==='FULL'),JSON.stringify(o));
 });
