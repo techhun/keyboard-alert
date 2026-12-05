@@ -160,6 +160,12 @@ final class SwagkeyShadowAdapterScript {
             for (const el of tree.querySelectorAll('script,style,noscript,template,iframe,object,embed')) el.remove();
             let result = null, sends = 0;
             const dom = {querySelector:s=>tree.querySelector(s),querySelectorAll:s=>tree.querySelectorAll(s),
+              // The original zero-group parser verifies the captured empty
+              // response in its own inert template. Expose only that operation.
+              createElement:tag=>{
+                if (tag !== 'template') throw Error('INERT_TEMPLATE_ONLY');
+                return document.createElement('template');
+              },
               body:tree,title:tree.querySelector('title')?.textContent || ''};
             const capture = JSON.parse(partial.body);
             const w = {__RESTOCK_SWAGKEY_CHECK_SERIAL__:token.cycleId,
