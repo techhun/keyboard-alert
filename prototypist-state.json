@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-04T23:50:59.996Z",
+  "updatedAt": "2026-12-05T21:41:00.163Z",
   "rows": [
     {
       "sourceId": "keyboard",
@@ -61,7 +61,7 @@
       "itemUrl": "https://prototypist.notion.site/Lotus80-292042334154804bab21fd038a5ff082",
       "product": "Lotus80",
       "status": "In Manufacturing",
-      "expectedShipping": "Q4 2026"
+      "expectedShipping": "Q1 2027"
     },
     {
       "sourceId": "keyboard",
@@ -81,7 +81,7 @@
       "itemUrl": "https://prototypist.notion.site/Minimi40-2ca04233415480d7abf8f3aa709ca93e",
       "product": "Minimi40",
       "status": "In Manufacturing",
-      "expectedShipping": "Q4 2026"
+      "expectedShipping": "Q1 2027"
     },
     {
       "sourceId": "keyboard",
