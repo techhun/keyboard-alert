@@ -21,7 +21,8 @@ final class SwagkeyShadowAdapterScript {
             && new TextEncoder().encode(s).byteLength <= 2000000;
           const integer = n => Number.isSafeInteger(n) && n >= 0;
           if (!ports || ['monotonicNow','wallNow','readTarget','launch',
-              'remainingSwagkeyRateLimitMillis','extendSwagkeyRateLimit'].some(k=>typeof ports[k] !== 'function'))
+              'remainingSwagkeyRateLimitMillis','extendSwagkeyRateLimit',
+              'claimSwagkeyDispatch','releaseSwagkeyDispatch'].some(k=>typeof ports[k] !== 'function'))
             throw Error('TRUSTED_PORTS_REQUIRED');
           const proofs = new WeakMap();
           let pending = null, configured = null, target = null, event = null;
@@ -42,7 +43,9 @@ final class SwagkeyShadowAdapterScript {
               if (c?.enabled !== true || c.siteType !== 'swagkey_imweb'
                   || typeof c.productId !== 'string' || !c.productId
                   || typeof c.revision !== 'string' || !c.revision
-                  || typeof c.productUrl !== 'string' || !Array.isArray(c.selectedIds)) return null;
+                  || typeof c.productUrl !== 'string' || !Array.isArray(c.selectedIds)
+                  || c.selectedIds.length < 1 || c.selectedIds.length > 200
+                  || c.selectedIds.some(id=>typeof id !== 'string' || !id || id.length > 512)) return null;
               return {productId:c.productId,revision:c.revision,productUrl:c.productUrl,
                 selectedIds:[...c.selectedIds]};
             } catch (_) { return null; }
@@ -104,7 +107,8 @@ final class SwagkeyShadowAdapterScript {
           // from that SAME visit, never a caller-selected option subset.
           const fullResult = (token,record,config) => {
             if (!config || record?.url !== token.url || record.redirected !== false
-                || record.status !== 200 || !bounded(record.renderedHtml)
+                || record.status !== 200 || record.documentSent?.method !== 'GET'
+                || record.documentSent.url !== token.url || !bounded(record.renderedHtml)
                 || !bounded(record.documentHtml)) return null;
             const partial = record.initialPartial;
             if (!partial || partial.redirected !== false || partial.status !== 200
@@ -140,11 +144,20 @@ final class SwagkeyShadowAdapterScript {
                 || renderedGate.optionHash !== gate.optionHash || renderedGate.editTime !== gate.editTime) return null;
             const root = roots[0], rows = [...root.querySelectorAll('._form_select_wrap .dropdown-item a._requireOption')];
             if (root.querySelectorAll('._requireOption').length !== rows.length) return null;
+            // Full baseline is stricter than the legacy read path. An ambiguous
+            // external required row cannot certify completeness. Existing full
+            // inventory handling is unchanged (including delivery selectors).
+            const markers = '.option_title, .option_require, ._requireOption, [onclick*="selectRequireOption"]';
+            if ([...tree.querySelectorAll(markers)].some(el=>!root.contains(el))) return null;
             if (gate.decision === 'PARTIAL_CANDIDATE' &&
                 (rows.length !== gate.rowCount || new Set(rows.map(r=>r.closest('._form_select_wrap'))).size !== 1))
               return null;
             // Legacy parser uses document and bridge, but never changes the
             // detached document. Capture bridge output privately, no live callback.
+            // Template parsing merges HEAD/BODY. Script/style message strings
+            // are not rendered body text; do not feed them to productClosed().
+            // Rendered visibility/layout parity remains a real WebView gate.
+            for (const el of tree.querySelectorAll('script,style,noscript,template,iframe,object,embed')) el.remove();
             let result = null, sends = 0;
             const dom = {querySelector:s=>tree.querySelector(s),querySelectorAll:s=>tree.querySelectorAll(s),
               body:tree,title:tree.querySelector('title')?.textContent || ''};
@@ -160,6 +173,18 @@ final class SwagkeyShadowAdapterScript {
             if (checked.decision !== 'CANDIDATE_ONLY' || checked.parity !== 'SAME_CYCLE_MATCH') return null;
             proofs.set(token,{token,complete:true,result:JSON.parse(JSON.stringify(result))});
             return result;
+          };
+          // The trusted owner shares this lease across adapter recreation and
+          // other SWAGKEY paths. Release only after terminal processing AND any
+          // site restriction has been persisted. Unknown persistence holds it.
+          const release = token => {
+            if (policyFault) return false;
+            try {
+              if (ports.releaseSwagkeyDispatch(token) === true) return true;
+            } catch (_) {}
+            policyFault = true; machine.cancel();
+            publish(outcome('DEFER','SITE_LEASE_UNCERTAIN'));
+            return false;
           };
           const terminal = (entry,record) => {
             if (entry !== pending || entry.ended) return;
@@ -188,20 +213,33 @@ final class SwagkeyShadowAdapterScript {
               out = machine.completeFull(token,full);
               proofs.delete(token);
             } else out = machine.receive(token,record);
+            if (out.decision !== 'REQUEST') publish(out);
+            // Publish BACKOFF (persist it) before releasing the shared lease.
+            if (!release(token)) return;
             if (out.decision === 'REQUEST') {
               // Avoid reentrant sends while launch is still on stack. The trusted
               // port may finish synchronously, so dispatch only after launch returns.
               if (launching) { queued = out; return; }
               dispatch(out);
-            } else publish(out);
+            }
           };
           let queued = null;
           const dispatch = plan => {
             if (refreshTarget() || !target) {
               machine.cancel();return publish(outcome('DISCARD','TARGET_CHANGED'));
             }
-            if (pending || !machine.markSent(plan.request))
+            if (pending) return publish(outcome('DEFER','TRANSPORT_DRAIN'));
+            try {
+              if (ports.claimSwagkeyDispatch(plan.request) !== true) {
+                machine.cancel();return publish(outcome('DEFER','SITE_TRANSPORT_DRAIN'));
+              }
+            } catch (_) {
+              policyFault=true;machine.cancel();return publish(outcome('DEFER','SITE_LEASE_UNCERTAIN'));
+            }
+            if (!machine.markSent(plan.request)) {
+              release(plan.request);
               return publish(outcome('DEFER','DISPATCH_REJECTED'));
+            }
             const entry = {token:plan.request,configKey:configured,target,ended:false,cancelRequested:false,handle:null};
             pending = entry; launching = true;
             try {
