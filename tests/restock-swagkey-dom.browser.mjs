@@ -1109,7 +1109,7 @@ const adapterScript = javaScript(readFileSync(new URL(
   .replace('/* ADAPTER_CLASSIFIER */',lightweightScript)
   .replace('/* ADAPTER_CANDIDATE */',candidateScript)
   .replace('/* ADAPTER_FULL_PARSER */',script);
-async function adapterScenario(run) {
+async function adapterScenario(run, extraFixtures = {}) {
   const page=await browser.newPage();
   try {
     let network=0;
@@ -1176,7 +1176,7 @@ async function adapterScenario(run) {
         setUntil:v=>{until=v;},failPolicy:()=>{extendThrows=true;},sync:()=>{synchronous=true;},
         invalidPolicy:v=>{invalidUntil=v;},afterPersist:fn=>{afterPersist=fn;},onClaim:fn=>{onClaim=fn;}});
     },{code:adapterScript,fn:run.toString(),fixtures:{url,html,rendered,fullJson,zeroHtml,zeroSold,zeroJson,
-      singleRendered,singleJson,differentRaw,
+      singleRendered,singleJson,differentRaw,...extraFixtures,
       changedJson:partial49B(partialWrap(row('A',true,1)+row('B',true,null))).json,
       closed:document49B({},'<p>판매 기간이 마감된 상품입니다</p>')}});
     assert.equal(network,0);
@@ -1320,10 +1320,10 @@ test('49B-2C-1 F1 target changes during partial lease claim before dispatch',asy
 });
 test('49B-2C-1 F2 nonfuture or unconfirmed policy acknowledgement quarantines lease',async()=>{
   for(const value of [0,100000,100300]){
-    const o=await adapterScenario(({adapter,create,invalidPolicy,deliver,snapshot})=>{
-      adapter.start();invalidPolicy(value);deliver({kind:'RESPONSE',status:429,retryAfter:'120'});
+    const o=await adapterScenario(({adapter,create,invalidPolicy,deliver,snapshot,fixtures})=>{
+      adapter.start();invalidPolicy(fixtures.invalidUntil);deliver({kind:'RESPONSE',status:429,retryAfter:'120'});
       return {fault:adapter.status().policyFault,other:create().start(),after:snapshot()};
-    });
+    },{invalidUntil:value});
     assert.equal(o.fault,true,String(value));
     assert.equal(o.other.decision,'DEFER');
     assert.equal(o.after.leased,true);
