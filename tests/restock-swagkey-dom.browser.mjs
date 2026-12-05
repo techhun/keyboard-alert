@@ -1100,3 +1100,200 @@ test('49B-2 hardening separates full DOM delivery row from partial response admi
   const valid=await inspect49B(input49B(document49B(),{partialResponse:partial49B(partialWrap(row('A',true,1)))}));
   assert.equal(valid.decision,'PARTIAL_CANDIDATE');
 });
+
+
+// 49B-2C-1: the actual composed adapter runs only with local fake ports.
+const adapterScript = javaScript(readFileSync(new URL(
+  '../android/restock-worker/app/src/main/java/com/techhun/keyboardalert/restock/SwagkeyShadowAdapterScript.java',
+  import.meta.url),'utf8')).replace('/* CYCLE_CONTRACT */',cycleScript)
+  .replace('/* ADAPTER_CLASSIFIER */',lightweightScript)
+  .replace('/* ADAPTER_CANDIDATE */',candidateScript)
+  .replace('/* ADAPTER_FULL_PARSER */',script);
+async function adapterScenario(run) {
+  const page=await browser.newPage();
+  try {
+    let network=0;
+    await page.route('**/*',r=>{network++;return r.abort();});
+    const html=document49B(), fullRows=row('A',true,2)+row('B',false,null);
+    const rendered=html.replace('<div id="prod_options"></div>',partialWrap(fullRows));
+    const fullJson=partial49B(partialWrap(fullRows)).json;
+    const zeroHtml=document49B({require_option_count:0});
+    const zeroSold=document49B({require_option_count:0,is_soldout:true},'<button disabled>품절된 상품입니다</button>');
+    const zeroJson=partial49B('<div class="quantity"><input type="number"></div>').json;
+    const out=await page.evaluate(({code,fn,fixtures})=>{
+      let mono=100,wall=100000,target={enabled:true,siteType:'swagkey_imweb',
+        productId:'swagkey-1228',revision:'1',productUrl:fixtures.url,selectedIds:['imweb:A']};
+      let until=0,extendThrows=false,synchronous=false,lease=null;
+      const launched=[],limits=[],store={availability:{'imweb:A':false},lastProductStatus:'OUTOFSTOCK'},
+        alerts=[],naverUntil=0;
+      const endpoint=new URL(fixtures.url).origin+'/shop/load_option.cm';
+      const partial=()=>({status:200,url:endpoint,redirected:false,body:fixtures.fullJson,
+        sent:{method:'POST',url:endpoint,referer:fixtures.url,
+          body:'type=prod&prod_idx=1228&selected_require_options=&__=2026-12-02+08%3A00%3A00'}});
+      const full=()=>({kind:'RESPONSE',status:200,url:fixtures.url,redirected:false,
+        documentSent:{method:'GET',url:fixtures.url},documentHtml:fixtures.html,
+        renderedHtml:fixtures.rendered,initialPartial:partial()});
+      const response=(request,body,extra={})=>({kind:'RESPONSE',status:200,url:request.url,
+        redirected:false,body,sent:{method:request.method,url:request.url,
+          referer:request.referer,body:request.body},...extra});
+      const create=()=> (0,eval)(code)({monotonicNow:()=>mono,wallNow:()=>wall,
+        baselineTtlMs:1000,timeoutMs:50,maxCandidates:2,readTarget:()=>target,
+        remainingSwagkeyRateLimitMillis:()=>Math.max(0,until-wall),
+        extendSwagkeyRateLimit:(status,retryAfter)=>{
+          limits.push({status,retryAfter});if(extendThrows)throw Error('persistence');
+          until=Math.max(until,wall+300);return until; // fake existing policy, not production timing
+        },
+        claimSwagkeyDispatch:token=>{
+          if(lease)return false;lease=token;return true;
+        },
+        releaseSwagkeyDispatch:token=>{
+          if(lease!==token)return false;lease=null;return true;
+        },
+        launch:(request,done)=>{
+          if(lease!==request)throw Error('missing site lease');
+          const entry={request,done,cancelled:0};
+          launched.push(entry);
+          if(synchronous)done(request.kind==='FULL'?full():response(request,
+            request.kind==='DOCUMENT'?fixtures.html:fixtures.changedJson));
+          return {cancel:()=>{entry.cancelled++;}};
+        }});
+      const adapter=create();
+      const current=()=>launched.at(-1);
+      const deliver=(record,entry=current())=>entry.done(record);
+      const seed=(a=adapter)=>{a.start();deliver(full());return a.status();};
+      const doc=(a=adapter)=>{a.start();const e=current();deliver(response(e.request,fixtures.html),e);return current();};
+      const snapshot=()=>({store:structuredClone(store),alerts:[...alerts],naverUntil,
+        limits:structuredClone(limits),count:launched.length,leased:lease!==null});
+      return (0,eval)('('+fn+')')({adapter,create,current,deliver,seed,doc,full,response,partial,snapshot,fixtures,launched,
+        change:v=>{target={...target,...v};},setMono:v=>{mono=v;},setWall:v=>{wall=v;},
+        setUntil:v=>{until=v;},failPolicy:()=>{extendThrows=true;},sync:()=>{synchronous=true;}});
+    },{code:adapterScript,fn:run.toString(),fixtures:{url,html,rendered,fullJson,zeroHtml,zeroSold,zeroJson,
+      changedJson:partial49B(partialWrap(row('A',true,1)+row('B',true,null))).json,
+      closed:document49B({},'<p>판매 기간이 마감된 상품입니다</p>')}});
+    assert.equal(network,0);
+    assert.equal(await page.evaluate(()=>document.body.children.length),0);
+    return out;
+  }finally{await page.close();}
+}
+test('49B-2C-1 actual full parser and paired fixture seed baseline; changed stock is shadow only',async()=>{
+  const o=await adapterScenario(({adapter,seed,doc,deliver,response,fixtures,snapshot})=>{
+    const before=snapshot(), seeded=seed(), p=doc();
+    deliver(response(p.request,fixtures.changedJson));
+    return {before,seeded,shadow:adapter.status(),after:snapshot()};
+  });
+  assert.equal(o.seeded.decision,'BASELINE_READY',JSON.stringify(o.seeded));
+  assert.deepEqual(o.shadow,{decision:'SHADOW_ONLY',parity:'ID_SET_ONLY',productStatus:'SALE',optionCount:2});
+  assert.equal(o.after.count,3);
+  assert.deepEqual(o.after.store,o.before.store);assert.deepEqual(o.after.alerts,[]);
+});
+test('49B-2C-1 full proof rejects missing capture, truncated DOM, wrong request and fabricated result',async()=>{
+  const o=await adapterScenario(({adapter,create,full,deliver,current,fixtures})=>{
+    const bad=[];
+    for(const change of [{initialPartial:null},{renderedHtml:fixtures.rendered.replace(/<div class="dropdown-item"><div class="tabled" onclick="return false;"[\s\S]*?<\/a><\/div><\/div><\/div>/,'')},
+      {initialPartial:{...full().initialPartial,sent:{...full().initialPartial.sent,referer:'https://example.com/'}}},
+      {renderedHtml:null,options:[{id:'imweb:A',available:true}]},{documentSent:null},
+      {renderedHtml:fixtures.rendered.replace('</body>','<div class="_requireOption">Other</div></body>')}]){
+      const a=create();a.start();deliver({...full(),...change});bad.push(a.status());
+    }
+    return bad;
+  });
+  assert.ok(o.every(x=>x.decision==='FALLBACK'));
+});
+test('49B-2C-1 cancellation waits for terminal; late limits persist once and do not mutate new target',async()=>{
+  const o=await adapterScenario(({adapter,seed,doc,deliver,change,snapshot,launched})=>{
+    seed();const p=doc();change({revision:'2',selectedIds:['imweb:B']});
+    const drained=adapter.start(), cancelled=p.cancelled;
+    deliver({kind:'RESPONSE',status:429,retryAfter:'120'},p);
+    const limit=adapter.status();deliver({kind:'RESPONSE',status:429,retryAfter:'120'},p);
+    return {drained,cancelled,limit,next:adapter.start(),after:snapshot()};
+  });
+  assert.equal(o.drained.reason,'TRANSPORT_DRAIN');
+  assert.equal(o.cancelled,1);assert.equal(o.limit.decision,'BACKOFF');
+  assert.equal(o.next.reason,'SITE_COOLDOWN');
+  assert.deepEqual(o.after.limits,[{status:429,retryAfter:'120'}]);assert.equal(o.after.count,3);
+  assert.deepEqual(o.after.store,{availability:{'imweb:A':false},lastProductStatus:'OUTOFSTOCK'});
+  assert.deepEqual(o.after.alerts,[]);assert.equal(o.after.naverUntil,0);
+});
+test('49B-2C-1 timeout requests cancel, does not dispatch until physical stop callback',async()=>{
+  const o=await adapterScenario(({adapter,seed,doc,deliver,setMono,snapshot})=>{
+    seed();const p=doc();setMono(150);
+    const timeout=adapter.start(), wait=adapter.start();
+    const count=snapshot().count;
+    deliver({kind:'STOPPED'},p);
+    const restarted=adapter.start();
+    return {timeout,wait,count,restarted,cancelled:p.cancelled,after:snapshot().count};
+  });
+  assert.equal(o.timeout.reason,'TIMEOUT');assert.equal(o.wait.reason,'TRANSPORT_DRAIN');
+  assert.equal(o.count,3);assert.equal(o.cancelled,1);
+  assert.equal(o.restarted.reason,'FULL');assert.equal(o.after,4);
+});
+test('49B-2C-1 persistent cooldown is reread after adapter recreation and monotonic deadline survives wall jump',async()=>{
+  const o=await adapterScenario(({adapter,create,seed,doc,deliver,setWall,setMono,snapshot})=>{
+    seed();const p=doc();deliver({kind:'RESPONSE',status:403,retryAfter:'1'},p);
+    const other=create(), persisted=other.start();
+    setWall(101000);const early=adapter.start();
+    setMono(400);const resumed=adapter.start();
+    return {persisted,early,resumed,after:snapshot()};
+  });
+  assert.equal(o.persisted.reason,'SITE_COOLDOWN');assert.equal(o.early.reason,'SITE_COOLDOWN');
+  assert.equal(o.resumed.reason,'FULL');assert.equal(o.after.limits.length,1);
+});
+test('49B-2C-1 policy failure blocks without double persistence; SmartStore is never dispatched',async()=>{
+  const o=await adapterScenario(({adapter,seed,doc,deliver,failPolicy,change,snapshot})=>{
+    seed();const p=doc();failPolicy();deliver({kind:'RESPONSE',status:429},p);
+    const failed=adapter.status(), next=adapter.start();
+    change({siteType:'naver_smartstore',productUrl:'https://smartstore.naver.com/x/products/1'});
+    return {failed,next,other:adapter.start(),after:snapshot()};
+  });
+  assert.equal(o.failed.policyFault,true);assert.equal(o.next.reason,'SITE_COOLDOWN');
+  assert.equal(o.other.reason,'NO_TARGET');assert.equal(o.after.limits.length,1);assert.equal(o.after.count,3);
+});
+test('49B-2C-1 closed state and synchronous transport never write inventory or reenter launch',async()=>{
+  const o=await adapterScenario(({adapter,seed,doc,deliver,response,fixtures,snapshot,sync,create,current})=>{
+    seed();adapter.start();const d=current();deliver(response(d.request,fixtures.closed));
+    const closed=adapter.status(), count=snapshot().count;
+    sync();const a=create();const full=a.start(), shadow=a.start();
+    return {closed,count,full,shadow,after:snapshot()};
+  });
+  assert.deepEqual(o.closed,{decision:'STATE_ONLY',productStatus:'CLOSED'});
+  assert.equal(o.count,2);assert.equal(o.full.decision,'BASELINE_READY');
+  assert.equal(o.shadow.decision,'SHADOW_ONLY');assert.equal(o.after.count,5);
+  assert.deepEqual(o.after.alerts,[]);assert.deepEqual(o.after.store,{availability:{'imweb:A':false},lastProductStatus:'OUTOFSTOCK'});
+});
+
+
+test('49B-2C-1 shared site dispatch lease spans adapter recreation and persistence uncertainty',async()=>{
+  const o=await adapterScenario(({adapter,create,seed,doc,deliver,snapshot,failPolicy})=>{
+    seed();const p=doc();const other=create(), blocked=other.start();
+    adapter.cancel();const still=other.start();
+    deliver({kind:'STOPPED'},p);
+    const resumed=other.start();
+    deliver({kind:'RESPONSE',status:429}); // full path terminal restriction
+    return {blocked,still,resumed,after:snapshot(),held:other.start()};
+  });
+  assert.equal(o.blocked.reason,'SITE_TRANSPORT_DRAIN');
+  assert.equal(o.still.reason,'SITE_TRANSPORT_DRAIN');
+  assert.equal(o.resumed.reason,'FULL');
+  assert.equal(o.after.count,4);assert.equal(o.after.leased,false);
+  assert.equal(o.held.reason,'SITE_COOLDOWN');
+  const f=await adapterScenario(({adapter,create,seed,doc,deliver,failPolicy,snapshot})=>{
+    seed();const p=doc();failPolicy();deliver({kind:'RESPONSE',status:403},p);
+    return {other:create().start(),after:snapshot()};
+  });
+  assert.equal(f.other.reason,'SITE_TRANSPORT_DRAIN');
+  assert.equal(f.after.leased,true);
+  assert.equal(f.after.limits.length,1);
+});
+test('49B-2C-1 zero-group baseline uses original default parser and verified initial response',async()=>{
+  const o=await adapterScenario(({adapter,change,full,deliver,fixtures,doc,current,response})=>{
+    change({selectedIds:['default']});adapter.start();
+    const f=full();const partial={...f.initialPartial,body:fixtures.zeroJson};
+    deliver({...f,documentHtml:fixtures.zeroHtml,renderedHtml:fixtures.zeroHtml,initialPartial:partial});
+    const seeded=adapter.status();
+    adapter.start();const g=current();deliver(response(g.request,fixtures.zeroSold),g);
+    const p=current();deliver(response(p.request,fixtures.zeroJson),p);
+    return {seeded,shadow:adapter.status()};
+  });
+  assert.equal(o.seeded.decision,'BASELINE_READY',JSON.stringify(o.seeded));
+  assert.deepEqual(o.shadow,{decision:'SHADOW_ONLY',parity:'ID_SET_ONLY',productStatus:'OUTOFSTOCK',optionCount:1});
+});
