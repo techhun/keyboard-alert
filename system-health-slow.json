@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-06T05:51:00.147Z",
+  "updatedAt": "2026-12-06T06:41:35.860Z",
   "sources": {
     "geonworks-gb": {
       "status": "ok",
@@ -17,7 +17,14 @@
     },
     "swagkeys": {
       "status": "ok",
-      "changedAt": "2026-11-17T19:01:50.656Z"
+      "changedAt": "2026-11-17T19:01:50.656Z",
+      "mode": "degraded",
+      "degradedSince": "2026-12-06T06:41:35.557Z",
+      "fallbackSources": [
+        "status",
+        "reservations",
+        "instock"
+      ]
     },
     "oblotzky": {
       "status": "ok",
