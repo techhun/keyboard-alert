@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-05T06:11:01.057Z",
+  "updatedAt": "2026-12-06T01:51:07.790Z",
   "rows": [
     {
       "category": "DESKPADS",
@@ -610,7 +610,6 @@
     }
   ],
   "sentChanges": {
-    "2fc997053f58c19c721fbffa": "2026-11-29T01:51:05.724Z",
     "57fb123b90e4e41d872fdc4c": "2026-11-30T02:11:00.929Z",
     "065b2a4b50c1b38f9283531b": "2026-12-02T00:33:02.049Z",
     "fe41ab77ba9eeaed59eb62e6": "2026-12-02T00:41:03.168Z",
