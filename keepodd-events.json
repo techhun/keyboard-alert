@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T08:37:30.649Z",
+  "updatedAt": "2026-12-07T06:01:26.377Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3640,6 +3640,25 @@
       "maker": "MM Studio",
       "note": "예약판매 미정",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "bf4a3f994eb368ad0f2d03997ac95eec",
+      "source": "SWAGKEYS",
+      "name": "SWG TARS",
+      "eventType": "note_changed",
+      "before": "컬러매칭 In Progress",
+      "after": "컬러매칭 Complete",
+      "occurredAt": "2026-12-07T06:01:26.377Z",
+      "categoryHint": "키캡",
+      "maker": "Swagkeys",
+      "saleStart": "2026-06-15",
+      "saleEnd": "2026-06-29",
+      "eta": "2027-02-12",
+      "status": "생산 대기중 (Awaiting Production)",
+      "note": "컬러매칭 Complete",
+      "quarter": "Q2",
+      "sourceUrl": "https://swagkeys.notion.site/3b5f75d536018064b051e6a663b41d35",
       "sourceUrlType": "update"
     }
   ]

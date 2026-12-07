@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-07T05:51:15.401Z",
+  "updatedAt": "2026-12-07T06:01:26.377Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -293,7 +293,7 @@
       "shipping": 0,
       "fulfilled": 0,
       "inStock": 0,
-      "colorMatching": "In Progress",
+      "colorMatching": "Complete",
       "eta": "2027-02-12",
       "currentStatus": "생산 대기중 (Awaiting Production)"
     },
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-07T05:51:15.383Z",
+    "updatedAt": "2026-12-07T06:01:25.459Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1478,5 +1478,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-12-07T06:01:25.472Z",
   "fallbackSince": {}
 }
