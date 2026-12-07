@@ -1,8 +1,206 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-06T01:51:07.790Z",
+  "updatedAt": "2026-12-07T01:11:03.665Z",
   "rows": [
+    {
+      "category": "KEYBOARDS",
+      "product": "GMK CYL Gorp R2",
+      "status": "Group buy",
+      "eta": "TBD",
+      "progress": 60,
+      "summary": "GB Date: Dec 7-14, 2026",
+      "latestUpdateDate": "2026-12-07",
+      "latestUpdateTitle": "Project update",
+      "latestUpdateBody": "GB Date: Dec 7-14, 2026"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "CAT 60% KEYBOARD KIT",
+      "status": "Group buy",
+      "eta": "Q2 2027",
+      "progress": 50,
+      "summary": "",
+      "latestUpdateDate": "",
+      "latestUpdateTitle": "",
+      "latestUpdateBody": ""
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "Enso-E",
+      "status": "In production",
+      "eta": "Jan 2027",
+      "progress": 80,
+      "summary": "The factory expects to kit and ship the boards this month (December 2026). If QC finds any more issues, that could slip into January.",
+      "latestUpdateDate": "2026-11-11",
+      "latestUpdateTitle": "Project update",
+      "latestUpdateBody": "The factory expects to kit and ship the boards this month (December 2026). If QC finds any more issues, that could slip into January."
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "Ko-Onibi",
+      "status": "Promotion",
+      "eta": "Dec 2026",
+      "progress": 50,
+      "summary": "GB is scheduled to go live in Dec 15th",
+      "latestUpdateDate": "2026-09-21",
+      "latestUpdateTitle": "Project update",
+      "latestUpdateBody": "GB is scheduled to go live in Dec 15th"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "TOFU40",
+      "status": "Prototype validation",
+      "eta": "TBD",
+      "progress": 40,
+      "summary": "we plan to start arranging production of the promo prototypes on Nov 4",
+      "latestUpdateDate": "2026-09-07",
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "we plan to start arranging production of the promo prototypes on Nov 4"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "Agar Micro",
+      "status": "Quality control",
+      "eta": "Dec 2026",
+      "progress": 90,
+      "summary": "start fulfilling orders",
+      "latestUpdateDate": "2026-09-07",
+      "latestUpdateTitle": "Graphite Project Progress",
+      "latestUpdateBody": "start fulfilling orders"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "TOFU TKL R2",
+      "status": "In production",
+      "eta": "Dec 2026",
+      "progress": 80,
+      "summary": "Progress is on schedule, and shipment is expected in December.",
+      "latestUpdateDate": "2026-09-21",
+      "latestUpdateTitle": "Project updates",
+      "latestUpdateBody": "Progress is on schedule, and shipment is expected in December."
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "TOFULL",
+      "status": "In production",
+      "eta": "Q1 2027",
+      "progress": 80,
+      "summary": "11-20 CNC machining in progress",
+      "latestUpdateDate": "2026-11-20",
+      "latestUpdateTitle": "Project update",
+      "latestUpdateBody": "11-20 CNC machining in progress"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "Styx 60",
+      "status": "Interest Check",
+      "eta": "In progress",
+      "progress": 0,
+      "summary": "6-26 Suspended",
+      "latestUpdateDate": "2026-09-14",
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "6-26 Suspended"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "TOFU TKL x Lucy",
+      "status": "Quality control",
+      "eta": "Nov 2026",
+      "progress": 90,
+      "summary": "fulfilling orders",
+      "latestUpdateDate": "2026-09-07",
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "fulfilling orders"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "TOFU TKL x Gurokawa",
+      "status": "Prototype validation",
+      "eta": "TBD",
+      "progress": 40,
+      "summary": "Currently in the process of confirming the final configuration; group buy is expected to be scheduled for December.",
+      "latestUpdateDate": "2026-09-07",
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "Currently in the process of confirming the final configuration; group buy is expected to be scheduled for December."
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "Chamber TKL",
+      "status": "In production",
+      "eta": "Q2 2027",
+      "progress": 80,
+      "summary": "In production",
+      "latestUpdateDate": "2026-09-07",
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "In production"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "Argo-Tent Alice",
+      "status": "Prototype validation",
+      "eta": "TBD",
+      "progress": 40,
+      "summary": "The structure needs to be re-optimized.",
+      "latestUpdateDate": "2026-09-07",
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "The structure needs to be re-optimized."
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "chien chaud",
+      "status": "Promotion",
+      "eta": "Dec 2026",
+      "progress": 50,
+      "summary": "Group Buy Date: December 22, 2026 – January 22, 2027",
+      "latestUpdateDate": "2026-09-07",
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "Group Buy Date: December 22, 2026 – January 22, 2027"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "Levi TKL",
+      "status": "In production",
+      "eta": "TBD",
+      "progress": 80,
+      "summary": "Stock expected in January 2027",
+      "latestUpdateDate": "2026-07-27",
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "Stock expected in January 2027"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "Apsis 60",
+      "status": "Prototype production",
+      "eta": "TBD",
+      "progress": 30,
+      "summary": "12-11 To be proofed",
+      "latestUpdateDate": "2025-12-11",
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "12-11 To be proofed"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "Project 01",
+      "status": "Prototype validation",
+      "eta": "TBD",
+      "progress": 40,
+      "summary": "6-19 Prototype completed, waiting for live test",
+      "latestUpdateDate": "2025-06-19",
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "6-19 Prototype completed, waiting for live test"
+    },
+    {
+      "category": "KEYBOARDS",
+      "product": "KBD8X MK4",
+      "status": "Interest Check",
+      "eta": "Interest Check",
+      "progress": 20,
+      "summary": "5-30 Preparing design draft",
+      "latestUpdateDate": "2025-06-03",
+      "latestUpdateTitle": "Project Progress",
+      "latestUpdateBody": "5-30 Preparing design draft"
+    },
     {
       "category": "DESKPADS",
       "product": "Limousine Cat Deskmat",
@@ -411,193 +609,6 @@
       "latestUpdateBody": "Interest check stage"
     },
     {
-      "category": "KEYBOARDS",
-      "product": "CAT 60% KEYBOARD KIT",
-      "status": "Group buy",
-      "eta": "Q2 2027",
-      "progress": 50,
-      "summary": "",
-      "latestUpdateDate": "",
-      "latestUpdateTitle": "",
-      "latestUpdateBody": ""
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "Enso-E",
-      "status": "In production",
-      "eta": "Jan 2027",
-      "progress": 80,
-      "summary": "The factory expects to kit and ship the boards this month (December 2026). If QC finds any more issues, that could slip into January.",
-      "latestUpdateDate": "2026-11-11",
-      "latestUpdateTitle": "Project update",
-      "latestUpdateBody": "The factory expects to kit and ship the boards this month (December 2026). If QC finds any more issues, that could slip into January."
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "Ko-Onibi",
-      "status": "Promotion",
-      "eta": "Dec 2026",
-      "progress": 50,
-      "summary": "GB is scheduled to go live in Dec 15th",
-      "latestUpdateDate": "2026-09-21",
-      "latestUpdateTitle": "Project update",
-      "latestUpdateBody": "GB is scheduled to go live in Dec 15th"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "TOFU40",
-      "status": "Prototype validation",
-      "eta": "TBD",
-      "progress": 40,
-      "summary": "we plan to start arranging production of the promo prototypes on Nov 4",
-      "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "we plan to start arranging production of the promo prototypes on Nov 4"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "Agar Micro",
-      "status": "Quality control",
-      "eta": "Dec 2026",
-      "progress": 90,
-      "summary": "start fulfilling orders",
-      "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "start fulfilling orders"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "TOFU TKL R2",
-      "status": "In production",
-      "eta": "Dec 2026",
-      "progress": 80,
-      "summary": "Progress is on schedule, and shipment is expected in December.",
-      "latestUpdateDate": "2026-09-21",
-      "latestUpdateTitle": "Project updates",
-      "latestUpdateBody": "Progress is on schedule, and shipment is expected in December."
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "TOFULL",
-      "status": "In production",
-      "eta": "Q1 2027",
-      "progress": 80,
-      "summary": "11-20 CNC machining in progress",
-      "latestUpdateDate": "2026-11-20",
-      "latestUpdateTitle": "Project update",
-      "latestUpdateBody": "11-20 CNC machining in progress"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "Styx 60",
-      "status": "Interest Check",
-      "eta": "In progress",
-      "progress": 0,
-      "summary": "6-26 Suspended",
-      "latestUpdateDate": "2026-09-14",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "6-26 Suspended"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "TOFU TKL x Lucy",
-      "status": "Quality control",
-      "eta": "Nov 2026",
-      "progress": 90,
-      "summary": "fulfilling orders",
-      "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "fulfilling orders"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "TOFU TKL x Gurokawa",
-      "status": "Prototype validation",
-      "eta": "TBD",
-      "progress": 40,
-      "summary": "Currently in the process of confirming the final configuration; group buy is expected to be scheduled for December.",
-      "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "Currently in the process of confirming the final configuration; group buy is expected to be scheduled for December."
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "Chamber TKL",
-      "status": "In production",
-      "eta": "Q2 2027",
-      "progress": 80,
-      "summary": "In production",
-      "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "In production"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "Argo-Tent Alice",
-      "status": "Prototype validation",
-      "eta": "TBD",
-      "progress": 40,
-      "summary": "The structure needs to be re-optimized.",
-      "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "The structure needs to be re-optimized."
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "chien chaud",
-      "status": "Promotion",
-      "eta": "Dec 2026",
-      "progress": 50,
-      "summary": "Group Buy Date: December 22, 2026 – January 22, 2027",
-      "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "Group Buy Date: December 22, 2026 – January 22, 2027"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "Levi TKL",
-      "status": "In production",
-      "eta": "TBD",
-      "progress": 80,
-      "summary": "Stock expected in January 2027",
-      "latestUpdateDate": "2026-07-27",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "Stock expected in January 2027"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "Apsis 60",
-      "status": "Prototype production",
-      "eta": "TBD",
-      "progress": 30,
-      "summary": "12-11 To be proofed",
-      "latestUpdateDate": "2025-12-11",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "12-11 To be proofed"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "Project 01",
-      "status": "Prototype validation",
-      "eta": "TBD",
-      "progress": 40,
-      "summary": "6-19 Prototype completed, waiting for live test",
-      "latestUpdateDate": "2025-06-19",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "6-19 Prototype completed, waiting for live test"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "KBD8X MK4",
-      "status": "Interest Check",
-      "eta": "Interest Check",
-      "progress": 20,
-      "summary": "5-30 Preparing design draft",
-      "latestUpdateDate": "2025-06-03",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "5-30 Preparing design draft"
-    },
-    {
       "category": "KEYCAPS",
       "product": "KeyKobo Cross Impact",
       "status": "In production",
@@ -678,6 +689,7 @@
     "3537ffa6f96fd903ebfde574": "2026-12-02T01:51:20.419Z",
     "d601bc7ca2a7162d3ca126d3": "2026-12-02T01:51:20.566Z",
     "2d576ee6ad58cc59b0610496": "2026-12-02T02:41:08.723Z",
-    "2dbbac61592f86641f34c1d5": "2026-12-02T02:41:08.966Z"
+    "2dbbac61592f86641f34c1d5": "2026-12-02T02:41:08.966Z",
+    "5ff79dccfc662c5be4d873e7": "2026-12-07T01:11:03.664Z"
   }
 }
