@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-04T06:10:34.379Z",
+  "updatedAt": "2026-12-07T00:10:35.153Z",
   "rows": [
     {
       "product": "GMK MTNU Dasher",
@@ -125,8 +125,5 @@
       "end": "2026-12-18"
     }
   ],
-  "sentChanges": {
-    "872c53f69d02b0fa2566462e": "2026-11-30T00:00:57.492Z",
-    "acba9530d3ccf577541f7189": "2026-11-30T00:00:57.717Z"
-  }
+  "sentChanges": {}
 }
