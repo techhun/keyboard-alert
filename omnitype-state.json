@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T18:33:54.442Z",
+  "updatedAt": "2026-12-07T04:41:20.581Z",
   "rows": [
     {
       "product": "PBTfans G3",
@@ -27,7 +27,7 @@
     },
     {
       "product": "Float 65",
-      "overview": "New housing samples that arrived in October were heavily damaged from shipping without sufficient protection. This prevented us from evaluating or testing the housings from the new manu so we have to get another round. | 12.2 - New sample housings shipment has arrived for review and testing!",
+      "overview": "New housing samples that arrived in October were heavily damaged from shipping without sufficient protection. This prevented us from evaluating or testing the housings from the new manu so we have to get another round. 12.5. - New samples were received and have been approved overall with some minor QC notes for the manu that will not require new samples.",
       "components": [
         "PCBs - ready",
         "Plates - ready",
@@ -42,14 +42,14 @@
       "product": "Bauer 65",
       "overview": "These are estimated to arrive to us Q4 2026 which spans October - December.",
       "components": [
-        "Housings - CNC work is done, now in surface finishing",
-        "Plates - CNC work is done, now in surface finishing",
+        "Housings - surface finishing",
+        "Plates - surface finishing",
         "Bumpers - complete",
         "Poron strips - complete",
         "DynaPaks - complete",
         "HE PCBs - on order with Geon",
-        "Hybrid PCBs - preproduction sample in testing",
-        "Carrying case - in production"
+        "Hybrid PCBs - in production",
+        "Carrying case - complete"
       ],
       "sourceUrl": "https://omnitype.com/pages/product-updates"
     },
@@ -75,6 +75,8 @@
   "sentChanges": {
     "cde6ffc5e5457b9884d3f3a3": "2026-12-01T06:01:25.745Z",
     "0ec59791ca7fdc3a091e84e3": "2026-12-01T06:01:26.080Z",
-    "7794daf7db2f755ab41258e1": "2026-12-02T15:51:28.961Z"
+    "7794daf7db2f755ab41258e1": "2026-12-02T15:51:28.961Z",
+    "4a2e9abfedf91e811c97a83a": "2026-12-07T04:41:20.163Z",
+    "b1465917f16d6b3ce98092cb": "2026-12-07T04:41:20.580Z"
   }
 }
