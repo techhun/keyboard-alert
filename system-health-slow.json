@@ -1,11 +1,14 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-07T00:01:19.319Z",
+  "updatedAt": "2026-12-07T00:30:52.968Z",
   "sources": {
     "geonworks-gb": {
       "status": "ok",
-      "changedAt": "2026-09-17T11:30:44.545Z"
+      "changedAt": "2026-09-17T11:30:44.545Z",
+      "consecutiveFailures": 1,
+      "lastFailureRunId": "47722844927",
+      "lastFailureAt": "2026-12-07T00:30:52.968Z"
     },
     "geonworks-release": {
       "status": "ok",
