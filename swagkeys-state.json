@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-07T01:33:02.334Z",
+  "updatedAt": "2026-12-07T01:37:21.381Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-07T01:33:02.320Z",
+    "updatedAt": "2026-12-07T01:37:20.480Z",
     "sources": {
       "reservations": {
         "items": [
@@ -982,19 +982,10 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
-          {
-            "product": "Cybermat R3",
-            "category": "패드류",
-            "brands": [
-              "Angrymiao"
-            ],
-            "status": "IC",
-            "key": "패드류|cybermat r3"
-          },
           {
             "product": "Smurve80 투명 빌드 에디션",
             "category": "키보드",
@@ -1062,7 +1053,7 @@
               "Ticktype"
             ],
             "status": "배송 중",
-            "eta": "27년 11월",
+            "eta": "27년 12월",
             "key": "키보드|evo80#3faf75d5"
           },
           {
@@ -1114,6 +1105,16 @@
             "status": "생산 중",
             "eta": "26년 12월 중순",
             "key": "키보드|qk100mk2 - aquamarine blue"
+          },
+          {
+            "product": "EVO75S",
+            "category": "키보드",
+            "brands": [
+              "Ticktype,Swagkeys"
+            ],
+            "status": "생산 중",
+            "eta": "27년",
+            "key": "키보드|evo75s"
           },
           {
             "product": "EVO80",
@@ -1212,14 +1213,24 @@
             "key": "키보드|트랜지션87 불투명 컬러"
           },
           {
-            "product": "EVO75S",
-            "category": "키보드",
+            "product": "워터멜론 리니어/택타일",
+            "category": "스위치",
             "brands": [
-              "Ticktype,Swagkeys"
+              "Wingtree"
             ],
-            "status": "생산 중",
-            "eta": "27년",
-            "key": "키보드|evo75s"
+            "status": "배송 중",
+            "eta": "26년 12월",
+            "key": "스위치|워터멜론 리니어/택타일"
+          },
+          {
+            "product": "AM Slant Cable",
+            "category": "툴",
+            "brands": [
+              "Angrymiao"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월",
+            "key": "툴|am slant cable"
           },
           {
             "product": "RAMA Caps",
@@ -1292,31 +1303,11 @@
             "key": "툴|sw 나이트 스테빌라이저 스냅인 버전"
           },
           {
-            "product": "쉐이크",
-            "category": "스위치",
-            "brands": [
-              "Keygeek"
-            ],
-            "status": "배송 중",
-            "eta": "26년 11월 말",
-            "key": "스위치|쉐이크"
-          },
-          {
             "product": "배럴 스프링",
             "category": "툴",
             "status": "배송 중",
             "eta": "26년 12월",
             "key": "툴|배럴 스프링"
-          },
-          {
-            "product": "레인스",
-            "category": "스위치",
-            "brands": [
-              "Gateron"
-            ],
-            "status": "배송 중",
-            "eta": "26년 11월 말",
-            "key": "스위치|레인스"
           },
           {
             "product": "특주 택타일 스위치",
@@ -1327,16 +1318,6 @@
             "status": "배송 중",
             "eta": "26년 12월",
             "key": "스위치|특주 택타일 스위치"
-          },
-          {
-            "product": "각설탕",
-            "category": "스위치",
-            "brands": [
-              "Wingtree"
-            ],
-            "status": "판매중",
-            "eta": "26년 11월 말",
-            "key": "스위치|각설탕"
           },
           {
             "product": "Doodlecaps Playful Hands",
@@ -1385,26 +1366,6 @@
             "status": "생산 중",
             "eta": "26년 4분기",
             "key": "스위치|머랭"
-          },
-          {
-            "product": "골든애플",
-            "category": "스위치",
-            "brands": [
-              "Wingtree"
-            ],
-            "status": "판매중",
-            "eta": "26년 4분기",
-            "key": "스위치|골든애플"
-          },
-          {
-            "product": "SW 나이트 스테빌라이저 스크류인 버전",
-            "category": "툴",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "판매중",
-            "eta": "26년 11월 말",
-            "key": "툴|sw 나이트 스테빌라이저 스크류인 버전"
           },
           {
             "product": "문라이트 레드 (Azalea)",
@@ -1505,7 +1466,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1515,13 +1476,8 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-07T01:33:02.240Z",
-      "instock": "2026-12-07T01:33:02.320Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-07T01:32:22.724Z",
-    "status": "2026-12-07T01:33:02.078Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-07T01:37:20.511Z",
+  "fallbackSince": {}
 }
