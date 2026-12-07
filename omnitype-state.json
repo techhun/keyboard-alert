@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-07T04:41:20.581Z",
+  "updatedAt": "2026-12-07T04:51:20.981Z",
   "rows": [
     {
       "product": "PBTfans G3",
@@ -11,16 +11,16 @@
     },
     {
       "product": "Enso-E",
-      "overview": "Updated shipping time to vendors is November 2026 and to customers is November/December 2026.",
+      "overview": "Manu expects to kit and ship the boards the end of this month (Dec. 2026) assuming no more issues found during QC. Shipping to vendors will take about a month which pushes customer order fulfillment into Q1 2027..",
       "components": [
         "Magnets - ready",
         "Feet - ready",
         "Hardware - ready",
-        "CNCed parts - in surface treatment",
+        "CNCed parts - surface treatment (dyeing some remade tops and copper border patina-ing)",
         "PCBs - ready",
         "Silicone parts - ready",
         "Carrying case - ready",
-        "Injection molded tops - in production",
+        "Injection molded tops - ready",
         "Torx sticks - ready"
       ],
       "sourceUrl": "https://omnitype.com/pages/product-updates"
@@ -77,6 +77,7 @@
     "0ec59791ca7fdc3a091e84e3": "2026-12-01T06:01:26.080Z",
     "7794daf7db2f755ab41258e1": "2026-12-02T15:51:28.961Z",
     "4a2e9abfedf91e811c97a83a": "2026-12-07T04:41:20.163Z",
-    "b1465917f16d6b3ce98092cb": "2026-12-07T04:41:20.580Z"
+    "b1465917f16d6b3ce98092cb": "2026-12-07T04:41:20.580Z",
+    "1c5e2aec68223282d4d6b7ad": "2026-12-07T04:51:20.981Z"
   }
 }
