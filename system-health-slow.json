@@ -1,15 +1,16 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-07T11:41:08.014Z",
+  "updatedAt": "2026-12-07T12:50:51.572Z",
   "sources": {
     "geonworks-gb": {
       "status": "fail",
       "changedAt": "2026-12-07T00:50:40.464Z",
       "consecutiveFailures": 3,
-      "lastFailureRunId": "47725035928",
-      "lastFailureAt": "2026-12-07T00:50:40.464Z",
-      "failureAlertedAt": "2026-12-07T00:50:40.464Z"
+      "lastFailureRunId": "47824189070",
+      "lastFailureAt": "2026-12-07T12:50:51.235Z",
+      "failureAlertedAt": "2026-12-07T00:50:40.464Z",
+      "failureReminderAt": "2026-12-07T12:50:51.235Z"
     },
     "geonworks-release": {
       "status": "ok",
