@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-07T09:22:52.378Z",
+  "updatedAt": "2026-12-07T09:31:21.870Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-07T09:22:52.361Z",
+    "updatedAt": "2026-12-07T09:31:20.271Z",
     "sources": {
       "reservations": {
         "items": [
@@ -982,7 +982,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1107,6 +1107,26 @@
             "key": "키보드|qk100mk2 - aquamarine blue"
           },
           {
+            "product": "NEO60 Core",
+            "category": "키보드",
+            "brands": [
+              "NEO STUDIO"
+            ],
+            "status": "생산 중",
+            "eta": "27년 1월",
+            "key": "키보드|neo60 core"
+          },
+          {
+            "product": "NEO65 Core Plus",
+            "category": "키보드",
+            "brands": [
+              "NEO STUDIO"
+            ],
+            "status": "생산 중",
+            "eta": "27년 1월",
+            "key": "키보드|neo65 core plus"
+          },
+          {
             "product": "EVO75S",
             "category": "키보드",
             "brands": [
@@ -1213,14 +1233,14 @@
             "key": "키보드|트랜지션87 불투명 컬러"
           },
           {
-            "product": "NEO60 Core",
+            "product": "NEO65 Cu",
             "category": "키보드",
             "brands": [
               "NEO STUDIO"
             ],
             "status": "생산 중",
             "eta": "27년 1월",
-            "key": "키보드|neo60 core"
+            "key": "키보드|neo65 cu"
           },
           {
             "product": "워터멜론 리니어/택타일",
@@ -1476,7 +1496,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1486,13 +1506,8 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-07T09:22:52.279Z",
-      "instock": "2026-12-07T09:22:52.360Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-07T09:22:12.638Z",
-    "status": "2026-12-07T09:22:52.151Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-07T09:31:20.290Z",
+  "fallbackSince": {}
 }
