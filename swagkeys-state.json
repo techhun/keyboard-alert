@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-07T07:51:11.626Z",
+  "updatedAt": "2026-12-07T09:11:13.365Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-07T07:51:11.607Z",
+    "updatedAt": "2026-12-07T09:11:12.449Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1213,6 +1213,16 @@
             "key": "키보드|트랜지션87 불투명 컬러"
           },
           {
+            "product": "NEO60 Core",
+            "category": "키보드",
+            "brands": [
+              "NEO STUDIO"
+            ],
+            "status": "생산 중",
+            "eta": "27년 1월",
+            "key": "키보드|neo60 core"
+          },
+          {
             "product": "워터멜론 리니어/택타일",
             "category": "스위치",
             "brands": [
@@ -1478,5 +1488,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-12-07T09:11:12.467Z",
   "fallbackSince": {}
 }
