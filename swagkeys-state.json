@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-08T05:13:17.938Z",
+  "updatedAt": "2026-12-08T05:37:37.118Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-08T05:13:17.924Z",
+    "updatedAt": "2026-12-08T05:37:34.629Z",
     "sources": {
       "reservations": {
         "items": [
@@ -982,7 +982,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1162,7 +1162,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "eta": "26년 4분기~",
+            "eta": "27년",
             "key": "키보드|60% 신제품 (gh60 기반)"
           },
           {
@@ -1189,6 +1189,7 @@
             "brands": [
               "Qwertykeys"
             ],
+            "status": "배송 중",
             "eta": "27년 12월",
             "key": "키보드|qk60 he"
           },
@@ -1253,12 +1254,22 @@
             "key": "키보드|naja68"
           },
           {
+            "product": "아낙수나문",
+            "category": "스위치",
+            "brands": [
+              "HMX"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "스위치|아낙수나문"
+          },
+          {
             "product": "워터멜론 리니어/택타일",
             "category": "스위치",
             "brands": [
               "Wingtree"
             ],
-            "status": "배송 중",
+            "status": "판매 예정",
             "eta": "26년 12월",
             "key": "스위치|워터멜론 리니어/택타일"
           },
@@ -1298,7 +1309,7 @@
             "brands": [
               "Wingtree"
             ],
-            "status": "배송 중",
+            "status": "판매 예정",
             "eta": "26년 12월",
             "key": "스위치|l orange"
           },
@@ -1318,7 +1329,7 @@
             "brands": [
               "HMX"
             ],
-            "status": "판매 예정",
+            "status": "판매중",
             "eta": "26년 12월 초",
             "key": "스위치|centifolia rose"
           },
@@ -1350,14 +1361,14 @@
             "key": "툴|배럴 스프링"
           },
           {
-            "product": "특주 택타일 스위치",
+            "product": "우베 택타일",
             "category": "스위치",
             "brands": [
               "Swagkeys,Wingtree"
             ],
-            "status": "배송 중",
+            "status": "판매 예정",
             "eta": "26년 12월",
-            "key": "스위치|특주 택타일 스위치"
+            "key": "스위치|우베 택타일"
           },
           {
             "product": "Doodlecaps Playful Hands",
@@ -1506,7 +1517,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1516,13 +1527,8 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-08T01:43:49.818Z",
-      "instock": "2026-12-08T05:13:17.924Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-08T01:43:10.347Z",
-    "status": "2026-12-08T01:43:49.711Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-08T05:37:34.690Z",
+  "fallbackSince": {}
 }
