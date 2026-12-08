@@ -192,6 +192,34 @@ test('GEONWORKS rejects broad identity changes without needing exact old tuples'
   assert.throws(() => assertGbRowAssociations(before, current), /identity changes=5/);
 });
 
+test('GEONWORKS date punctuation from two sources is not a change', () => {
+  const fields = ['gbStart', 'eta', 'update', 'note'];
+  const labels = { gbStart: 'GB 시작일', eta: '예상 발송일', update: '갱신 일자', note: '비고' };
+  const sheetRow = { product: 'GMK CYL Denim R2', gbStart: '2026.10.01', eta: '2027.02.28', update: '2026.12.01', note: 'A' };
+  const pageRow = { ...sheetRow, gbStart: '2026. 10. 1', eta: '2027. 2. 28', update: '2026. 12. 1' };
+
+  assert.deepEqual(diffGeonworksFields(sheetRow, pageRow, fields, labels), []);
+  assert.deepEqual(diffGeonworksFields(sheetRow, { ...pageRow, update: '2026. 12. 2' }, fields, labels), [
+    { field: 'update', label: '갱신 일자', before: '2026.12.01', after: '2026. 12. 2' }
+  ]);
+});
+
+test('GEONWORKS change id is stable across the sheet and rendered-page date formats', () => {
+  const changeFromSheet = {
+    kind: 'changed',
+    row: { product: 'Keycult No. 2 TKL', gbStart: '2026.09.01', eta: '2027.01.31', type: 'Keyboard', manufacturer: 'Keycult', status: '판매 중 / GB on sale', update: '2026.11.17', note: '—' },
+    fields: [{ field: 'update', label: '갱신 일자', before: '2026.11.10', after: '2026.11.17' }]
+  };
+  const changeFromPage = {
+    ...changeFromSheet,
+    row: { ...changeFromSheet.row, gbStart: '2026. 9. 1', eta: '2027. 1. 31', update: '2026. 11. 17' },
+    fields: [{ field: 'update', label: '갱신 일자', before: '2026. 11. 10', after: '2026. 11. 17' }]
+  };
+
+  assert.equal(changeSignature([changeFromPage]), changeSignature([changeFromSheet]));
+  assert.equal(changeId(changeFromPage), changeId(changeFromSheet));
+});
+
 test('GEONWORKS rendered rows ignore the one-cell loading placeholder', () => {
   const loadingRow = ['데이터 불러오는 중...'];
   const dataRow = ['Seal80', '2026. 11. 18', '2026. 12. 30', 'Keyboard', 'Geonworks', '검수 중 / Inspecting', '2026. 12. 7', 'PCB'];
