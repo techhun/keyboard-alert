@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T00:01:11.075Z",
+  "updatedAt": "2026-12-08T06:37:10.986Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3688,6 +3688,33 @@
       "status": "For Sale",
       "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-gorp-r2-%ED%82%A4%EC%BA%A1/779/category/47/display/1/",
       "sourceUrlType": "product"
+    },
+    {
+      "id": "7702520fe5c47879439389123ca11591",
+      "source": "SWAGKEYS",
+      "name": "Class60 V2",
+      "eventType": "status_changed",
+      "after": "공제 중",
+      "occurredAt": "2026-12-08T06:37:10.986Z",
+      "categoryHint": "키보드",
+      "maker": "MM Studio",
+      "status": "공제 중",
+      "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "7f80e0db0b3c032aacea1aa5511a5fc0",
+      "source": "SWAGKEYS",
+      "name": "Class60 V2",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-08T06:37:10.986Z",
+      "categoryHint": "키보드",
+      "maker": "MM Studio",
+      "status": "공제 중",
+      "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
     }
   ]
 }

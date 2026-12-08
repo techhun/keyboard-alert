@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-08T05:43:17.961Z",
+  "updatedAt": "2026-12-08T06:37:11.500Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-08T05:43:17.944Z",
+    "updatedAt": "2026-12-08T06:37:10.944Z",
     "sources": {
       "reservations": {
         "items": [
@@ -671,6 +671,7 @@
             "brands": [
               "MM Studio"
             ],
+            "status": "공제 중",
             "eta": "27년 12월 초 공제 시작",
             "key": "키보드|class60 v2"
           },
@@ -982,7 +983,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1517,7 +1518,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1527,13 +1528,8 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-08T05:43:17.912Z",
-      "instock": "2026-12-08T05:43:17.944Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-08T05:42:38.105Z",
-    "status": "2026-12-08T05:43:17.774Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-08T06:37:10.986Z",
+  "fallbackSince": {}
 }
