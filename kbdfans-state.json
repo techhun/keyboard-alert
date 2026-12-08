@@ -1,8 +1,19 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-07T12:31:17.483Z",
+  "updatedAt": "2026-12-08T09:34:04.252Z",
   "rows": [
+    {
+      "category": "KEYBOARDS",
+      "product": "Class60 V2",
+      "status": "Group buy",
+      "eta": "Q2 2027",
+      "progress": 60,
+      "summary": "Group Buy: Dec 8th–Jan 8th , 2026",
+      "latestUpdateDate": "2026-12-08",
+      "latestUpdateTitle": "Project update",
+      "latestUpdateBody": "Group Buy: Dec 8th–Jan 8th , 2026"
+    },
     {
       "category": "KEYBOARDS",
       "product": "GMK CYL Gorp R2",
@@ -691,6 +702,7 @@
     "2dbbac61592f86641f34c1d5": "2026-12-02T02:41:08.966Z",
     "5ff79dccfc662c5be4d873e7": "2026-12-07T01:11:03.664Z",
     "7a1ba7940cf00b5ad54dc582": "2026-12-07T06:31:17.966Z",
-    "9ad32c16e1ad38e33472b036": "2026-12-07T12:31:17.482Z"
+    "9ad32c16e1ad38e33472b036": "2026-12-07T12:31:17.482Z",
+    "6f9024daaa92b7de604274ca": "2026-12-08T09:34:04.252Z"
   }
 }
