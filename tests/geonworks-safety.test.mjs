@@ -11,6 +11,7 @@ import {
   diffGeonworksFields,
   parseGbGvizResponse,
   pruneSentChanges,
+  toGbRows,
   validateGbRows,
   validateReleaseRows
 } from '../scripts/geonworks-safety.mjs';
@@ -189,6 +190,27 @@ test('GEONWORKS rejects broad identity changes without needing exact old tuples'
   const before = incidentRows('before');
   const current = before.map((row, i) => i < 5 ? { ...row, manufacturer: 'Other maker ' + i, note: 'New note' } : row);
   assert.throws(() => assertGbRowAssociations(before, current), /identity changes=5/);
+});
+
+test('GEONWORKS rendered rows ignore the one-cell loading placeholder', () => {
+  const loadingRow = ['데이터 불러오는 중...'];
+  const dataRow = ['Seal80', '2026. 11. 18', '2026. 12. 30', 'Keyboard', 'Geonworks', '검수 중 / Inspecting', '2026. 12. 7', 'PCB'];
+  const noNoteRow = ['Nexus 60', '2026. 12. 1', '2027. 2. 28', 'Keyboard', 'Geonworks', '판매 예정', '2026. 12. 8', ''];
+
+  assert.deepEqual(toGbRows([loadingRow]), []);
+  assert.deepEqual(toGbRows([loadingRow, dataRow, noNoteRow]), [
+    { product: 'Seal80', gbStart: '2026. 11. 18', eta: '2026. 12. 30', type: 'Keyboard', manufacturer: 'Geonworks', status: '검수 중 / Inspecting', update: '2026. 12. 7', note: 'PCB' },
+    { product: 'Nexus 60', gbStart: '2026. 12. 1', eta: '2027. 2. 28', type: 'Keyboard', manufacturer: 'Geonworks', status: '판매 예정', update: '2026. 12. 8', note: '—' }
+  ]);
+  assert.deepEqual(toGbRows([['', ...dataRow.slice(1)]]), []);
+  assert.deepEqual(toGbRows(undefined), []);
+});
+
+test('GEONWORKS browser fallback waits for data rows instead of the placeholder', () => {
+  const code = fs.readFileSync(new URL('../scripts/check-geonworks.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(code, /waitForSelector\('#tableBody tr'/);
+  assert.match(code, /rows\.length === previousCount/);
+  assert.match(code, /stayed on its loading placeholder/);
 });
 
 test('GEONWORKS guard runs before notification and bulk uses rendered-page corroboration', () => {

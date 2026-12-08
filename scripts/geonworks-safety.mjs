@@ -53,6 +53,23 @@ function assertRowFields(rows, rules, label) {
   }
 }
 
+// The rendered table keeps a one-cell `loading-row` placeholder in #tableBody until
+// fetchData() resolves, so DOM cell arrays must be filtered into data rows here.
+export function toGbRows(cellRows) {
+  return (Array.isArray(cellRows) ? cellRows : [])
+    .filter((cells) => Array.isArray(cells) && cells.length >= 8 && clean(cells[0]))
+    .map((cells) => ({
+      product: cells[0],
+      gbStart: cells[1],
+      eta: cells[2],
+      type: cells[3],
+      manufacturer: cells[4],
+      status: cells[5],
+      update: cells[6],
+      note: cells[7] || '—'
+    }));
+}
+
 export function validateGbRows(rows) {
   if (!Array.isArray(rows) || rows.length < 5) {
     throw new Error(`GEONWORKS returned suspiciously few rows: ${Array.isArray(rows) ? rows.length : 0}`);
