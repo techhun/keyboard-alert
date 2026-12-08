@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T22:01:24.088Z",
+  "updatedAt": "2026-12-08T19:33:16.572Z",
   "rows": [
     {
       "id": 385,
@@ -67,13 +67,13 @@
       "id": 347,
       "displayName": "Chocolate Bar Deskmats",
       "category": "deskmat",
-      "status": "manufacturing",
+      "status": "en_route",
       "startDate": "2026-07-17",
       "endDate": "2026-08-17",
       "eta": "October 2026",
-      "latestUpdateId": 1911,
-      "latestUpdateDate": "2026-10-30",
-      "latestUpdateDescription": "Chocolate Bar Deskmats are nearing completion and production should be wrapping up in 1-2 weeks!"
+      "latestUpdateId": 2025,
+      "latestUpdateDate": "2026-12-08",
+      "latestUpdateDescription": "Chocolate Bar Deskmats have completed and units are currently shipping to us via sea shipping! We expect to receive the shipment in 4-6 weeks!"
     },
     {
       "id": 348,
@@ -83,9 +83,9 @@
       "startDate": "2026-07-14",
       "endDate": "2026-08-14",
       "eta": "Dec '26/Jan '27",
-      "latestUpdateId": 1913,
-      "latestUpdateDate": "2026-10-30",
-      "latestUpdateDescription": "MW Norse is currently in production! Sets are planned to be shipped to our freight forwarder in China in December. From there, they will be shipped to us via sea shipping."
+      "latestUpdateId": 2028,
+      "latestUpdateDate": "2026-12-08",
+      "latestUpdateDescription": "Produciton MW Norse is on track to be completed this month! Sets are planned to be shipped to our freight forwarder in China later this month. From there, they will be shipped to us via sea shipping."
     },
     {
       "id": 345,
@@ -115,13 +115,13 @@
       "id": 339,
       "displayName": "Railway Map Deskmats",
       "category": "deskmat",
-      "status": "manufacturing",
+      "status": "en_route",
       "startDate": "2026-06-08",
       "endDate": "2026-07-08",
       "eta": "October 2026",
-      "latestUpdateId": 1912,
-      "latestUpdateDate": "2026-10-30",
-      "latestUpdateDescription": "Railway Map Deskmats are nearing completion and production should be wrapping up in 1-2 weeks!"
+      "latestUpdateId": 2026,
+      "latestUpdateDate": "2026-12-08",
+      "latestUpdateDescription": "Railway Map Deskmats have completed and units are currently shipping to us via sea shipping! We expect to receive the shipment in 4-6 weeks!"
     },
     {
       "id": 346,
@@ -131,21 +131,21 @@
       "startDate": "2026-07-07",
       "endDate": "2026-07-07",
       "eta": "Dec 2026/Jan 2027",
-      "latestUpdateId": 1945,
-      "latestUpdateDate": "2026-11-03",
-      "latestUpdateDescription": "GMK Finer Things R2 keycaps & deskmats have arrived at our facilities! Units are currently being sorted, counted, and packed by our fulfillment team in preparation for shipping. Please note, if your order contained an artisan, we will wait until those have arrived to ship everything together."
+      "latestUpdateId": 2029,
+      "latestUpdateDate": "2026-12-08",
+      "latestUpdateDescription": "GMK Finer Things R2 Artisans have undergone an extra round of QC by Aiglatson Studio that has resulted in lower pass rates. Due to this lead times have been longer than originally projected. We want to ensure that customers receive their artisans that live up to our quality standards, so we are in constant communication with the manufacturer, and will provide any updates as soon as we receive them! Our current best estimation for these Artisans to be complete and ship to us is the end of the month."
     },
     {
       "id": 340,
       "displayName": "CannonKeys x Tamagotchi Paradise Deskmats",
       "category": "deskmat",
-      "status": "manufacturing",
+      "status": "en_route",
       "startDate": "2026-06-01",
       "endDate": "2026-07-01",
       "eta": "Early December 2026",
-      "latestUpdateId": 1909,
-      "latestUpdateDate": "2026-10-30",
-      "latestUpdateDescription": "CannonKeys x Tamagotchi Paradise Deskmats are nearing completion and production should be wrapping up in 1-2 weeks!"
+      "latestUpdateId": 2027,
+      "latestUpdateDate": "2026-12-08",
+      "latestUpdateDescription": "CannonKeys x Tamagotchi Paradise Deskmats have completed and units are currently shipping to us via sea shipping! We expect to receive the shipment in 4-6 weeks!"
     },
     {
       "id": 344,
@@ -155,9 +155,9 @@
       "startDate": "2026-05-29",
       "endDate": "2026-06-30",
       "eta": "Q1 2027",
-      "latestUpdateId": 1880,
-      "latestUpdateDate": "2026-10-09",
-      "latestUpdateDescription": "Metanoia is almost finished with the CNC stage of production!"
+      "latestUpdateId": 2030,
+      "latestUpdateDate": "2026-12-08",
+      "latestUpdateDescription": "Metanoia is almost finished with the anodizing stage, and currently awaiting delivery of the carrying cases. Once these are complete, they will ship to our freight forwarder in December."
     },
     {
       "id": 338,
@@ -239,9 +239,9 @@
       "startDate": "2026-04-17",
       "endDate": "2026-05-17",
       "eta": "",
-      "latestUpdateId": 1915,
-      "latestUpdateDate": "2026-10-30",
-      "latestUpdateDescription": "PBS Retro S.M AG has completed and sets are being shipped to us via sea shipping! We expect to receive the shipment in the next 6-8 weeks!"
+      "latestUpdateId": 2031,
+      "latestUpdateDate": "2026-12-08",
+      "latestUpdateDescription": "PBS Retro S.M AG is on track to arrive to us later this month!"
     },
     {
       "id": 268,
@@ -3448,5 +3448,13 @@
       "latestUpdateDescription": ""
     }
   ],
-  "sentChanges": {}
+  "sentChanges": {
+    "a97f701c2527d0ad5f9de346": "2026-12-08T19:33:14.960Z",
+    "aca70c6e14768e8b7f12ba37": "2026-12-08T19:33:15.347Z",
+    "3c4c6fc201f4ac29549f9260": "2026-12-08T19:33:15.528Z",
+    "776a32749772ef6a69fae012": "2026-12-08T19:33:15.675Z",
+    "8d33acc2ff9144f8875de7ec": "2026-12-08T19:33:16.147Z",
+    "776a9acaf33ea74b3811d73a": "2026-12-08T19:33:16.397Z",
+    "cd373340c0a5ae2d7fe70303": "2026-12-08T19:33:16.571Z"
+  }
 }
