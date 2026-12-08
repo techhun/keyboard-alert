@@ -1,16 +1,16 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-08T00:42:37.612Z",
+  "updatedAt": "2026-12-08T00:53:19.133Z",
   "sources": {
     "geonworks-gb": {
       "status": "fail",
       "changedAt": "2026-12-07T00:50:40.464Z",
       "consecutiveFailures": 3,
-      "lastFailureRunId": "47824189070",
-      "lastFailureAt": "2026-12-07T12:50:51.235Z",
+      "lastFailureRunId": "47957335788",
+      "lastFailureAt": "2026-12-08T00:51:12.544Z",
       "failureAlertedAt": "2026-12-07T00:50:40.464Z",
-      "failureReminderAt": "2026-12-07T12:50:51.235Z"
+      "failureReminderAt": "2026-12-08T00:51:12.544Z"
     },
     "geonworks-release": {
       "status": "ok",
@@ -31,21 +31,30 @@
         "reservations",
         "instock"
       ],
-      "consecutiveFailures": 10,
-      "lastFailureRunId": "47955823780",
-      "lastFailureAt": "2026-12-08T00:42:37.612Z"
+      "consecutiveFailures": 11,
+      "lastFailureRunId": "47957335788",
+      "lastFailureAt": "2026-12-08T00:53:08.464Z"
     },
     "oblotzky": {
       "status": "ok",
-      "changedAt": "2026-09-27T21:41:35.874Z"
+      "changedAt": "2026-09-27T21:41:35.874Z",
+      "consecutiveFailures": 1,
+      "lastFailureRunId": "47957335788",
+      "lastFailureAt": "2026-12-08T00:53:09.080Z"
     },
     "novelkeys": {
       "status": "ok",
-      "changedAt": "2026-09-27T23:11:41.525Z"
+      "changedAt": "2026-09-27T23:11:41.525Z",
+      "consecutiveFailures": 1,
+      "lastFailureRunId": "47957335788",
+      "lastFailureAt": "2026-12-08T00:53:09.716Z"
     },
     "kbdfans": {
       "status": "ok",
-      "changedAt": "2026-10-12T13:41:09.140Z"
+      "changedAt": "2026-10-12T13:41:09.140Z",
+      "consecutiveFailures": 1,
+      "lastFailureRunId": "47957335788",
+      "lastFailureAt": "2026-12-08T00:53:10.324Z"
     },
     "cannonkeys": {
       "status": "ok",
@@ -57,7 +66,10 @@
     },
     "omnitype": {
       "status": "ok",
-      "changedAt": "2026-10-01T00:11:20.681Z"
+      "changedAt": "2026-10-01T00:11:20.681Z",
+      "consecutiveFailures": 1,
+      "lastFailureRunId": "47957335788",
+      "lastFailureAt": "2026-12-08T00:53:19.133Z"
     }
   }
 }
