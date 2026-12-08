@@ -13,11 +13,26 @@ export function comparableValue(value) {
   return text;
 }
 
-// Normalize only the status comparison; keep source text and historical IDs intact.
+const DATE_FIELD_KEYS = new Set(['gbStart', 'eta', 'update']);
+
+// The sheet returns `2026.12.01` while the rendered page returns `2026. 12. 1`.
+// Both describe the same day, so compare dates by value, not by punctuation.
+export function normalizeDateValue(value) {
+  const text = comparableValue(value);
+  const match = text.match(/^(\d{4})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{1,2})\s*\.?$/);
+  if (!match) return text;
+  return `${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}`;
+}
+
+function comparableFieldValue(field, value) {
+  if (field === 'status') return normalizeKey(value);
+  if (DATE_FIELD_KEYS.has(field)) return normalizeDateValue(value);
+  return comparableValue(value);
+}
+
+// Normalize only what both sources express differently; keep source text and historical IDs intact.
 export function diffGeonworksFields(before, row, comparedFields, labels) {
-  const comparable = (field, value) => field === 'status'
-    ? normalizeKey(value)
-    : comparableValue(value);
+  const comparable = (field, value) => comparableFieldValue(field, value);
   return comparedFields
     .filter(field => comparable(field, before[field]) !== comparable(field, row[field]))
     .map(field => ({
@@ -51,6 +66,23 @@ function assertRowFields(rows, rules, label) {
       }
     }
   }
+}
+
+// The rendered table keeps a one-cell `loading-row` placeholder in #tableBody until
+// fetchData() resolves, so DOM cell arrays must be filtered into data rows here.
+export function toGbRows(cellRows) {
+  return (Array.isArray(cellRows) ? cellRows : [])
+    .filter((cells) => Array.isArray(cells) && cells.length >= 8 && clean(cells[0]))
+    .map((cells) => ({
+      product: cells[0],
+      gbStart: cells[1],
+      eta: cells[2],
+      type: cells[3],
+      manufacturer: cells[4],
+      status: cells[5],
+      update: cells[6],
+      note: cells[7] || '—'
+    }));
 }
 
 export function validateGbRows(rows) {
@@ -225,7 +257,7 @@ export function bulkChangeInfo(changes, previousRowCount) {
 function stableRow(row) {
   return Object.fromEntries(Object.entries(row || {})
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([key, value]) => [key, comparableValue(value)]));
+    .map(([key, value]) => [key, comparableFieldValue(key, value)]));
 }
 
 export function changeSignature(changes) {
@@ -233,11 +265,14 @@ export function changeSignature(changes) {
     const product = comparableValue(change?.row?.product);
     if (change.kind === 'changed') {
       const fields = (change.fields || [])
-        .map((field) => ({
-          field: field.field || field.label || '',
-          before: comparableValue(field.before),
-          after: comparableValue(field.after)
-        }))
+        .map((field) => {
+          const key = field.field || field.label || '';
+          return {
+            field: key,
+            before: comparableFieldValue(key, field.before),
+            after: comparableFieldValue(key, field.after)
+          };
+        })
         .sort((a, b) => a.field.localeCompare(b.field));
       return JSON.stringify({ kind: change.kind, product, fields });
     }

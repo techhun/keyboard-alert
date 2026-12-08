@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { chromium } from 'playwright';
-import { assertGbRowAssociations, bulkChangeInfo, changeId, changeSignature, clean, diffGeonworksFields, normalizeKey, pruneSentChanges, parseGbGvizResponse, validateGbRows } from './geonworks-safety.mjs';
+import { assertGbRowAssociations, bulkChangeInfo, changeId, changeSignature, clean, diffGeonworksFields, normalizeKey, pruneSentChanges, parseGbGvizResponse, toGbRows, validateGbRows } from './geonworks-safety.mjs';
 import { buildGeonworksKeepoddEvents, commitStateAndKeepoddEvents, enrichKeepoddEventSourceUrls } from './lib/keepodd-events.mjs';
 
 const PAGE_URL = 'https://geonworks.kr/customhtml/GB_schedule.html';
@@ -55,6 +55,19 @@ async function fetchRowsDirect() {
   return rows;
 }
 
+const BROWSER_ROW_TIMEOUT_MS = 30000;
+
+async function readRenderedRows(page) {
+  const cellRows = await page.evaluate(() => {
+    const cleanText = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+
+    return [...document.querySelectorAll('#tableBody tr')]
+      .map((tr) => [...tr.querySelectorAll('td')].map((td) => cleanText(td.innerText)));
+  });
+
+  return toGbRows(cellRows);
+}
+
 async function fetchRowsBrowser() {
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });
 
@@ -65,26 +78,24 @@ async function fetchRowsBrowser() {
     });
 
     await page.goto(PAGE_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForSelector('#tableBody tr', { timeout: 30000 });
-    await page.waitForTimeout(500);
 
-    const rows = await page.evaluate(() => {
-      const cleanText = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+    // #tableBody ships a `loading-row` placeholder (one cell) and only replaces it
+    // once fetchData() resolves, so waiting for any `tr` matches before the sheet
+    // arrives and then reads zero real rows. Wait for data rows whose count has
+    // stopped changing instead of a fixed delay.
+    let rows = [];
+    let previousCount = -1;
+    const deadline = Date.now() + BROWSER_ROW_TIMEOUT_MS;
+    while (Date.now() < deadline) {
+      rows = await readRenderedRows(page);
+      if (rows.length >= 5 && rows.length === previousCount) break;
+      previousCount = rows.length;
+      await page.waitForTimeout(400);
+    }
 
-      return [...document.querySelectorAll('#tableBody tr')]
-        .map((tr) => [...tr.querySelectorAll('td')].map((td) => cleanText(td.innerText)))
-        .filter((cells) => cells.length >= 8 && cells[0])
-        .map((cells) => ({
-          product: cells[0],
-          gbStart: cells[1],
-          eta: cells[2],
-          type: cells[3],
-          manufacturer: cells[4],
-          status: cells[5],
-          update: cells[6],
-          note: cells[7] || '—'
-        }));
-    });
+    if (rows.length < 5) {
+      throw new Error(`GEONWORKS browser fallback rendered ${rows.length} data row(s) in ${BROWSER_ROW_TIMEOUT_MS}ms; the table stayed on its loading placeholder.`);
+    }
 
     validateGbRows(rows);
     console.log(`GEONWORKS GB browser fallback rows: ${rows.length}`);
