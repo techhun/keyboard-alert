@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T06:01:26.377Z",
+  "updatedAt": "2026-12-08T00:01:11.075Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3660,6 +3660,34 @@
       "quarter": "Q2",
       "sourceUrl": "https://swagkeys.notion.site/3b5f75d536018064b051e6a663b41d35",
       "sourceUrlType": "update"
+    },
+    {
+      "id": "41b2bc65bcb8c4cc02b966c918338ff6",
+      "source": "GEONWORKS",
+      "name": "Seal80 DCS Night Edition",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-08T00:01:11.075Z",
+      "categoryHint": "키보드",
+      "maker": "SENSY",
+      "saleStart": "2026-12-07",
+      "saleEnd": "2026-12-18",
+      "status": "For Sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/release/release.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "6cd3bcf30127972aba0c34fdb7d76cd5",
+      "source": "GEONWORKS",
+      "name": "GMK CYL Gorp R2",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-08T00:01:11.075Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-12-07",
+      "saleEnd": "2026-12-14",
+      "status": "For Sale",
+      "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-gorp-r2-%ED%82%A4%EC%BA%A1/779/category/47/display/1/",
+      "sourceUrlType": "product"
     }
   ]
 }

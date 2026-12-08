@@ -1,19 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-07T00:10:35.153Z",
+  "updatedAt": "2026-12-08T00:01:11.075Z",
   "rows": [
-    {
-      "product": "GMK MTNU Dasher",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-12",
-      "end": "2026-12-06"
-    },
     {
       "product": "Vida Doo and Do.25",
       "manufacturer": "KEZEWA",
@@ -123,7 +112,33 @@
       "fixed": "확정 / Fixed",
       "start": "2026-11-27",
       "end": "2026-12-18"
+    },
+    {
+      "product": "Seal80 DCS Night Edition",
+      "manufacturer": "SENSY",
+      "region": "KR/GLOBAL",
+      "saleType": "Group Buy",
+      "type": "Keyboard",
+      "status": "For Sale",
+      "fixed": "확정 / Fixed",
+      "start": "2026-12-07",
+      "end": "2026-12-18"
+    },
+    {
+      "product": "GMK CYL Gorp R2",
+      "manufacturer": "GMK",
+      "region": "KR/GLOBAL",
+      "saleType": "Group Buy",
+      "type": "Keycaps",
+      "status": "For Sale",
+      "fixed": "확정 / Fixed",
+      "start": "2026-12-07",
+      "end": "2026-12-14"
     }
   ],
-  "sentChanges": {}
+  "sentChanges": {
+    "d28cf3a69e194953f0559787": "2026-12-08T00:01:10.594Z",
+    "509d08d4911b2a795a450cdc": "2026-12-08T00:01:10.816Z",
+    "a63a4c08b65110dd16fb642e": "2026-12-08T00:01:11.074Z"
+  }
 }
