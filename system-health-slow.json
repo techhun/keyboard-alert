@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-08T00:53:19.133Z",
+  "updatedAt": "2026-12-08T01:03:13.814Z",
   "sources": {
     "geonworks-gb": {
       "status": "fail",
@@ -31,30 +31,21 @@
         "reservations",
         "instock"
       ],
-      "consecutiveFailures": 11,
-      "lastFailureRunId": "47957335788",
-      "lastFailureAt": "2026-12-08T00:53:08.464Z"
+      "consecutiveFailures": 12,
+      "lastFailureRunId": "47958818469",
+      "lastFailureAt": "2026-12-08T01:03:06.393Z"
     },
     "oblotzky": {
       "status": "ok",
-      "changedAt": "2026-09-27T21:41:35.874Z",
-      "consecutiveFailures": 1,
-      "lastFailureRunId": "47957335788",
-      "lastFailureAt": "2026-12-08T00:53:09.080Z"
+      "changedAt": "2026-09-27T21:41:35.874Z"
     },
     "novelkeys": {
       "status": "ok",
-      "changedAt": "2026-09-27T23:11:41.525Z",
-      "consecutiveFailures": 1,
-      "lastFailureRunId": "47957335788",
-      "lastFailureAt": "2026-12-08T00:53:09.716Z"
+      "changedAt": "2026-09-27T23:11:41.525Z"
     },
     "kbdfans": {
       "status": "ok",
-      "changedAt": "2026-10-12T13:41:09.140Z",
-      "consecutiveFailures": 1,
-      "lastFailureRunId": "47957335788",
-      "lastFailureAt": "2026-12-08T00:53:10.324Z"
+      "changedAt": "2026-10-12T13:41:09.140Z"
     },
     "cannonkeys": {
       "status": "ok",
@@ -66,10 +57,7 @@
     },
     "omnitype": {
       "status": "ok",
-      "changedAt": "2026-10-01T00:11:20.681Z",
-      "consecutiveFailures": 1,
-      "lastFailureRunId": "47957335788",
-      "lastFailureAt": "2026-12-08T00:53:19.133Z"
+      "changedAt": "2026-10-01T00:11:20.681Z"
     }
   }
 }
