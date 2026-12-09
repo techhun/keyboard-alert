@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-09T06:00:49.285Z",
+  "updatedAt": "2026-12-09T07:00:43.143Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -20,8 +20,18 @@
       "type": "Keyboard",
       "manufacturer": "TYPFACE",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 7",
+      "update": "2026. 12. 9",
       "note": "목재부품 교체분 수령 후 발송예정. 12월 말 경 생산 완료 예정./ We plan to dispatch the order once we have received the replacement wooden parts. Production is expected to be completed around the end of December."
+    },
+    {
+      "product": "Overture 2",
+      "gbStart": "2026. 4. 9",
+      "eta": "2026. 9. 30",
+      "type": "Keyboard",
+      "manufacturer": "MACHINA",
+      "status": "검수 중 / Inspecting",
+      "update": "2026. 12. 9",
+      "note": "—"
     },
     {
       "product": "Atelier Magnus Slate Zero",
@@ -140,7 +150,7 @@
       "type": "Keyboard",
       "manufacturer": "SENSY",
       "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 7",
+      "update": "2026.12.07",
       "note": "—"
     },
     {
@@ -150,17 +160,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "판매 중 / GB on sale",
-      "update": "2026.12.07",
-      "note": "—"
-    },
-    {
-      "product": "Overture 2",
-      "gbStart": "2026. 4. 9",
-      "eta": "2026. 9. 30",
-      "type": "Keyboard",
-      "manufacturer": "MACHINA",
-      "status": "통관 중 / In Customs Clearance",
-      "update": "2026. 12. 1",
+      "update": "2026. 12. 7",
       "note": "—"
     },
     {
@@ -672,6 +672,8 @@
     "abcfe0c5904a931e2f6af36a": "2026-12-09T06:00:48.440Z",
     "02f2e1ba61b2b38427ac26d4": "2026-12-09T06:00:48.729Z",
     "d0e80e527dbac84950303e2d": "2026-12-09T06:00:49.078Z",
-    "a8e4adabbc363d16087df45f": "2026-12-09T06:00:49.285Z"
+    "a8e4adabbc363d16087df45f": "2026-12-09T06:00:49.285Z",
+    "ac5b9a34330d1616cee70964": "2026-12-09T07:00:42.873Z",
+    "de77139c3609aa0b2af8ee42": "2026-12-09T07:00:43.142Z"
   }
 }

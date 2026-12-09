@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T23:31:03.165Z",
+  "updatedAt": "2026-12-09T07:00:43.143Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3843,6 +3843,22 @@
       "saleStart": "2026-11-12",
       "eta": "2027-03-31",
       "status": "제작 중 / In progress",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "6f45f2dac11e0998b5dcd0bf092e81cf",
+      "source": "GEONWORKS",
+      "name": "Overture 2",
+      "eventType": "status_changed",
+      "before": "통관 중 / In Customs Clearance",
+      "after": "검수 중 / Inspecting",
+      "occurredAt": "2026-12-09T07:00:43.143Z",
+      "categoryHint": "키보드",
+      "maker": "MACHINA",
+      "saleStart": "2026-04-09",
+      "eta": "2026-09-30",
+      "status": "검수 중 / Inspecting",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
