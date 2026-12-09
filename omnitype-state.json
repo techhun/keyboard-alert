@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-09T17:33:09.539Z",
+  "updatedAt": "2026-12-09T19:04:16.977Z",
   "rows": [
     {
       "product": "PBTfans G3",
@@ -40,14 +40,14 @@
     },
     {
       "product": "Bauer 65",
-      "overview": "These are estimated to arrive to us Q4 2026 which spans October - December.",
+      "overview": "These were originally estimated to arrive to us in Q4 2026. While there's a possibility the remaining items finish up and kitting is completed this month, we would not receive this shipment before the end of the year so it will slip into Q1 2027.",
       "components": [
         "Housings - surface finishing",
         "Plates - surface finishing",
         "Bumpers - complete",
         "Poron strips - complete",
         "DynaPaks - complete",
-        "HE PCBs - on order with Geon",
+        "HE PCBs - complete",
         "Hybrid PCBs - in production",
         "Carrying case - complete"
       ],
@@ -76,6 +76,7 @@
     "4a2e9abfedf91e811c97a83a": "2026-12-07T04:41:20.163Z",
     "b1465917f16d6b3ce98092cb": "2026-12-07T04:41:20.580Z",
     "1c5e2aec68223282d4d6b7ad": "2026-12-07T04:51:20.981Z",
-    "5f4c8c57df0835330fff8c66": "2026-12-09T17:33:09.539Z"
+    "5f4c8c57df0835330fff8c66": "2026-12-09T17:33:09.539Z",
+    "e1b9ea4d6b934c2aef24d60c": "2026-12-09T19:04:16.976Z"
   }
 }
