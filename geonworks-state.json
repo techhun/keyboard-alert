@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-08T23:31:03.165Z",
+  "updatedAt": "2026-12-09T06:00:49.285Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -34,34 +34,14 @@
       "note": "QC 부적합으로 재생산 진행 중. / Reproduction is currently underway due to a QC non-conformity."
     },
     {
-      "product": "Grit Jahre 65",
-      "gbStart": "2026. 5. 1",
-      "eta": "2026. 12. 31",
-      "type": "Keyboard",
-      "manufacturer": "Grit",
-      "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 8",
-      "note": "12/9 발송 예정 / Scheduled for dispatch on 9 December"
-    },
-    {
       "product": "GMK CYL Noire R2",
       "gbStart": "2026. 7. 20",
       "eta": "2026. 12. 31",
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 1",
+      "update": "2026. 12. 9",
       "note": "슬리브 통관중 /Sleeves are currently being cleared through customs"
-    },
-    {
-      "product": "Nexus60",
-      "gbStart": "2026. 9. 21",
-      "eta": "2026. 12. 31",
-      "type": "Keyboard",
-      "manufacturer": "KEZEWA",
-      "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 8",
-      "note": "12/9 발송 예정"
     },
     {
       "product": "Vida Doo and Do.25 Keyboard Kit",
@@ -70,7 +50,7 @@
       "type": "Keyboard",
       "manufacturer": "Vida",
       "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 1",
+      "update": "2026. 12. 9",
       "note": "—"
     },
     {
@@ -170,7 +150,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 7",
+      "update": "2026.12.07",
       "note": "—"
     },
     {
@@ -250,7 +230,7 @@
       "type": "Keyboard",
       "manufacturer": "Artifact Inderstry",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
+      "update": "2026.12.01",
       "note": "노벨키에서 지온웍스 발송 준비 중 / Geonworks is being prepared for dispatch at Nobelkey"
     },
     {
@@ -260,7 +240,7 @@
       "type": "Keyboard",
       "manufacturer": "Omnitype",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 26",
+      "update": "2026.11.26",
       "note": "CASE 가공완료, 후처리 진행 중. PCB 양산 전 테스트 중 / CASE machining complete; post-processing in progress. Testing prior to PCB mass production."
     },
     {
@@ -308,7 +288,7 @@
       "gbStart": "2026. 6. 4",
       "eta": "2026. 12. 31",
       "type": "Keyboard",
-      "manufacturer": "—",
+      "manufacturer": "",
       "status": "제작 중 / In progress",
       "update": "2026. 12. 1",
       "note": "—"
@@ -368,7 +348,7 @@
       "gbStart": "2026. 7. 3",
       "eta": "2026. 12. 31",
       "type": "Keyboard",
-      "manufacturer": "—",
+      "manufacturer": "",
       "status": "제작 중 / In progress",
       "update": "2026. 12. 1",
       "note": "제품 포장 중 / Product packaging in progress"
@@ -470,7 +450,7 @@
       "type": "Keyboard",
       "manufacturer": "KBDfans",
       "status": "제작 중 / In progress",
-      "update": "2026. 9. 15",
+      "update": "2026.09.15",
       "note": "—"
     },
     {
@@ -600,7 +580,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 3",
+      "update": "2026.11.03",
       "note": "—"
     },
     {
@@ -610,7 +590,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 3",
+      "update": "2026.11.03",
       "note": "—"
     },
     {
@@ -688,6 +668,10 @@
     "8e441c83831921f362607b45": "2026-12-08T23:31:02.451Z",
     "807aba7b3ebd8684e653152f": "2026-12-08T23:31:02.658Z",
     "64c33f3e885af8317e4ceb43": "2026-12-08T23:31:02.822Z",
-    "837dc55af6922073c627d6f6": "2026-12-08T23:31:03.165Z"
+    "837dc55af6922073c627d6f6": "2026-12-08T23:31:03.165Z",
+    "abcfe0c5904a931e2f6af36a": "2026-12-09T06:00:48.440Z",
+    "02f2e1ba61b2b38427ac26d4": "2026-12-09T06:00:48.729Z",
+    "d0e80e527dbac84950303e2d": "2026-12-09T06:00:49.078Z",
+    "a8e4adabbc363d16087df45f": "2026-12-09T06:00:49.285Z"
   }
 }
