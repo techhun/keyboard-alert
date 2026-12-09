@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-09T05:43:12.671Z",
+  "updatedAt": "2026-12-09T07:37:15.804Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-09T05:43:12.655Z",
+    "updatedAt": "2026-12-09T07:37:12.836Z",
     "sources": {
       "reservations": {
         "items": [
@@ -983,10 +983,20 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
+          {
+            "product": "NV60 빌드 에디션",
+            "category": "키보드",
+            "brands": [
+              "GDK Lab"
+            ],
+            "status": "판매 예정",
+            "eta": "26년 11월",
+            "key": "키보드|nv60 빌드 에디션"
+          },
           {
             "product": "Smurve80 투명 빌드 에디션",
             "category": "키보드",
@@ -998,14 +1008,24 @@
             "key": "키보드|smurve80 투명 빌드 에디션"
           },
           {
-            "product": "NV60 빌드 에디션",
+            "product": "트랜지션87 투명 화이트피치축",
             "category": "키보드",
             "brands": [
-              "GDK Lab"
+              "Swagkeys"
             ],
-            "status": "판매 예정",
-            "eta": "26년 11월",
-            "key": "키보드|nv60 빌드 에디션"
+            "status": "배송 중",
+            "eta": "26년 12월",
+            "key": "키보드|트랜지션87 투명 화이트피치축"
+          },
+          {
+            "product": "트랜지션106",
+            "category": "키보드",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월",
+            "key": "키보드|트랜지션106#431f75d5"
           },
           {
             "product": "QK60 HE",
@@ -1075,7 +1095,7 @@
             ],
             "status": "생산 중",
             "eta": "26년 12월 말",
-            "key": "키보드|트랜지션106"
+            "key": "키보드|트랜지션106#425f75d5"
           },
           {
             "product": "Eave65 MX",
@@ -1126,6 +1146,16 @@
             "status": "생산 중",
             "eta": "27년 1월",
             "key": "키보드|neo65 cu"
+          },
+          {
+            "product": "Smurve80 R2",
+            "category": "키보드",
+            "brands": [
+              "Play Keyboard,Swagkeys"
+            ],
+            "status": "생산 중",
+            "eta": "27년 1분기",
+            "key": "키보드|smurve80 r2"
           },
           {
             "product": "EVO75S",
@@ -1225,14 +1255,52 @@
             "key": "키보드|트랜지션87 불투명 컬러"
           },
           {
-            "product": "Smurve80 R2",
+            "product": "Eave65 알루미늄 상판",
             "category": "키보드",
             "brands": [
-              "Play Keyboard,Swagkeys"
+              "Swagkeys"
             ],
-            "status": "생산 중",
-            "eta": "27년 1분기",
-            "key": "키보드|smurve80 r2"
+            "key": "키보드|eave65 알루미늄 상판"
+          },
+          {
+            "product": "프리즘 팜레스트",
+            "category": "툴",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "툴|프리즘 팜레스트"
+          },
+          {
+            "product": "골든 애플",
+            "category": "스위치",
+            "brands": [
+              "Wingtree"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "스위치|골든 애플"
+          },
+          {
+            "product": "Euler 장패드",
+            "category": "패드류",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월",
+            "key": "패드류|euler 장패드"
+          },
+          {
+            "product": "Snowspire Lake",
+            "category": "키캡",
+            "brands": [
+              "LeleLab"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월",
+            "key": "키캡|snowspire lake"
           },
           {
             "product": "딸기모찌",
@@ -1453,8 +1521,8 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "샘플링",
-            "eta": "27년",
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
             "key": "키캡|doodlecaps 인절미"
           },
           {
@@ -1508,7 +1576,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1518,13 +1586,8 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-09T05:43:12.573Z",
-      "instock": "2026-12-09T05:43:12.655Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-09T05:42:33.067Z",
-    "status": "2026-12-09T05:43:12.442Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-09T07:37:12.915Z",
+  "fallbackSince": {}
 }
