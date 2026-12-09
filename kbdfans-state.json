@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-09T00:43:08.526Z",
+  "updatedAt": "2026-12-09T00:52:49.051Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -13,17 +13,6 @@
       "latestUpdateDate": "2026-12-08",
       "latestUpdateTitle": "Project update",
       "latestUpdateBody": "Group Buy: Dec 8th–Jan 8th , 2026"
-    },
-    {
-      "category": "KEYBOARDS",
-      "product": "GMK CYL Gorp R2",
-      "status": "Group buy",
-      "eta": "Q2 2027",
-      "progress": 60,
-      "summary": "GB Date: Dec 7-14, 2026",
-      "latestUpdateDate": "2026-12-07",
-      "latestUpdateTitle": "Project update",
-      "latestUpdateBody": "GB Date: Dec 7-14, 2026"
     },
     {
       "category": "KEYBOARDS",
@@ -72,9 +61,9 @@
     {
       "category": "KEYBOARDS",
       "product": "Agar Micro",
-      "status": "Quality control",
+      "status": "Shipping complete",
       "eta": "Dec 2026",
-      "progress": 90,
+      "progress": 100,
       "summary": "start fulfilling orders",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Graphite Project Progress",
@@ -116,9 +105,9 @@
     {
       "category": "KEYBOARDS",
       "product": "TOFU TKL x Lucy",
-      "status": "Quality control",
+      "status": "Shipping complete",
       "eta": "Nov 2026",
-      "progress": 90,
+      "progress": 100,
       "summary": "fulfilling orders",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Project Progress",
@@ -138,9 +127,9 @@
     {
       "category": "KEYBOARDS",
       "product": "Chamber TKL",
-      "status": "In production",
+      "status": "Order tally",
       "eta": "Q2 2027",
-      "progress": 80,
+      "progress": 70,
       "summary": "In production",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Project Progress",
@@ -213,15 +202,15 @@
       "latestUpdateBody": "5-30 Preparing design draft"
     },
     {
-      "category": "DESKPADS",
-      "product": "Limousine Cat Deskmat",
-      "status": "In production",
-      "eta": "Jan 2027",
-      "progress": 80,
-      "summary": "in production",
-      "latestUpdateDate": "2026-12-02",
+      "category": "GMK",
+      "product": "GMK CYL Gorp R2",
+      "status": "Group buy",
+      "eta": "Q2 2027",
+      "progress": 60,
+      "summary": "GB Date: Dec 7-14, 2026",
+      "latestUpdateDate": "2026-12-07",
       "latestUpdateTitle": "Project update",
-      "latestUpdateBody": "in production"
+      "latestUpdateBody": "GB Date: Dec 7-14, 2026"
     },
     {
       "category": "GMK",
@@ -620,6 +609,17 @@
       "latestUpdateBody": "Interest check stage"
     },
     {
+      "category": "DESKPADS",
+      "product": "Limousine Cat Deskmat",
+      "status": "In production",
+      "eta": "Jan 2027",
+      "progress": 80,
+      "summary": "in production",
+      "latestUpdateDate": "2026-12-02",
+      "latestUpdateTitle": "Project update",
+      "latestUpdateBody": "in production"
+    },
+    {
       "category": "KEYCAPS",
       "product": "KeyKobo Cross Impact",
       "status": "In production",
@@ -632,19 +632,6 @@
     }
   ],
   "sentChanges": {
-    "1abaf8b473fc4f67889471e9": "2026-12-02T00:51:05.608Z",
-    "796071e5b1e84921206f05c5": "2026-12-02T00:51:05.783Z",
-    "24c3cf9fbb03ecc77ccb4b96": "2026-12-02T00:51:05.924Z",
-    "cc8db377768fd94adfb80819": "2026-12-02T00:51:06.047Z",
-    "a6bde7c6abd2e74a28c7d7d9": "2026-12-02T00:51:06.178Z",
-    "9549213fb8d9d6b42cbd3963": "2026-12-02T00:51:06.314Z",
-    "ea073139b0d59548232405bb": "2026-12-02T00:51:06.543Z",
-    "54b10bb2b635ab02fe2df301": "2026-12-02T00:51:07.123Z",
-    "d243405440debe4826cf9bf6": "2026-12-02T00:51:07.279Z",
-    "e7998219ed20ccee9eb3fac0": "2026-12-02T00:51:07.793Z",
-    "5d368041c9ab434fac657fcf": "2026-12-02T00:51:08.368Z",
-    "3bfaeb8e80ce3e58029721c6": "2026-12-02T00:51:08.615Z",
-    "dabdd487300e07269b7b9aab": "2026-12-02T00:51:09.816Z",
     "9a430ffd703f9cb1fc0b96ed": "2026-12-02T01:11:06.036Z",
     "8979a2a6fc36525a30189461": "2026-12-02T01:11:06.319Z",
     "38279182e925d1b969d1e0fc": "2026-12-02T01:31:06.178Z",
@@ -692,6 +679,11 @@
     "5ff79dccfc662c5be4d873e7": "2026-12-07T01:11:03.664Z",
     "7a1ba7940cf00b5ad54dc582": "2026-12-07T06:31:17.966Z",
     "9ad32c16e1ad38e33472b036": "2026-12-07T12:31:17.482Z",
-    "6f9024daaa92b7de604274ca": "2026-12-08T09:34:04.252Z"
+    "6f9024daaa92b7de604274ca": "2026-12-08T09:34:04.252Z",
+    "a5fb8305737c1aec8ba1334a": "2026-12-09T00:52:48.442Z",
+    "b6784595bbd03f53689dfcb5": "2026-12-09T00:52:48.594Z",
+    "184efcb73bcf98a0cc796a0b": "2026-12-09T00:52:48.734Z",
+    "b1aea5ff2482312bcdb43a32": "2026-12-09T00:52:48.884Z",
+    "3411f5e9d63b16a46a49626b": "2026-12-09T00:52:49.051Z"
   }
 }
