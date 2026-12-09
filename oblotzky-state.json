@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-02T10:20:58.452Z",
+  "updatedAt": "2026-12-09T10:23:29.307Z",
   "rows": [
     {
       "project": "GMK CYL Motif",
@@ -174,8 +174,5 @@
       "status": "In production"
     }
   ],
-  "sentChanges": {
-    "70b67bc404d0b30d796ebbb4": "2026-12-02T10:20:58.210Z",
-    "6374ec210044c13d7b7091a7": "2026-12-02T10:20:58.452Z"
-  }
+  "sentChanges": {}
 }
