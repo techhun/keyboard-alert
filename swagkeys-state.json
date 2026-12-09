@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-09T05:37:20.575Z",
+  "updatedAt": "2026-12-09T05:43:12.671Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-09T05:37:15.156Z",
+    "updatedAt": "2026-12-09T05:43:12.655Z",
     "sources": {
       "reservations": {
         "items": [
@@ -983,7 +983,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": true
+        "fresh": false
       },
       "instock": {
         "items": [
@@ -1508,7 +1508,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": true
+        "fresh": false
       }
     },
     "closingsNotified": {
@@ -1518,8 +1518,13 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {}
+    "fallbackSince": {
+      "reservations": "2026-12-09T05:43:12.573Z",
+      "instock": "2026-12-09T05:43:12.655Z"
+    }
   },
-  "keepoddScheduleSeededAt": "2026-12-09T05:37:15.273Z",
-  "fallbackSince": {}
+  "fallbackSince": {
+    "roadmap": "2026-12-09T05:42:33.067Z",
+    "status": "2026-12-09T05:43:12.442Z"
+  }
 }
