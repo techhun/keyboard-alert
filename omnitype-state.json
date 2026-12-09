@@ -1,11 +1,11 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-09T15:53:01.932Z",
+  "updatedAt": "2026-12-09T17:33:09.539Z",
   "rows": [
     {
       "product": "PBTfans G3",
-      "overview": "These are in transit to us and expected to arrive early-mid December. Order fulfillment will begin upon arrival.",
+      "overview": "Shipment has arrived and preorder fulfillment will take place Monday Dec. 14th.",
       "components": [],
       "sourceUrl": "https://omnitype.com/pages/product-updates"
     },
@@ -75,6 +75,7 @@
   "sentChanges": {
     "4a2e9abfedf91e811c97a83a": "2026-12-07T04:41:20.163Z",
     "b1465917f16d6b3ce98092cb": "2026-12-07T04:41:20.580Z",
-    "1c5e2aec68223282d4d6b7ad": "2026-12-07T04:51:20.981Z"
+    "1c5e2aec68223282d4d6b7ad": "2026-12-07T04:51:20.981Z",
+    "5f4c8c57df0835330fff8c66": "2026-12-09T17:33:09.539Z"
   }
 }
