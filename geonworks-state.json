@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-09T07:30:45.335Z",
+  "updatedAt": "2026-12-09T08:10:41.439Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -10,7 +10,7 @@
       "type": "Keyboard",
       "manufacturer": "BAIONLENJA",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 7",
+      "update": "2026. 12. 9",
       "note": "6u HHKB Hotswap PCB 생산중. 그 외 주문 12일 발송 / Production of the 6u HHKB Hotswap PCB is underway. Other orders will be dispatched on the 12th."
     },
     {
@@ -672,6 +672,7 @@
     "d0e80e527dbac84950303e2d": "2026-12-09T06:00:49.078Z",
     "a8e4adabbc363d16087df45f": "2026-12-09T06:00:49.285Z",
     "ac5b9a34330d1616cee70964": "2026-12-09T07:00:42.873Z",
-    "de77139c3609aa0b2af8ee42": "2026-12-09T07:00:43.142Z"
+    "de77139c3609aa0b2af8ee42": "2026-12-09T07:00:43.142Z",
+    "2537d4afc504b033725981bb": "2026-12-09T08:10:41.439Z"
   }
 }
