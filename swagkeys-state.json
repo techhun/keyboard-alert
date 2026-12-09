@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-08T06:43:12.669Z",
+  "updatedAt": "2026-12-09T05:37:20.575Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-08T06:43:12.656Z",
+    "updatedAt": "2026-12-09T05:37:15.156Z",
     "sources": {
       "reservations": {
         "items": [
@@ -983,7 +983,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -993,7 +993,7 @@
             "brands": [
               "Play Keyboard,Swagkeys"
             ],
-            "status": "판매 예정",
+            "status": "판매중",
             "eta": "26년 11월",
             "key": "키보드|smurve80 투명 빌드 에디션"
           },
@@ -1008,34 +1008,14 @@
             "key": "키보드|nv60 빌드 에디션"
           },
           {
-            "product": "트랜지션 라이트 베어본 킷",
+            "product": "QK60 HE",
             "category": "키보드",
             "brands": [
-              "Swagkeys"
+              "Qwertykeys"
             ],
-            "status": "판매중",
-            "eta": "26년 12월",
-            "key": "키보드|트랜지션 라이트 베어본 킷"
-          },
-          {
-            "product": "Eave65 HE",
-            "category": "키보드",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "판매중",
-            "eta": "26년 11월 말",
-            "key": "키보드|eave65 he"
-          },
-          {
-            "product": "DP104",
-            "category": "키보드",
-            "brands": [
-              "Ticktype"
-            ],
-            "status": "판매중",
-            "eta": "26년 11월",
-            "key": "키보드|dp104#39ff75d5"
+            "status": "배송 중",
+            "eta": "27년 12월",
+            "key": "키보드|qk60 he"
           },
           {
             "product": "DP104",
@@ -1045,7 +1025,7 @@
             ],
             "status": "배송 중",
             "eta": "26년 11월",
-            "key": "키보드|dp104#3cff75d5"
+            "key": "키보드|dp104"
           },
           {
             "product": "EVO80",
@@ -1056,6 +1036,16 @@
             "status": "배송 중",
             "eta": "27년 12월",
             "key": "키보드|evo80#3faf75d5"
+          },
+          {
+            "product": "NAJA68",
+            "category": "키보드",
+            "brands": [
+              "Ticktype"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "키보드|naja68"
           },
           {
             "product": "트랜지션 87",
@@ -1185,16 +1175,6 @@
             "key": "키보드|트랜지션87 ec (무접점)"
           },
           {
-            "product": "QK60 HE",
-            "category": "키보드",
-            "brands": [
-              "Qwertykeys"
-            ],
-            "status": "배송 중",
-            "eta": "27년 12월",
-            "key": "키보드|qk60 he"
-          },
-          {
             "product": "NEO Ergo Cu",
             "category": "키보드",
             "brands": [
@@ -1245,14 +1225,34 @@
             "key": "키보드|트랜지션87 불투명 컬러"
           },
           {
-            "product": "NAJA68",
+            "product": "Smurve80 R2",
             "category": "키보드",
             "brands": [
-              "Ticktype"
+              "Play Keyboard,Swagkeys"
+            ],
+            "status": "생산 중",
+            "eta": "27년 1분기",
+            "key": "키보드|smurve80 r2"
+          },
+          {
+            "product": "딸기모찌",
+            "category": "스위치",
+            "brands": [
+              "Wingtree"
             ],
             "status": "배송 중",
-            "eta": "26년 12월 말",
-            "key": "키보드|naja68"
+            "eta": "26년 12월 중순",
+            "key": "스위치|딸기모찌"
+          },
+          {
+            "product": "Suki",
+            "category": "스위치",
+            "brands": [
+              "Keygeek"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "스위치|suki"
           },
           {
             "product": "아낙수나문",
@@ -1270,7 +1270,7 @@
             "brands": [
               "Wingtree"
             ],
-            "status": "판매 예정",
+            "status": "판매중",
             "eta": "26년 12월",
             "key": "스위치|워터멜론 리니어/택타일"
           },
@@ -1310,7 +1310,7 @@
             "brands": [
               "Wingtree"
             ],
-            "status": "판매 예정",
+            "status": "판매중",
             "eta": "26년 12월",
             "key": "스위치|l orange"
           },
@@ -1323,16 +1323,6 @@
             "status": "배송 중",
             "eta": "26년 12월",
             "key": "키캡|세라키 핑크 크레이즈 각인"
-          },
-          {
-            "product": "Centifolia Rose",
-            "category": "스위치",
-            "brands": [
-              "HMX"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월 초",
-            "key": "스위치|centifolia rose"
           },
           {
             "product": "SW 나이트 스테빌라이저 윤활 버전",
@@ -1406,7 +1396,7 @@
               "HMX"
             ],
             "status": "생산 중",
-            "eta": "생산 지연으로 현지 발송 완료로 확인 시 업데이트 하도록 하겠습니다. 죄송합니다.",
+            "eta": "생산 지연중. 현지 발송 시 업데이트 예정",
             "key": "스위치|레인"
           },
           {
@@ -1416,7 +1406,7 @@
               "HMX"
             ],
             "status": "생산 중",
-            "eta": "26년 4분기",
+            "eta": "27년 2월",
             "key": "스위치|머랭"
           },
           {
@@ -1426,18 +1416,18 @@
               "HMX"
             ],
             "status": "생산 중",
-            "eta": "생산 지연으로 현지 발송 완료로 확인 시 업데이트 하도록 하겠습니다. 죄송합니다.",
+            "eta": "생산 지연중. 현지 발송 시 업데이트 예정",
             "key": "스위치|문라이트 레드 (azalea)"
           },
           {
-            "product": "화이트 피치 반저소음",
+            "product": "화이트피치",
             "category": "스위치",
             "brands": [
               "HMX"
             ],
             "status": "생산 중",
-            "eta": "26년 12월",
-            "key": "스위치|화이트 피치 반저소음"
+            "eta": "26년 12월 말",
+            "key": "스위치|화이트피치"
           },
           {
             "product": "GMK 호환 트레이 (PC)",
@@ -1518,7 +1508,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1528,13 +1518,8 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-08T06:43:12.610Z",
-      "instock": "2026-12-08T06:43:12.656Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-08T06:42:33.276Z",
-    "status": "2026-12-08T06:43:12.493Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-09T05:37:15.273Z",
+  "fallbackSince": {}
 }
