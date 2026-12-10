@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-10T14:33:04.795Z",
+  "updatedAt": "2026-12-10T17:03:19.839Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -251,7 +251,7 @@
     {
       "category": "Keycap",
       "product": "GMK CYL Noire",
-      "status": "In transit to NovelKeys.",
+      "status": "Shipping to customers.",
       "eta": "Q4 2026",
       "url": "https://novelkeys.com/products/gmk-cyl-noire-keycaps"
     },
@@ -342,7 +342,7 @@
     {
       "category": "Deskpad",
       "product": "Noire Deskpad",
-      "status": "In production.",
+      "status": "Shipping to customers.",
       "eta": "Q4 2026",
       "url": "https://novelkeys.com/products/noire-deskpad"
     },
@@ -401,6 +401,8 @@
     "583bf886b81dd24af755c9df": "2026-12-04T03:41:15.379Z",
     "a731ea3d45aac509d5f177c7": "2026-12-04T15:01:21.769Z",
     "a373b34bd86081378019f5fa": "2026-12-10T11:13:37.462Z",
-    "115b8c27e3967cc126fa1a99": "2026-12-10T12:34:03.631Z"
+    "115b8c27e3967cc126fa1a99": "2026-12-10T12:34:03.631Z",
+    "5dd4fc56ac4f67019502e76d": "2026-12-10T17:03:19.572Z",
+    "3d5a5372af13ad6589c38de7": "2026-12-10T17:03:19.839Z"
   }
 }
