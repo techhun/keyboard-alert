@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-08T00:01:11.075Z",
+  "updatedAt": "2026-12-10T04:10:41.089Z",
   "rows": [
     {
       "product": "Vida Doo and Do.25",
@@ -134,11 +134,23 @@
       "fixed": "확정 / Fixed",
       "start": "2026-12-07",
       "end": "2026-12-14"
+    },
+    {
+      "product": "Tiga 2 Keyboard",
+      "manufacturer": "Machina",
+      "region": "KR/GLOBAL",
+      "saleType": "Group Buy",
+      "type": "Keyboard",
+      "status": "For Sale",
+      "fixed": "확정 / Fixed",
+      "start": "2026-12-09",
+      "end": "2026-12-27"
     }
   ],
   "sentChanges": {
     "d28cf3a69e194953f0559787": "2026-12-08T00:01:10.594Z",
     "509d08d4911b2a795a450cdc": "2026-12-08T00:01:10.816Z",
-    "a63a4c08b65110dd16fb642e": "2026-12-08T00:01:11.074Z"
+    "a63a4c08b65110dd16fb642e": "2026-12-08T00:01:11.074Z",
+    "84ad7f739b94912a04ff56d3": "2026-12-10T04:10:41.088Z"
   }
 }

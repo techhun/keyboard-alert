@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T07:00:43.143Z",
+  "updatedAt": "2026-12-10T04:10:41.089Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3860,6 +3860,20 @@
       "eta": "2026-09-30",
       "status": "검수 중 / Inspecting",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "4ca6fc55fb4b897cb9bc7332a6f1dc68",
+      "source": "GEONWORKS",
+      "name": "Tiga 2 Keyboard",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-10T04:10:41.089Z",
+      "categoryHint": "키보드",
+      "maker": "Machina",
+      "saleStart": "2026-12-09",
+      "saleEnd": "2026-12-27",
+      "status": "For Sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/release/release.html",
       "sourceUrlType": "update"
     }
   ]
