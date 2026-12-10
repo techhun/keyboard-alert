@@ -20,7 +20,7 @@ import {
   decideDegradedAlert,
   isActionableAction,
   readMarkerFile,
-  markDelivered,
+  recordDelivery,
   normalizeMarker,
   saveMarkerFile,
   summarizeMarker
@@ -85,7 +85,7 @@ function main() {
   if (command === 'check') {
     // lock을 먼저 잡고 그 안에서 마커를 읽는다. 읽기와 lock 사이에 다른 실행의 mark가
     // 지나가면 오래된 마커로 덮어쓰는 경합이 생긴다(P1-E).
-    const lock = acquireMarkerLock(markerPath, { now });
+    const lock = acquireMarkerLock(markerPath);
     if (!lock.acquired) {
       process.stderr.write(`swagkeys-degraded-alert: hold (${lock.reason}: ${lock.detail || ''})\n`);
       return 1;
@@ -101,32 +101,12 @@ function main() {
         }
         : { runs: [], view: null, lookupError: 'slow-run-not-provided' };
       const healthText = readText(options.health);
-      const healthDigest = options.health && healthText
-        ? createHash('sha256').update(healthText).digest('hex')
-        : '';
-      // --snapshot을 넘겼는데 읽을 수 없으면 판정을 멈춘다(증거 없이 알림/복구를 단정하지 않는다).
-      const snapshotRaw = options.snapshot ? readJson(options.snapshot) : null;
-      const snapshot = !options.snapshot
-        ? null
-        : (snapshotRaw && typeof snapshotRaw === 'object' && !Array.isArray(snapshotRaw)
-          ? {
-            runId: snapshotRaw.runId ?? null,
-            attempt: snapshotRaw.attempt ?? null,
-            healthRef: snapshotRaw.healthRef ?? null,
-            healthCommitAt: snapshotRaw.healthCommitAt ?? null,
-            healthSha256: snapshotRaw.healthSha256 ?? null,
-            collectedAt: snapshotRaw.collectedAt ?? null
-          }
-          : {
-            runId: null,
-            attempt: null,
-            healthRef: null,
-            healthCommitAt: null,
-            healthSha256: null,
-            collectedAt: null
-          });
+      const healthDigest = healthText ? createHash('sha256').update(healthText).digest('hex') : '';
+      let health = null;
+      try { health = JSON.parse(healthText); } catch { /* evidence is unreadable */ }
+      const snapshot = readJson(options.snapshot);
       const decision = decideDegradedAlert({
-        health: readJson(options.health),
+        health,
         slowRun: { ...slowRun, log: readText(options['swag-log']) },
         marker: markerInfo.marker,
         markerStatus: markerInfo.status,
@@ -161,6 +141,7 @@ function main() {
         durationMinutes: decision.durationMinutes,
         fallbackSources: decision.fallbackSources || [],
         undeliveredAlert: Boolean(decision.undeliveredAlert),
+        alertDeliveryUnknown: Boolean(decision.alertDeliveryUnknown),
         attempts: decision.attempts,
         escalateAttempts: decision.escalateAttempts || null,
         intentId: decision.intentId || null,
@@ -188,12 +169,18 @@ function main() {
       process.stderr.write('mark requires --episode <episodeKey>\n');
       return 2;
     }
-    // v2 마커는 카드와 함께 발급한 intent 토큰이 있어야만 완료를 기록한다(누락 시 완료 금지).
+    // 마커는 카드와 함께 발급한 intent 토큰이 있어야만 완료를 기록한다(누락 시 완료 금지).
     if (typeof options.intent !== 'string' || !options.intent.trim()) {
       process.stderr.write('mark requires --intent <intentId> (the token handed out with the pending card)\n');
       return 2;
     }
-    const lock = acquireMarkerLock(markerPath, { now });
+    const outcome = options.outcome ?? 'delivered';
+    if (!['delivered', 'failed', 'unknown'].includes(outcome)
+      || (options.source !== undefined && (kind !== 'escalate' || !['alert', 'recovery'].includes(options.source)))) {
+      process.stderr.write('mark accepts --outcome delivered|failed|unknown and, for escalate, --source alert|recovery\n');
+      return 2;
+    }
+    const lock = acquireMarkerLock(markerPath);
     if (!lock.acquired) {
       process.stderr.write(`swagkeys-degraded-alert: mark hold (${lock.reason}: ${lock.detail || ''})\n`);
       return 1;
@@ -204,7 +191,9 @@ function main() {
         process.stderr.write(`swagkeys-degraded-alert: mark refused; marker file is corrupt (${markerInfo.error})\n`);
         return 1;
       }
-      const result = markDelivered(markerInfo.marker, {
+      const result = recordDelivery(markerInfo.marker, {
+        outcome,
+        escalateSource: options.source,
         episodeKey: options.episode,
         kind,
         intentId: typeof options.intent === 'string' ? options.intent : '',
@@ -237,7 +226,7 @@ function main() {
     return 0;
   }
 
-  process.stderr.write('Usage: swagkeys-degraded-alert.mjs check|mark|status [--health f] [--slow-run f] [--swag-log f] [--snapshot f] [--marker f] [--now iso] [--episode key --kind alert|recover|escalate --intent id]\n');
+  process.stderr.write('Usage: swagkeys-degraded-alert.mjs check|mark|status [--health f] [--slow-run f] [--swag-log f] [--snapshot f] [--marker f] [--now iso] [--episode key --kind alert|recover|escalate --intent id --outcome delivered|failed|unknown --source alert|recovery]\n');
   return 2;
 }
 
