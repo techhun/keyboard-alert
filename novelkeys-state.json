@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-08T17:02:30.468Z",
+  "updatedAt": "2026-12-10T11:13:37.462Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -55,8 +55,8 @@
     {
       "category": "Keyboard",
       "product": "CLASSIC-TKL Mictlan Edition",
-      "status": "Shipping to customers.",
-      "eta": "Q4 2026",
+      "status": "Fulfilled!",
+      "eta": "",
       "url": "https://novelkeys.com/products/classic-tkl-mictlan-edition-keyboard"
     },
     {
@@ -403,6 +403,7 @@
     "862dffb9372959b9225804a8": "2026-12-03T14:31:08.925Z",
     "65019fc7a3b67f11d1817a23": "2026-12-04T03:41:15.083Z",
     "583bf886b81dd24af755c9df": "2026-12-04T03:41:15.379Z",
-    "a731ea3d45aac509d5f177c7": "2026-12-04T15:01:21.769Z"
+    "a731ea3d45aac509d5f177c7": "2026-12-04T15:01:21.769Z",
+    "a373b34bd86081378019f5fa": "2026-12-10T11:13:37.462Z"
   }
 }
