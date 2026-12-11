@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T05:37:26.186Z",
+  "updatedAt": "2026-12-11T06:37:08.385Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3939,6 +3939,23 @@
       "saleEnd": "2027-01-04",
       "status": "공제 중",
       "note": "예약판매 2026-12-08 ~ 2027-01-04",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "d6d5be9c1ed804ef9772fbb5638891d4",
+      "source": "SWAGKEYS",
+      "name": "GMK Liminal",
+      "eventType": "sale_end_changed",
+      "before": "2026-12-15",
+      "after": "2026-12-22",
+      "occurredAt": "2026-12-11T06:37:08.385Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-11-16",
+      "saleEnd": "2026-12-22",
+      "status": "공제 중",
+      "note": "예약판매 2026-11-16 ~ 2026-12-22",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
     }
