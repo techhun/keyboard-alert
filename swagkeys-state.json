@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-10T07:43:15.466Z",
+  "updatedAt": "2026-12-11T05:37:27.088Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-10T07:43:15.455Z",
+    "updatedAt": "2026-12-11T05:37:26.090Z",
     "sources": {
       "reservations": {
         "items": [
@@ -672,6 +672,8 @@
               "MM Studio"
             ],
             "status": "공제 중",
+            "saleStart": "2026-12-08",
+            "saleEnd": "2027-01-04",
             "eta": "27년 12월 초 공제 시작",
             "key": "키보드|class60 v2"
           },
@@ -993,7 +995,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1215,6 +1217,14 @@
             "key": "키보드|트랜지션87 ec (무접점)"
           },
           {
+            "product": "Eave65 알루미늄 상판",
+            "category": "키보드",
+            "brands": [
+              "Swagkeys"
+            ],
+            "key": "키보드|eave65 알루미늄 상판"
+          },
+          {
             "product": "NEO Ergo Cu",
             "category": "키보드",
             "brands": [
@@ -1265,12 +1275,14 @@
             "key": "키보드|트랜지션87 불투명 컬러"
           },
           {
-            "product": "Eave65 알루미늄 상판",
+            "product": "Gradient",
             "category": "키보드",
             "brands": [
-              "Swagkeys"
+              "JJW"
             ],
-            "key": "키보드|eave65 알루미늄 상판"
+            "status": "생산 중",
+            "eta": "27년 1분기",
+            "key": "키보드|gradient"
           },
           {
             "product": "프리즘 팜레스트",
@@ -1586,7 +1598,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1596,13 +1608,8 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-10T07:43:15.403Z",
-      "instock": "2026-12-10T07:43:15.455Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-10T07:42:36.039Z",
-    "status": "2026-12-10T07:43:15.239Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-11T05:37:26.186Z",
+  "fallbackSince": {}
 }

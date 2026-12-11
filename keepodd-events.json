@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T03:20:32.404Z",
+  "updatedAt": "2026-12-11T05:37:26.186Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3906,6 +3906,40 @@
       "eta": "2027-03-31",
       "status": "제작 중 / In progress",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "5ce6b42ea60a93eed21f770a6a637f37",
+      "source": "SWAGKEYS",
+      "name": "Class60 V2",
+      "eventType": "sale_end_changed",
+      "before": "미정",
+      "after": "2027-01-04",
+      "occurredAt": "2026-12-11T05:37:26.186Z",
+      "categoryHint": "키보드",
+      "maker": "MM Studio",
+      "saleStart": "2026-12-08",
+      "saleEnd": "2027-01-04",
+      "status": "공제 중",
+      "note": "예약판매 2026-12-08 ~ 2027-01-04",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "ea8e4e851447e3840b5277d0db8a5a21",
+      "source": "SWAGKEYS",
+      "name": "Class60 V2",
+      "eventType": "sale_start_changed",
+      "before": "미정",
+      "after": "2026-12-08",
+      "occurredAt": "2026-12-11T05:37:26.186Z",
+      "categoryHint": "키보드",
+      "maker": "MM Studio",
+      "saleStart": "2026-12-08",
+      "saleEnd": "2027-01-04",
+      "status": "공제 중",
+      "note": "예약판매 2026-12-08 ~ 2027-01-04",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
     }
   ]
