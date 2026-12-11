@@ -1,4 +1,7 @@
 import { appendFile, readFile } from "node:fs/promises";
+import { geonDeadlineCoverage, coverageDiscordPayload } from "./gb-deadline-coverage.mjs";
+import { probeGeonDeadlineDetails } from "./gb-deadline-detail.mjs";
+import { fetchProductCatalog, findExactProductUrl } from "./lib/keepodd-events.mjs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { dueGbReminders, discordGbReminder, reservedState, sentState, validateReminderState, shouldSkipEarlyScheduledGbReminder } from "./gb-deadline-core.mjs";
@@ -83,7 +86,7 @@ function discordWebhookUrl(value, source) {
 }
 
 async function sendDiscordReminder(url, reminder) {
-  const body = JSON.stringify(discordGbReminder(reminder));
+  const body = JSON.stringify(reminder.coverageKind ? coverageDiscordPayload(reminder) : discordGbReminder(reminder));
   for (let attempt = 0; attempt < 3; attempt++) {
     const response = await fetch(url, {
       method: "POST",
@@ -171,10 +174,45 @@ export async function runGbDeadlineCheck(now = new Date()) {
   await writeStepSummary({ degradedSources, skippedSources, sourceCounts });
   if (due.length > 50) throw new Error("More than 50 GB reminders due; investigate before sending to prevent floods");
 
+  // Compare the independent GB status schedule with the confirmed release dates.
+  // Advisory notices use the existing reserve-before-send ledger, but separate keys.
+  // Failure or unexpectedly many gaps must not suppress existing confirmed reminders.
+  if (process.env.GEON_GB_STATE_PATH) {
+    let coverage;
+    try {
+      const gb = await readVerifiedSchedule(process.env.GEON_GB_STATE_PATH, "GEONWORKS GB");
+      coverage = geonDeadlineCoverage(gb, geonRelease, now);
+    } catch (error) {
+      coverage = { available: false, reason: error instanceof Error ? error.message : "GB coverage read failed", gaps: [], notices: [] };
+    }
+    const accepted = coverage.available && coverage.notices.length <= 20 && due.length + coverage.notices.length <= 50;
+    const reason = !coverage.available ? coverage.reason : !accepted ? "coverage flood guard; existing confirmed reminders preserved" : null;
+    if (reason) annotate("warning", `GEONWORKS deadline coverage: ${reason}`);
+    if (accepted) due.push(...coverage.notices);
+    // Opt-in, read-only trial. Never use unreviewed HTML dates for a live alert.
+    // The scheduled production workflow does not set this flag.
+    if (dryRun && process.env.GEON_DETAIL_PROBE === "true" && coverage.available && coverage.gaps.length) {
+      try {
+        const detailEvidence = await probeGeonDeadlineDetails(coverage.gaps, { fetchProductCatalog, findExactProductUrl, now });
+        console.log(`GEON_DEADLINE_DETAIL_SHADOW=${JSON.stringify(detailEvidence)}`);
+      } catch {
+        annotate("warning", "GEONWORKS deadline detail shadow probe unavailable; existing reminder calculation unchanged");
+      }
+    }
+
+    console.log(`GEONWORKS deadline coverage: gaps=${coverage.gaps.length}, advisory=${accepted ? coverage.notices.length : 0}`);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      try {
+        await appendFile(process.env.GITHUB_STEP_SUMMARY, `\n### GEONWORKS deadline coverage\n- Gaps: ${coverage.gaps.length}\n- Advisory candidates: ${accepted ? coverage.notices.length : 0}\n${reason ? `- Warning: ${String(reason).replace(/[\r\n]+/g, " ")}\n` : ""}`);
+      } catch { console.warn("GB coverage summary unavailable"); }
+    }
+  }
+
+
   if (dryRun) {
     for (const item of due) {
-      const label = item.offset === 0 ? "today" : `D-${item.offset}`;
-      console.log(`DRY RUN ${item.source} ${label}: ${item.name} (ends ${item.endDay})`);
+      const label = item.coverageKind === "gap" ? "deadline coverage gap" : `${item.coverageKind === "global" ? "global advisory " : ""}${item.offset === 0 ? "today" : `D-${item.offset}`}`;
+      console.log(`DRY RUN ${item.source} ${label}: ${item.name} (${item.endDay ?? "local deadline unconfirmed"})`);
     }
     console.log(`DRY RUN: ${due.length} eligible GB reminders; no Discord messages or state changes.`);
     return { dryRun: true, due: due.length, sent: 0, degraded: degradedSources.map((item) => item.source), skippedSources: skippedSources.map((item) => item.source) };

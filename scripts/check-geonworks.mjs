@@ -234,6 +234,7 @@ function addedEmbed(row) {
     ...baseEmbed(`🆕 신규 GB · ${row.product}`),
     fields: [
       ['GB 시작일', row.gbStart],
+      ...(/판매 중|GB on sale/i.test(row.status ?? '') ? [['마감 확인', 'GB Schedule에는 종료일이 제공되지 않습니다. 국내 Release Schedule·상품 상세의 마감 일정을 확인해 주세요.']] : []),
       ['예상 발송일', row.eta],
       ['분류', row.type],
       ['제조사', row.manufacturer],

@@ -52,6 +52,10 @@ jobs:
           set -euo pipefail
           git fetch --no-tags origin +refs/heads/watcher-state:refs/remotes/origin/watcher-state
           git show origin/watcher-state:geonworks-release-state.json > "$RUNNER_TEMP/geonworks-release-state.json"
+          if ! git show origin/watcher-state:geonworks-state.json > "$RUNNER_TEMP/geonworks-state.json"; then
+            rm -f "$RUNNER_TEMP/geonworks-state.json"
+            echo "::warning::GEONWORKS GB snapshot unavailable for deadline coverage"
+          fi
           git show origin/watcher-state:swagkeys-state.json > "$RUNNER_TEMP/swagkeys-state.json"
           node -e "const fs=require('node:fs'); for(const name of ['geonworks-release-state.json','swagkeys-state.json']) { const x=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/'+name,'utf8')); if(x.version!==1||!x.initialized||!x.updatedAt)process.exit(1); console.log(name, 'updatedAt',x.updatedAt); }"
 
@@ -61,6 +65,7 @@ jobs:
           SWAGKEYS_DISCORD_WEBHOOK_URL: ${{ secrets.SWAGKEYS_DISCORD_WEBHOOK_URL }}
           SWG_DISCORD_WEBHOOK_URL: ${{ secrets.SWG_DISCORD_WEBHOOK_URL }}
           GEON_RELEASE_STATE_PATH: ${{ runner.temp }}/geonworks-release-state.json
+          GEON_GB_STATE_PATH: ${{ runner.temp }}/geonworks-state.json
           SWAGKEYS_STATE_PATH: ${{ runner.temp }}/swagkeys-state.json
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
