@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-03T17:52:35.860Z",
+  "updatedAt": "2026-12-11T17:42:37.002Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -3635,6 +3635,12 @@
     },
     {
       "category": "Deskmat",
+      "product": "Rainy Day R3 Deskmats",
+      "notes": "Estimated shipping Q1 2027.",
+      "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-deskmat-updates-4855887"
+    },
+    {
+      "category": "Deskmat",
       "product": "Ramen Deskmats",
       "notes": "Shipping complete.",
       "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-deskmat-updates-4855887"
@@ -3844,5 +3850,7 @@
       "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-accessories-updates-4856503"
     }
   ],
-  "sentChanges": {}
+  "sentChanges": {
+    "111541dc1d7842f7e2fd999a": "2026-12-11T17:42:37.001Z"
+  }
 }
