@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T07:37:23.213Z",
+  "updatedAt": "2026-12-11T03:20:32.404Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3892,6 +3892,21 @@
       "note": "예약판매 2026-05-18 ~ 2026-06-01",
       "sourceUrl": "https://swagkeys.com/products/group-buy-swg-skeletoon-사본",
       "sourceUrlType": "product"
+    },
+    {
+      "id": "28785072d28abfb58bc1c0146d8a12a3",
+      "source": "GEONWORKS",
+      "name": "NUXROS +84 WRIST REST",
+      "eventType": "status_changed",
+      "before": "판매 중 / GB on sale",
+      "after": "제작 중 / In progress",
+      "occurredAt": "2026-12-11T03:20:32.404Z",
+      "maker": "Nuxroskb",
+      "saleStart": "2026-11-30",
+      "eta": "2027-03-31",
+      "status": "제작 중 / In progress",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
     }
   ]
 }

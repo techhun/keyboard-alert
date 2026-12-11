@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-09T08:10:41.439Z",
+  "updatedAt": "2026-12-11T03:20:32.404Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -124,16 +124,6 @@
       "note": "—"
     },
     {
-      "product": "NUXROS +84 WRIST REST",
-      "gbStart": "2026. 11. 30",
-      "eta": "2027. 3. 31",
-      "type": "ETC",
-      "manufacturer": "Nuxroskb",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 1",
-      "note": "—"
-    },
-    {
       "product": "GMK CYL Denim R2",
       "gbStart": "2026. 12. 1",
       "eta": "2027. 6. 30",
@@ -150,7 +140,7 @@
       "type": "Keyboard",
       "manufacturer": "SENSY",
       "status": "판매 중 / GB on sale",
-      "update": "2026.12.07",
+      "update": "2026. 12. 7",
       "note": "—"
     },
     {
@@ -160,7 +150,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 7",
+      "update": "2026.12.07",
       "note": "—"
     },
     {
@@ -230,7 +220,7 @@
       "type": "Keyboard",
       "manufacturer": "Artifact Inderstry",
       "status": "제작 중 / In progress",
-      "update": "2026.12.01",
+      "update": "2026. 12. 1",
       "note": "노벨키에서 지온웍스 발송 준비 중 / Geonworks is being prepared for dispatch at Nobelkey"
     },
     {
@@ -250,7 +240,7 @@
       "type": "Keycap",
       "manufacturer": "Keyreative",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
+      "update": "2026.12.01",
       "note": "생산 완료. 공장에서 캐논키로 이동 중 / Production complete. Currently en route from the factory to Canonkey."
     },
     {
@@ -450,7 +440,7 @@
       "type": "Keyboard",
       "manufacturer": "KBDfans",
       "status": "제작 중 / In progress",
-      "update": "2026.09.15",
+      "update": "2026. 9. 15",
       "note": "—"
     },
     {
@@ -460,7 +450,7 @@
       "type": "Keyboard",
       "manufacturer": "SENSY",
       "status": "제작 중 / In progress",
-      "update": "2026. 9. 21",
+      "update": "2026.09.21",
       "note": "—"
     },
     {
@@ -580,7 +570,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.03",
+      "update": "2026. 11. 3",
       "note": "—"
     },
     {
@@ -600,7 +590,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 4",
+      "update": "2026.11.04",
       "note": "—"
     },
     {
@@ -652,6 +642,16 @@
       "status": "제작 중 / In progress",
       "update": "2026. 12. 7",
       "note": "—"
+    },
+    {
+      "product": "NUXROS +84 WRIST REST",
+      "gbStart": "2026. 11. 30",
+      "eta": "2027. 3. 31",
+      "type": "ETC",
+      "manufacturer": "Nuxroskb",
+      "status": "제작 중 / In progress",
+      "update": "2026. 12. 11",
+      "note": "—"
     }
   ],
   "sentChanges": {
@@ -673,6 +673,7 @@
     "a8e4adabbc363d16087df45f": "2026-12-09T06:00:49.285Z",
     "ac5b9a34330d1616cee70964": "2026-12-09T07:00:42.873Z",
     "de77139c3609aa0b2af8ee42": "2026-12-09T07:00:43.142Z",
-    "2537d4afc504b033725981bb": "2026-12-09T08:10:41.439Z"
+    "2537d4afc504b033725981bb": "2026-12-09T08:10:41.439Z",
+    "abe7dfce65e2cddf9f8441a9": "2026-12-11T03:20:32.403Z"
   }
 }
