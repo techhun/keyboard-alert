@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-11T04:12:33.342Z",
+  "updatedAt": "2026-12-11T04:22:54.391Z",
   "sources": {
     "geonworks-gb": {
       "status": "ok",
@@ -13,10 +13,7 @@
     },
     "prototypist": {
       "status": "ok",
-      "changedAt": "2026-10-06T13:41:41.420Z",
-      "consecutiveFailures": 1,
-      "lastFailureRunId": "48711205720",
-      "lastFailureAt": "2026-12-11T04:11:40.869Z"
+      "changedAt": "2026-10-06T13:41:41.420Z"
     },
     "swagkeys": {
       "status": "ok",
@@ -29,9 +26,9 @@
         "reservations",
         "instock"
       ],
-      "consecutiveFailures": 313,
-      "lastFailureRunId": "48711205720",
-      "lastFailureAt": "2026-12-11T04:12:33.342Z"
+      "consecutiveFailures": 314,
+      "lastFailureRunId": "48712462788",
+      "lastFailureAt": "2026-12-11T04:22:54.390Z"
     },
     "oblotzky": {
       "status": "ok",
