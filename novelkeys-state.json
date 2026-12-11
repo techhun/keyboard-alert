@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-11T03:42:55.585Z",
+  "updatedAt": "2026-12-11T11:03:44.880Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -174,7 +174,7 @@
     {
       "category": "Keycap",
       "product": "GMK MTNU Dasher",
-      "status": "Open for orders",
+      "status": "Order placed.",
       "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/gmk-mtnu-dasher-keycaps"
     },
@@ -401,6 +401,7 @@
     "a373b34bd86081378019f5fa": "2026-12-10T11:13:37.462Z",
     "115b8c27e3967cc126fa1a99": "2026-12-10T12:34:03.631Z",
     "5dd4fc56ac4f67019502e76d": "2026-12-10T17:03:19.572Z",
-    "3d5a5372af13ad6589c38de7": "2026-12-10T17:03:19.839Z"
+    "3d5a5372af13ad6589c38de7": "2026-12-10T17:03:19.839Z",
+    "3dab39f409048a0f438e72bf": "2026-12-11T11:03:44.880Z"
   }
 }
