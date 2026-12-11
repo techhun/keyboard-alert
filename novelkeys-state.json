@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-11T11:03:44.880Z",
+  "updatedAt": "2026-12-11T15:03:05.842Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -362,6 +362,13 @@
     },
     {
       "category": "Misc.",
+      "product": "Keycult Wrist Rests R2",
+      "status": "Open for orders",
+      "eta": "Late Q2 2027",
+      "url": "https://novelkeys.com/products/keycult-wrist-rests-r2"
+    },
+    {
+      "category": "Misc.",
       "product": "NK-M1",
       "status": "In production.",
       "eta": "Q4 2026",
@@ -397,11 +404,11 @@
     }
   ],
   "sentChanges": {
-    "a731ea3d45aac509d5f177c7": "2026-12-04T15:01:21.769Z",
     "a373b34bd86081378019f5fa": "2026-12-10T11:13:37.462Z",
     "115b8c27e3967cc126fa1a99": "2026-12-10T12:34:03.631Z",
     "5dd4fc56ac4f67019502e76d": "2026-12-10T17:03:19.572Z",
     "3d5a5372af13ad6589c38de7": "2026-12-10T17:03:19.839Z",
-    "3dab39f409048a0f438e72bf": "2026-12-11T11:03:44.880Z"
+    "3dab39f409048a0f438e72bf": "2026-12-11T11:03:44.880Z",
+    "53a89092b8b09844c1b58452": "2026-12-11T15:03:05.841Z"
   }
 }
