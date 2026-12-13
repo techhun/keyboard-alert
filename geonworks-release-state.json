@@ -1,29 +1,18 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-10T04:10:41.089Z",
+  "updatedAt": "2026-12-13T23:40:39.311Z",
   "rows": [
     {
-      "product": "Vida Doo and Do.25",
-      "manufacturer": "KEZEWA",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keyboard",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-17",
-      "end": "2026-12-13"
-    },
-    {
-      "product": "DCS NIGHTS",
-      "manufacturer": "Signature Plastics",
+      "product": "GMK CYL Gorp R2",
+      "manufacturer": "GMK",
       "region": "KR/GLOBAL",
       "saleType": "Group Buy",
       "type": "Keycaps",
       "status": "For Sale",
       "fixed": "확정 / Fixed",
-      "start": "2026-11-18",
-      "end": "2026-12-18"
+      "start": "2026-12-07",
+      "end": "2026-12-14"
     },
     {
       "product": "GMK CYL Neon Vice",
@@ -37,17 +26,6 @@
       "end": "2026-12-15"
     },
     {
-      "product": "GMK CYL 3077",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-24",
-      "end": "2026-12-20"
-    },
-    {
       "product": "CAT 60",
       "manufacturer": "KBDfans",
       "region": "KR/GLOBAL",
@@ -59,48 +37,15 @@
       "end": "2026-12-17"
     },
     {
-      "product": "GMK CYL Ghostship",
-      "manufacturer": "GMK",
+      "product": "DCS NIGHTS",
+      "manufacturer": "Signature Plastics",
       "region": "KR/GLOBAL",
       "saleType": "Group Buy",
       "type": "Keycaps",
       "status": "For Sale",
       "fixed": "확정 / Fixed",
-      "start": "2026-11-25",
-      "end": "2026-12-20"
-    },
-    {
-      "product": "GMK CYL Pilot",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-27",
-      "end": "2026-12-19"
-    },
-    {
-      "product": "GMK CYL Skidolcha R2",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-27",
-      "end": "2026-12-11"
-    },
-    {
-      "product": "GMK CYL Draco",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-27",
-      "end": "2026-12-27"
+      "start": "2026-11-18",
+      "end": "2026-12-18"
     },
     {
       "product": "Glare 60 FE",
@@ -125,15 +70,48 @@
       "end": "2026-12-18"
     },
     {
-      "product": "GMK CYL Gorp R2",
+      "product": "GMK CYL Pilot",
       "manufacturer": "GMK",
       "region": "KR/GLOBAL",
       "saleType": "Group Buy",
       "type": "Keycaps",
       "status": "For Sale",
       "fixed": "확정 / Fixed",
-      "start": "2026-12-07",
-      "end": "2026-12-14"
+      "start": "2026-11-27",
+      "end": "2026-12-19"
+    },
+    {
+      "product": "GMK CYL 3077",
+      "manufacturer": "GMK",
+      "region": "KR/GLOBAL",
+      "saleType": "Group Buy",
+      "type": "Keycaps",
+      "status": "For Sale",
+      "fixed": "확정 / Fixed",
+      "start": "2026-11-24",
+      "end": "2026-12-20"
+    },
+    {
+      "product": "GMK CYL Ghostship",
+      "manufacturer": "GMK",
+      "region": "KR/GLOBAL",
+      "saleType": "Group Buy",
+      "type": "Keycaps",
+      "status": "For Sale",
+      "fixed": "확정 / Fixed",
+      "start": "2026-11-25",
+      "end": "2026-12-20"
+    },
+    {
+      "product": "GMK CYL Draco",
+      "manufacturer": "GMK",
+      "region": "KR/GLOBAL",
+      "saleType": "Group Buy",
+      "type": "Keycaps",
+      "status": "For Sale",
+      "fixed": "확정 / Fixed",
+      "start": "2026-11-27",
+      "end": "2026-12-27"
     },
     {
       "product": "Tiga 2 Keyboard",
@@ -151,6 +129,8 @@
     "d28cf3a69e194953f0559787": "2026-12-08T00:01:10.594Z",
     "509d08d4911b2a795a450cdc": "2026-12-08T00:01:10.816Z",
     "a63a4c08b65110dd16fb642e": "2026-12-08T00:01:11.074Z",
-    "84ad7f739b94912a04ff56d3": "2026-12-10T04:10:41.088Z"
+    "84ad7f739b94912a04ff56d3": "2026-12-10T04:10:41.088Z",
+    "72d72bec68dd99bc9b3b2c7a": "2026-12-13T23:40:39.076Z",
+    "501aace31f7e97c226306a39": "2026-12-13T23:40:39.310Z"
   }
 }
