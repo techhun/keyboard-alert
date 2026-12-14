@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-14T04:42:51.294Z",
+  "updatedAt": "2026-12-14T04:53:08.173Z",
   "rows": [
     {
       "product": "PBTfans G3",
@@ -73,7 +73,6 @@
     }
   ],
   "sentChanges": {
-    "1c5e2aec68223282d4d6b7ad": "2026-12-07T04:51:20.981Z",
     "5f4c8c57df0835330fff8c66": "2026-12-09T17:33:09.539Z",
     "e1b9ea4d6b934c2aef24d60c": "2026-12-09T19:04:16.976Z"
   }
