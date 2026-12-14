@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-14T01:40:31.264Z",
+  "updatedAt": "2026-12-14T02:10:35.539Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -30,8 +30,8 @@
       "type": "Keyboard",
       "manufacturer": "MACHINA",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 9",
-      "note": "—"
+      "update": "2026. 12. 14",
+      "note": "일부 발송. 8K PCB 생산 대기 중. / Partial dispatch. Awaiting production of 8K PCBs."
     },
     {
       "product": "Atelier Magnus Slate Zero",
@@ -678,6 +678,7 @@
     "3c809fc106d2b358e18c475c": "2026-12-14T00:20:34.899Z",
     "b0d5e3e4a4cad4442bdbdde6": "2026-12-14T00:20:35.156Z",
     "cab313f17339a080ffd8bc50": "2026-12-14T00:20:35.479Z",
-    "d4c30c41a9f99466ed45b66d": "2026-12-14T01:40:31.264Z"
+    "d4c30c41a9f99466ed45b66d": "2026-12-14T01:40:31.264Z",
+    "04fb71ad83435e8673394b18": "2026-12-14T02:10:35.539Z"
   }
 }
