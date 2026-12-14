@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-08T19:33:16.572Z",
+  "updatedAt": "2026-12-14T20:41:04.957Z",
   "rows": [
     {
       "id": 385,
@@ -610,7 +610,7 @@
       "status": "manufacturing",
       "startDate": "2025-10-31",
       "endDate": "2025-12-03",
-      "eta": "Q2 2026",
+      "eta": "Q1 2027",
       "latestUpdateId": 1955,
       "latestUpdateDate": "2026-11-13",
       "latestUpdateDescription": "Case production for the Minimi40 is currently underway! Once production is complete packing will begin, and as soon as we have an ETA we will share it."
@@ -3455,6 +3455,7 @@
     "776a32749772ef6a69fae012": "2026-12-08T19:33:15.675Z",
     "8d33acc2ff9144f8875de7ec": "2026-12-08T19:33:16.147Z",
     "776a9acaf33ea74b3811d73a": "2026-12-08T19:33:16.397Z",
-    "cd373340c0a5ae2d7fe70303": "2026-12-08T19:33:16.571Z"
+    "cd373340c0a5ae2d7fe70303": "2026-12-08T19:33:16.571Z",
+    "e2e329cecffef258e97b0e4a": "2026-12-14T20:41:04.956Z"
   }
 }
