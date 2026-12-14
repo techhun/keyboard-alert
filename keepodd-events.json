@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T02:10:35.539Z",
+  "updatedAt": "2026-12-14T06:50:32.132Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4005,6 +4005,20 @@
       "status": "검수 중 / Inspecting",
       "note": "일부 발송. 8K PCB 생산 대기 중. / Partial dispatch. Awaiting production of 8K PCBs.",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "8638dfe540b1378ae1f44b5e7c6055c4",
+      "source": "GEONWORKS",
+      "name": "Keycult Wrist Rests R2",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-14T06:50:32.132Z",
+      "categoryHint": "키보드",
+      "maker": "Novelkeys",
+      "saleStart": "2026-12-14",
+      "saleEnd": "2027-01-01",
+      "status": "For Sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/release/release.html",
       "sourceUrlType": "update"
     }
   ]
