@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T06:37:08.385Z",
+  "updatedAt": "2026-12-14T00:20:35.479Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -3957,6 +3957,38 @@
       "status": "공제 중",
       "note": "예약판매 2026-11-16 ~ 2026-12-22",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "9499dcd17aa36ed7c6621b8f7d46e4e4",
+      "source": "GEONWORKS",
+      "name": "GMK CYL Skidolcha R2",
+      "eventType": "status_changed",
+      "before": "판매 중 / GB on sale",
+      "after": "제작 중 / In progress",
+      "occurredAt": "2026-12-14T00:20:35.479Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-11-27",
+      "eta": "2027-06-30",
+      "status": "제작 중 / In progress",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "f018ffed20ddef1475677f17f6ca2992",
+      "source": "GEONWORKS",
+      "name": "Vida Doo and Do.25 Keyboard Kit",
+      "eventType": "status_changed",
+      "before": "판매 중 / GB on sale",
+      "after": "제작 중 / In progress",
+      "occurredAt": "2026-12-14T00:20:35.479Z",
+      "categoryHint": "키보드",
+      "maker": "Vida",
+      "saleStart": "2025-11-17",
+      "eta": "2027-03-31",
+      "status": "제작 중 / In progress",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
   ]

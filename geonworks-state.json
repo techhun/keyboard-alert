@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-11T03:20:32.404Z",
+  "updatedAt": "2026-12-14T00:20:35.479Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -54,16 +54,6 @@
       "note": "슬리브 통관중 /Sleeves are currently being cleared through customs"
     },
     {
-      "product": "Vida Doo and Do.25 Keyboard Kit",
-      "gbStart": "2025. 11. 17",
-      "eta": "2027. 3. 31",
-      "type": "Keyboard",
-      "manufacturer": "Vida",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 9",
-      "note": "—"
-    },
-    {
       "product": "DCS NIGHTS",
       "gbStart": "2026. 11. 18",
       "eta": "2027. 6. 30",
@@ -104,23 +94,13 @@
       "note": "—"
     },
     {
-      "product": "GMK CYL Skidolcha R2",
-      "gbStart": "2026. 11. 27",
-      "eta": "2027. 6. 30",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 11. 27",
-      "note": "—"
-    },
-    {
       "product": "GMK CYL Draco",
       "gbStart": "2026. 11. 27",
       "eta": "2027. 6. 30",
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "판매 중 / GB on sale",
-      "update": "2026. 11. 27",
+      "update": "2026. 12. 14",
       "note": "—"
     },
     {
@@ -150,7 +130,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "판매 중 / GB on sale",
-      "update": "2026.12.07",
+      "update": "2026. 12. 7",
       "note": "—"
     },
     {
@@ -170,7 +150,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026. 12. 1",
+      "update": "2026.12.01",
       "note": "—"
     },
     {
@@ -204,6 +184,16 @@
       "note": "PVD 코팅 제외 유닛 : 9월 21일 발송 PVD 코팅 제품 (Stainless Steel Black) : 전량 재생산 진행 (현지 생산 기준 약 30~45일 지연) /Units without PVD coating: Shipping on September 21. PVD-coated products (Stainless Steel Black): All units are being remanufactured (approximately 30–45 days delay based on local production schedules)."
     },
     {
+      "product": "Vida Doo and Do.25 Keyboard Kit",
+      "gbStart": "2025. 11. 17",
+      "eta": "2027. 3. 31",
+      "type": "Keyboard",
+      "manufacturer": "Vida",
+      "status": "제작 중 / In progress",
+      "update": "2026. 12. 14",
+      "note": "—"
+    },
+    {
       "product": "Keycult No. 2 TKL",
       "gbStart": "2025. 12. 19",
       "eta": "2026. 12. 31",
@@ -230,7 +220,7 @@
       "type": "Keyboard",
       "manufacturer": "Omnitype",
       "status": "제작 중 / In progress",
-      "update": "2026.11.26",
+      "update": "2026. 11. 26",
       "note": "CASE 가공완료, 후처리 진행 중. PCB 양산 전 테스트 중 / CASE machining complete; post-processing in progress. Testing prior to PCB mass production."
     },
     {
@@ -250,7 +240,7 @@
       "type": "Keyboard",
       "manufacturer": "KTECHS",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
+      "update": "2026.12.01",
       "note": "보강판 생산 오류로 27년 1분기 발송 예정 / Scheduled for dispatch in the first quarter of 27 due to a production error with the plates"
     },
     {
@@ -450,7 +440,7 @@
       "type": "Keyboard",
       "manufacturer": "SENSY",
       "status": "제작 중 / In progress",
-      "update": "2026.09.21",
+      "update": "2026. 9. 21",
       "note": "—"
     },
     {
@@ -460,7 +450,7 @@
       "type": "Desk mat",
       "manufacturer": "GEONWORKS",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 2",
+      "update": "2026.12.02",
       "note": "배대지 도착 / Arrival at the distribution centre"
     },
     {
@@ -580,7 +570,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.03",
+      "update": "2026. 11. 3",
       "note": "—"
     },
     {
@@ -600,7 +590,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 10. 29",
+      "update": "2026.10.29",
       "note": "—"
     },
     {
@@ -644,6 +634,16 @@
       "note": "—"
     },
     {
+      "product": "GMK CYL Skidolcha R2",
+      "gbStart": "2026. 11. 27",
+      "eta": "2027. 6. 30",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "제작 중 / In progress",
+      "update": "2026. 12. 14",
+      "note": "—"
+    },
+    {
       "product": "NUXROS +84 WRIST REST",
       "gbStart": "2026. 11. 30",
       "eta": "2027. 3. 31",
@@ -674,6 +674,9 @@
     "ac5b9a34330d1616cee70964": "2026-12-09T07:00:42.873Z",
     "de77139c3609aa0b2af8ee42": "2026-12-09T07:00:43.142Z",
     "2537d4afc504b033725981bb": "2026-12-09T08:10:41.439Z",
-    "abe7dfce65e2cddf9f8441a9": "2026-12-11T03:20:32.403Z"
+    "abe7dfce65e2cddf9f8441a9": "2026-12-11T03:20:32.403Z",
+    "3c809fc106d2b358e18c475c": "2026-12-14T00:20:34.899Z",
+    "b0d5e3e4a4cad4442bdbdde6": "2026-12-14T00:20:35.156Z",
+    "cab313f17339a080ffd8bc50": "2026-12-14T00:20:35.479Z"
   }
 }
