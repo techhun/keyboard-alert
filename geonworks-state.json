@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-14T06:10:43.737Z",
+  "updatedAt": "2026-12-14T07:10:32.874Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -340,8 +340,8 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 7",
-      "note": "금속 아티산 12월 3주 제조사에서 지온웍스로 발송 예정. / Metal Artisan: Scheduled for dispatch from the manufacturer to Geonworks in the third week of December."
+      "update": "2026. 12. 14",
+      "note": "금속 아티산 제조사에서 지온웍스 배대지로 출발 / Dispatched from the metal artisan manufacturer to the Geonworks distribution centre"
     },
     {
       "product": "Tofu TKL R2",
@@ -680,6 +680,7 @@
     "cab313f17339a080ffd8bc50": "2026-12-14T00:20:35.479Z",
     "d4c30c41a9f99466ed45b66d": "2026-12-14T01:40:31.264Z",
     "04fb71ad83435e8673394b18": "2026-12-14T02:10:35.539Z",
-    "f816f92294a6d7f9d13eee40": "2026-12-14T06:10:43.737Z"
+    "f816f92294a6d7f9d13eee40": "2026-12-14T06:10:43.737Z",
+    "319482f2d8a87ac831dd8f5e": "2026-12-14T07:10:32.873Z"
   }
 }

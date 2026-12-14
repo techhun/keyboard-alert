@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T06:50:32.132Z",
+  "updatedAt": "2026-12-14T07:10:32.874Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4019,6 +4019,23 @@
       "saleEnd": "2027-01-01",
       "status": "For Sale",
       "sourceUrl": "https://geonworks.kr/customhtml/release/release.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "41f790098f62f86a69a8e30b75ad1e63",
+      "source": "GEONWORKS",
+      "name": "GMK Finer Things R2",
+      "eventType": "note_changed",
+      "before": "금속 아티산 12월 3주 제조사에서 지온웍스로 발송 예정. / Metal Artisan: Scheduled for dispatch from the manufacturer to Geonworks in the third week of December.",
+      "after": "금속 아티산 제조사에서 지온웍스 배대지로 출발 / Dispatched from the metal artisan manufacturer to the Geonworks distribution centre",
+      "occurredAt": "2026-12-14T07:10:32.874Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-07-07",
+      "eta": "2026-12-31",
+      "status": "제작 중 / In progress",
+      "note": "금속 아티산 제조사에서 지온웍스 배대지로 출발 / Dispatched from the metal artisan manufacturer to the Geonworks distribution centre",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
   ]
