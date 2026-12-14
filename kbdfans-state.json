@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-14T01:13:06.332Z",
+  "updatedAt": "2026-12-14T01:42:35.579Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -116,13 +116,13 @@
     {
       "category": "KEYBOARDS",
       "product": "TOFU TKL x Gurokawa",
-      "status": "Prototype validation",
+      "status": "Promotion",
       "eta": "TBD",
-      "progress": 40,
-      "summary": "Currently in the process of confirming the final configuration; group buy is expected to be scheduled for December.",
+      "progress": 50,
+      "summary": "Group Buy Date: Dec 29, 2026 - Jan 29, 2027",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "Currently in the process of confirming the final configuration; group buy is expected to be scheduled for December."
+      "latestUpdateBody": "Group Buy Date: Dec 29, 2026 - Jan 29, 2027"
     },
     {
       "category": "KEYBOARDS",
@@ -640,6 +640,7 @@
     "184efcb73bcf98a0cc796a0b": "2026-12-09T00:52:48.734Z",
     "b1aea5ff2482312bcdb43a32": "2026-12-09T00:52:48.884Z",
     "3411f5e9d63b16a46a49626b": "2026-12-09T00:52:49.051Z",
-    "52fa8313f65430688a88d708": "2026-12-14T00:43:08.426Z"
+    "52fa8313f65430688a88d708": "2026-12-14T00:43:08.426Z",
+    "33b9cc21a719996e72533dbf": "2026-12-14T01:42:35.578Z"
   }
 }
