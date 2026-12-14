@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-09T02:42:51.588Z",
+  "updatedAt": "2026-12-14T00:43:08.426Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -350,10 +350,10 @@
       "status": "Interest Check",
       "eta": "Interest Check",
       "progress": 20,
-      "summary": "Plan to start the group in December",
+      "summary": "Plan to start group buy in Jan, 2027",
       "latestUpdateDate": "2026-08-18",
       "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "Plan to start the group in December"
+      "latestUpdateBody": "Plan to start group buy in Jan, 2027"
     },
     {
       "category": "GMK",
@@ -640,6 +640,7 @@
     "b6784595bbd03f53689dfcb5": "2026-12-09T00:52:48.594Z",
     "184efcb73bcf98a0cc796a0b": "2026-12-09T00:52:48.734Z",
     "b1aea5ff2482312bcdb43a32": "2026-12-09T00:52:48.884Z",
-    "3411f5e9d63b16a46a49626b": "2026-12-09T00:52:49.051Z"
+    "3411f5e9d63b16a46a49626b": "2026-12-09T00:52:49.051Z",
+    "52fa8313f65430688a88d708": "2026-12-14T00:43:08.426Z"
   }
 }
