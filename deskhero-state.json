@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-11T17:42:37.002Z",
+  "updatedAt": "2026-12-14T19:31:36.972Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -2364,7 +2364,7 @@
     {
       "category": "Keyset",
       "product": "KAP Ghost",
-      "notes": "Estimated shipping Q4 2026",
+      "notes": "New Estimated shipping Q1 2027",
       "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-keyset-updates-4855831"
     },
     {
@@ -2382,7 +2382,7 @@
     {
       "category": "Keyset",
       "product": "KAP Retrobytes",
-      "notes": "Delayed. Issues with production. New estimated shipping Q3 2026",
+      "notes": "Delayed. Issues with production. New estimated shipping Q1 2027",
       "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-keyset-updates-4855831"
     },
     {
@@ -3851,6 +3851,8 @@
     }
   ],
   "sentChanges": {
-    "111541dc1d7842f7e2fd999a": "2026-12-11T17:42:37.001Z"
+    "111541dc1d7842f7e2fd999a": "2026-12-11T17:42:37.001Z",
+    "b2d083681a692b501df41869": "2026-12-14T19:31:36.748Z",
+    "170f817828ec6c6c679c55c8": "2026-12-14T19:31:36.972Z"
   }
 }
