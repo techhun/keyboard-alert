@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-14T22:22:50.520Z",
+  "updatedAt": "2026-12-14T22:31:09.482Z",
   "rows": [
     {
       "product": "PBTfans G3",
@@ -55,7 +55,7 @@
     },
     {
       "product": "RF-8X",
-      "overview": "These are estimated to arrive to us Q4 2026. November update from lead vendor (ktechs):",
+      "overview": "These originally had an ETA of Q4 2026. The plates are being remade so the new ETA is Q1 2027. November update from lead vendor (ktechs): | The board itself is out of machining and almost everything else is finished. The plates are taking another lap.",
       "components": [
         "cnc machining for both the aluminium and polycarbonate parts is complete. the aluminium parts are now being prepared for anodisation.",
         "the pcbs and carrying cases are complete and on their way to the assembly line.",
@@ -81,6 +81,7 @@
     "5f4c8c57df0835330fff8c66": "2026-12-09T17:33:09.539Z",
     "e1b9ea4d6b934c2aef24d60c": "2026-12-09T19:04:16.976Z",
     "260297fd4a43b903a494552b": "2026-12-14T22:22:50.081Z",
-    "ede0c6f163045d637db01c0c": "2026-12-14T22:22:50.519Z"
+    "ede0c6f163045d637db01c0c": "2026-12-14T22:22:50.519Z",
+    "7f90e9e23af28375748361ff": "2026-12-14T22:31:09.482Z"
   }
 }
