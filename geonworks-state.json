@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-14T02:10:35.539Z",
+  "updatedAt": "2026-12-14T06:10:43.737Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -330,7 +330,7 @@
       "type": "Keyboard",
       "manufacturer": "",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
+      "update": "2026. 12. 14",
       "note": "제품 포장 중 / Product packaging in progress"
     },
     {
@@ -679,6 +679,7 @@
     "b0d5e3e4a4cad4442bdbdde6": "2026-12-14T00:20:35.156Z",
     "cab313f17339a080ffd8bc50": "2026-12-14T00:20:35.479Z",
     "d4c30c41a9f99466ed45b66d": "2026-12-14T01:40:31.264Z",
-    "04fb71ad83435e8673394b18": "2026-12-14T02:10:35.539Z"
+    "04fb71ad83435e8673394b18": "2026-12-14T02:10:35.539Z",
+    "f816f92294a6d7f9d13eee40": "2026-12-14T06:10:43.737Z"
   }
 }
