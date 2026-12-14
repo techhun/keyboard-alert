@@ -1,11 +1,11 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-14T04:53:08.173Z",
+  "updatedAt": "2026-12-14T22:22:50.520Z",
   "rows": [
     {
       "product": "PBTfans G3",
-      "overview": "Shipment has arrived and preorder fulfillment will take place Monday Dec. 14th.",
+      "overview": "Preorder fulfillment in progress.",
       "components": [],
       "sourceUrl": "https://omnitype.com/pages/product-updates"
     },
@@ -55,8 +55,13 @@
     },
     {
       "product": "RF-8X",
-      "overview": "These are estimated to arrive to us Q4 2026 which spans October - December. | Ktechs is lead vendor on this project - status as of mid-August is in production.",
-      "components": [],
+      "overview": "These are estimated to arrive to us Q4 2026. November update from lead vendor (ktechs):",
+      "components": [
+        "cnc machining for both the aluminium and polycarbonate parts is complete. the aluminium parts are now being prepared for anodisation.",
+        "the pcbs and carrying cases are complete and on their way to the assembly line.",
+        "all accessories are complete.",
+        "the production plate samples arrived and we caught an issue, so the plates will be redone."
+      ],
       "sourceUrl": "https://omnitype.com/pages/product-updates"
     },
     {
@@ -74,6 +79,8 @@
   ],
   "sentChanges": {
     "5f4c8c57df0835330fff8c66": "2026-12-09T17:33:09.539Z",
-    "e1b9ea4d6b934c2aef24d60c": "2026-12-09T19:04:16.976Z"
+    "e1b9ea4d6b934c2aef24d60c": "2026-12-09T19:04:16.976Z",
+    "260297fd4a43b903a494552b": "2026-12-14T22:22:50.081Z",
+    "ede0c6f163045d637db01c0c": "2026-12-14T22:22:50.519Z"
   }
 }
