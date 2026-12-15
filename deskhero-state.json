@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T18:31:16.424Z",
+  "updatedAt": "2026-12-15T18:52:37.680Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -685,6 +685,12 @@
       "category": "Keyset",
       "product": "GMK Motif Keycaps",
       "notes": "Artisans received. Keysets further delayed again. New estimated shipping for keysets late October 2026/early November if last sample is approved by designer. Motif Cables still in production. Oct 12 - Colour matching finally completed - production to start. New estimated shipping December 2026 | Artisans received. Motif Cables still in production. Oct 12 - Colour matching finally completed - production to start. New estimated shipping December 2026",
+      "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-keyset-updates-4855831"
+    },
+    {
+      "category": "Keyset",
+      "product": "Awekeys Air",
+      "notes": "In transit to us. Estimated shipping December 2026 | Estimated shipping Q4 2026",
       "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-keyset-updates-4855831"
     },
     {
@@ -3864,6 +3870,7 @@
     "52f6ae137abf23d7377e9aa9": "2026-12-15T16:21:15.298Z",
     "7c739430d797a9dc16824692": "2026-12-15T16:21:15.785Z",
     "3467b6fadadcf96ab8d52a53": "2026-12-15T18:31:16.262Z",
-    "0e3f5ee08767ca39dd708fd3": "2026-12-15T18:31:16.423Z"
+    "0e3f5ee08767ca39dd708fd3": "2026-12-15T18:31:16.423Z",
+    "e91fb1d2def94b9dc6fa1f68": "2026-12-15T18:52:37.679Z"
   }
 }
