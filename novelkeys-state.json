@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T16:40:57.833Z",
+  "updatedAt": "2026-12-15T17:31:14.924Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -265,7 +265,7 @@
     {
       "category": "Keycap",
       "product": "CYL Finer Things R2 Artisans",
-      "status": "Order placed.",
+      "status": "Shipping to customers.",
       "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/finer-things-r2-artisans"
     },
@@ -412,6 +412,7 @@
     "53a89092b8b09844c1b58452": "2026-12-11T15:03:05.841Z",
     "42c0ab286772b9e3de4ede4a": "2026-12-14T16:22:59.816Z",
     "025a466cd8ff501874065845": "2026-12-15T16:10:53.856Z",
-    "3b106ed51c09639853a6035e": "2026-12-15T16:40:57.833Z"
+    "3b106ed51c09639853a6035e": "2026-12-15T16:40:57.833Z",
+    "9ff344b88e506b6a3d63bbb2": "2026-12-15T17:31:14.924Z"
   }
 }
