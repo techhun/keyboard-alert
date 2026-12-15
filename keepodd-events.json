@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T07:10:32.874Z",
+  "updatedAt": "2026-12-15T00:10:29.544Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4035,6 +4035,22 @@
       "eta": "2026-12-31",
       "status": "제작 중 / In progress",
       "note": "금속 아티산 제조사에서 지온웍스 배대지로 출발 / Dispatched from the metal artisan manufacturer to the Geonworks distribution centre",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "a0a790c541ffb0688ac529b29a62438b",
+      "source": "GEONWORKS",
+      "name": "GMK CYL Gorp R2",
+      "eventType": "status_changed",
+      "before": "판매 중 / GB on sale",
+      "after": "제작 중 / In progress",
+      "occurredAt": "2026-12-15T00:10:29.544Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-12-07",
+      "eta": "2027-06-30",
+      "status": "제작 중 / In progress",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }

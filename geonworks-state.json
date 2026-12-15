@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-14T07:10:32.874Z",
+  "updatedAt": "2026-12-15T00:10:29.544Z",
   "rows": [
     {
       "product": "GEHIRN60 Barebone Kit",
@@ -124,16 +124,6 @@
       "note": "—"
     },
     {
-      "product": "GMK CYL Gorp R2",
-      "gbStart": "2026. 12. 7",
-      "eta": "2027. 6. 30",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 7",
-      "note": "—"
-    },
-    {
       "product": "GMK TA NEO",
       "gbStart": "2026. 6. 19",
       "eta": "2026. 12. 31",
@@ -150,7 +140,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026.12.01",
+      "update": "2026. 12. 1",
       "note": "—"
     },
     {
@@ -160,7 +150,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 7",
+      "update": "2026.12.07",
       "note": "컬러매칭 완료. 생산 일정 확인 중 / Color matching complete. Checking the production schedule."
     },
     {
@@ -230,7 +220,7 @@
       "type": "Keycap",
       "manufacturer": "Keyreative",
       "status": "제작 중 / In progress",
-      "update": "2026.12.01",
+      "update": "2026. 12. 1",
       "note": "생산 완료. 공장에서 캐논키로 이동 중 / Production complete. Currently en route from the factory to Canonkey."
     },
     {
@@ -250,7 +240,7 @@
       "type": "Keyboard",
       "manufacturer": "Novelkeys",
       "status": "제작 중 / In progress",
-      "update": "2026. 6. 30",
+      "update": "2026.06.30",
       "note": "—"
     },
     {
@@ -450,7 +440,7 @@
       "type": "Desk mat",
       "manufacturer": "GEONWORKS",
       "status": "제작 중 / In progress",
-      "update": "2026.12.02",
+      "update": "2026. 12. 2",
       "note": "배대지 도착 / Arrival at the distribution centre"
     },
     {
@@ -460,7 +450,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 9. 14",
+      "update": "2026.09.14",
       "note": "—"
     },
     {
@@ -580,7 +570,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.04",
+      "update": "2026. 11. 4",
       "note": "—"
     },
     {
@@ -600,7 +590,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 27",
+      "update": "2026.11.27",
       "note": "—"
     },
     {
@@ -652,6 +642,16 @@
       "status": "제작 중 / In progress",
       "update": "2026. 12. 11",
       "note": "—"
+    },
+    {
+      "product": "GMK CYL Gorp R2",
+      "gbStart": "2026. 12. 7",
+      "eta": "2027. 6. 30",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "제작 중 / In progress",
+      "update": "2026. 12. 15",
+      "note": "—"
     }
   ],
   "sentChanges": {
@@ -681,6 +681,7 @@
     "d4c30c41a9f99466ed45b66d": "2026-12-14T01:40:31.264Z",
     "04fb71ad83435e8673394b18": "2026-12-14T02:10:35.539Z",
     "f816f92294a6d7f9d13eee40": "2026-12-14T06:10:43.737Z",
-    "319482f2d8a87ac831dd8f5e": "2026-12-14T07:10:32.873Z"
+    "319482f2d8a87ac831dd8f5e": "2026-12-14T07:10:32.873Z",
+    "1833bc66bc9cbea1d5b919cb": "2026-12-15T00:10:29.543Z"
   }
 }
