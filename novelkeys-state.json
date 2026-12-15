@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T16:10:53.857Z",
+  "updatedAt": "2026-12-15T16:40:57.833Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -118,8 +118,8 @@
     {
       "category": "Keyboard",
       "product": "Keycult No. 3 / TKL",
-      "status": "Shipping to customers.",
-      "eta": "Q4 2026",
+      "status": "Fulfilled!",
+      "eta": "",
       "url": "https://novelkeys.com/products/keycult-no-3-tkl-keyboard"
     },
     {
@@ -411,6 +411,7 @@
     "3dab39f409048a0f438e72bf": "2026-12-11T11:03:44.880Z",
     "53a89092b8b09844c1b58452": "2026-12-11T15:03:05.841Z",
     "42c0ab286772b9e3de4ede4a": "2026-12-14T16:22:59.816Z",
-    "025a466cd8ff501874065845": "2026-12-15T16:10:53.856Z"
+    "025a466cd8ff501874065845": "2026-12-15T16:10:53.856Z",
+    "3b106ed51c09639853a6035e": "2026-12-15T16:40:57.833Z"
   }
 }
