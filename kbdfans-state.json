@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T08:31:22.286Z",
+  "updatedAt": "2026-12-15T09:41:03.804Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -632,7 +632,6 @@
     }
   ],
   "sentChanges": {
-    "6f9024daaa92b7de604274ca": "2026-12-08T09:34:04.252Z",
     "a5fb8305737c1aec8ba1334a": "2026-12-09T00:52:48.442Z",
     "b6784595bbd03f53689dfcb5": "2026-12-09T00:52:48.594Z",
     "184efcb73bcf98a0cc796a0b": "2026-12-09T00:52:48.734Z",
