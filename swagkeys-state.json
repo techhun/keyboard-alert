@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T02:41:12.405Z",
+  "updatedAt": "2026-12-15T03:50:54.031Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-15T02:41:12.392Z",
+    "updatedAt": "2026-12-15T03:50:52.887Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1390,7 +1390,7 @@
             "brands": [
               "RAMA"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "26년 12월",
             "key": "키캡|rama caps"
           },
@@ -1553,7 +1553,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "배송 중",
+            "status": "판매 예정",
             "eta": "26년 12월 중순",
             "key": "키캡|doodlecaps 인절미"
           },
@@ -1620,5 +1620,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-12-15T03:50:52.901Z",
   "fallbackSince": {}
 }
