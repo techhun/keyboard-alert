@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T00:52:29.569Z",
+  "updatedAt": "2026-12-15T01:21:07.113Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-15T00:52:29.552Z",
+    "updatedAt": "2026-12-15T01:21:06.631Z",
     "sources": {
       "reservations": {
         "items": [
@@ -995,7 +995,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1283,6 +1283,16 @@
             "status": "생산 중",
             "eta": "27년 1분기",
             "key": "키보드|gradient"
+          },
+          {
+            "product": "SWG Salmon 장패드",
+            "category": "패드류",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "생산 중",
+            "eta": "26년 12월 말",
+            "key": "패드류|swg salmon 장패드"
           },
           {
             "product": "프리즘 팜레스트",
@@ -1598,7 +1608,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1608,13 +1618,8 @@
       "키보드|[raffle] aria80|2026-11-29|1": "2026-11-28",
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-15T00:52:29.506Z",
-      "instock": "2026-12-15T00:52:29.552Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-15T00:51:49.914Z",
-    "status": "2026-12-15T00:52:29.351Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-15T01:21:06.646Z",
+  "fallbackSince": {}
 }
