@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T03:50:54.031Z",
+  "updatedAt": "2026-12-15T04:01:15.712Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-15T03:50:52.887Z",
+    "updatedAt": "2026-12-15T04:01:09.458Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1025,7 +1025,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "26년 12월",
             "key": "키보드|트랜지션87 투명 화이트피치축"
           },
@@ -1035,7 +1035,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "26년 12월",
             "key": "키보드|트랜지션106#431f75d5"
           },
@@ -1075,7 +1075,7 @@
             "brands": [
               "Ticktype"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "26년 12월 말",
             "key": "키보드|naja68"
           },
@@ -1115,7 +1115,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "생산 중",
+            "status": "배송 중",
             "eta": "26년 12월",
             "key": "키보드|eave65 mx"
           },
@@ -1222,6 +1222,7 @@
             "brands": [
               "Swagkeys"
             ],
+            "status": "판매중",
             "key": "키보드|eave65 알루미늄 상판"
           },
           {
@@ -1285,6 +1286,80 @@
             "key": "키보드|gradient"
           },
           {
+            "product": "AM Infinity .97",
+            "category": "마우스",
+            "brands": [
+              "Angrymiao"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "마우스|am infinity .97"
+          },
+          {
+            "product": "MX2A",
+            "category": "스위치",
+            "brands": [
+              "Cherry"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "스위치|mx2a"
+          },
+          {
+            "product": "Pandemonium 마우스패드",
+            "category": "패드류",
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "패드류|pandemonium 마우스패드"
+          },
+          {
+            "product": "Aautopsy 마우스패드",
+            "category": "패드류",
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "패드류|aautopsy 마우스패드"
+          },
+          {
+            "product": "각설탕",
+            "category": "스위치",
+            "brands": [
+              "Wingtree"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "스위치|각설탕"
+          },
+          {
+            "product": "DoodleCaps 낙서",
+            "category": "키캡",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "키캡|doodlecaps 낙서"
+          },
+          {
+            "product": "햄",
+            "category": "스위치",
+            "brands": [
+              "Wingtree"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "스위치|햄"
+          },
+          {
+            "product": "JJK TT Blue",
+            "category": "스위치",
+            "brands": [
+              "Keygeek"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 중순",
+            "key": "스위치|jjk tt blue"
+          },
+          {
             "product": "SWG Salmon 장패드",
             "category": "패드류",
             "brands": [
@@ -1300,7 +1375,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "26년 12월 중순",
             "key": "툴|프리즘 팜레스트"
           },
@@ -1310,7 +1385,7 @@
             "brands": [
               "Wingtree"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "26년 12월 중순",
             "key": "스위치|골든 애플"
           },
@@ -1320,7 +1395,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "26년 12월",
             "key": "패드류|euler 장패드"
           },
@@ -1360,7 +1435,7 @@
             "brands": [
               "HMX"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "26년 12월 중순",
             "key": "스위치|아낙수나문"
           },
@@ -1515,7 +1590,7 @@
             "brands": [
               "HMX"
             ],
-            "status": "생산 중",
+            "status": "배송 중",
             "eta": "생산 지연중. 현지 발송 시 업데이트 예정",
             "key": "스위치|문라이트 레드 (azalea)"
           },
@@ -1543,7 +1618,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "생산 중",
+            "status": "샘플링",
             "eta": "26년 4분기",
             "key": "키캡|swg beige (shinethrough kit 추가)"
           },
@@ -1620,6 +1695,5 @@
     },
     "fallbackSince": {}
   },
-  "keepoddScheduleSeededAt": "2026-12-15T03:50:52.901Z",
   "fallbackSince": {}
 }
