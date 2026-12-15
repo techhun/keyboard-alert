@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T08:01:08.436Z",
+  "updatedAt": "2026-12-15T10:01:16.770Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-15T08:01:08.424Z",
+    "updatedAt": "2026-12-15T10:01:16.068Z",
     "sources": {
       "reservations": {
         "items": [
@@ -699,6 +699,10 @@
             "brands": [
               "kbdfans"
             ],
+            "status": "공제 중",
+            "saleStart": "2026-12-15",
+            "saleEnd": "2027-01-17",
+            "eta": "27년 2분기",
             "url": "https://kbdfans.com/products/ko-onibi?_pos=3&_sid=339fde010&_ss=r",
             "key": "키보드|ko-onibi 60%"
           },
@@ -1636,5 +1640,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-12-15T10:01:16.085Z",
   "fallbackSince": {}
 }
