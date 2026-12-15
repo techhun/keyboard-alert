@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-14T12:32:59.189Z",
+  "updatedAt": "2026-12-15T08:31:22.286Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -204,13 +204,13 @@
     {
       "category": "GMK",
       "product": "GMK CYL Gorp R2",
-      "status": "Group buy",
+      "status": "Order tally",
       "eta": "Q2 2027",
-      "progress": 60,
-      "summary": "GB Date: Dec 7-14, 2026",
+      "progress": 70,
+      "summary": "GB ended",
       "latestUpdateDate": "2026-12-07",
       "latestUpdateTitle": "Project update",
-      "latestUpdateBody": "GB Date: Dec 7-14, 2026"
+      "latestUpdateBody": "GB ended"
     },
     {
       "category": "GMK",
@@ -639,6 +639,7 @@
     "b1aea5ff2482312bcdb43a32": "2026-12-09T00:52:48.884Z",
     "3411f5e9d63b16a46a49626b": "2026-12-09T00:52:49.051Z",
     "52fa8313f65430688a88d708": "2026-12-14T00:43:08.426Z",
-    "33b9cc21a719996e72533dbf": "2026-12-14T01:42:35.578Z"
+    "33b9cc21a719996e72533dbf": "2026-12-14T01:42:35.578Z",
+    "ecf78ae1ff784449e6aeb4cd": "2026-12-15T08:31:22.286Z"
   }
 }
