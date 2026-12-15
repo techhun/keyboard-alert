@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T05:21:00.647Z",
+  "updatedAt": "2026-12-15T06:50:56.905Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-15T05:21:00.630Z",
+    "updatedAt": "2026-12-15T06:50:56.547Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1020,22 +1020,12 @@
             "key": "키보드|smurve80 투명 빌드 에디션"
           },
           {
-            "product": "트랜지션87 투명 화이트피치축",
-            "category": "키보드",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월",
-            "key": "키보드|트랜지션87 투명 화이트피치축"
-          },
-          {
             "product": "트랜지션106",
             "category": "키보드",
             "brands": [
               "Swagkeys"
             ],
-            "status": "판매중",
+            "status": "배송 중",
             "eta": "26년 12월",
             "key": "키보드|트랜지션106#431f75d5"
           },
@@ -1068,16 +1058,6 @@
             "status": "배송 중",
             "eta": "27년 12월",
             "key": "키보드|evo80#3faf75d5"
-          },
-          {
-            "product": "NAJA68",
-            "category": "키보드",
-            "brands": [
-              "Ticktype"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월 말",
-            "key": "키보드|naja68"
           },
           {
             "product": "트랜지션 87",
@@ -1215,15 +1195,6 @@
             ],
             "eta": "27년",
             "key": "키보드|트랜지션87 ec (무접점)"
-          },
-          {
-            "product": "Eave65 알루미늄 상판",
-            "category": "키보드",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "판매중",
-            "key": "키보드|eave65 알루미늄 상판"
           },
           {
             "product": "NEO Ergo Cu",
@@ -1380,16 +1351,6 @@
             "key": "툴|프리즘 팜레스트"
           },
           {
-            "product": "골든 애플",
-            "category": "스위치",
-            "brands": [
-              "Wingtree"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월 중순",
-            "key": "스위치|골든 애플"
-          },
-          {
             "product": "Euler 장패드",
             "category": "패드류",
             "brands": [
@@ -1440,16 +1401,6 @@
             "key": "스위치|아낙수나문"
           },
           {
-            "product": "워터멜론 리니어/택타일",
-            "category": "스위치",
-            "brands": [
-              "Wingtree"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월",
-            "key": "스위치|워터멜론 리니어/택타일"
-          },
-          {
             "product": "AM Slant Cable",
             "category": "툴",
             "brands": [
@@ -1478,16 +1429,6 @@
             "status": "배송 중",
             "eta": "26년 12월",
             "key": "툴|3 in 1 풀러"
-          },
-          {
-            "product": "L Orange",
-            "category": "스위치",
-            "brands": [
-              "Wingtree"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월",
-            "key": "스위치|l orange"
           },
           {
             "product": "세라키 핑크 크레이즈 각인",
@@ -1695,5 +1636,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-12-15T06:50:56.562Z",
   "fallbackSince": {}
 }
