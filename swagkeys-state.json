@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T04:01:15.712Z",
+  "updatedAt": "2026-12-15T04:21:13.773Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-15T04:01:09.458Z",
+    "updatedAt": "2026-12-15T04:21:12.433Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1286,24 +1286,24 @@
             "key": "키보드|gradient"
           },
           {
-            "product": "AM Infinity .97",
+            "product": "AM Infinity .97 화이트",
             "category": "마우스",
             "brands": [
               "Angrymiao"
             ],
             "status": "배송 중",
             "eta": "26년 12월 중순",
-            "key": "마우스|am infinity .97"
+            "key": "마우스|am infinity .97 화이트"
           },
           {
-            "product": "MX2A",
+            "product": "MX2A 흑축 무윤활",
             "category": "스위치",
             "brands": [
               "Cherry"
             ],
             "status": "배송 중",
             "eta": "26년 12월 중순",
-            "key": "스위치|mx2a"
+            "key": "스위치|mx2a 흑축 무윤활"
           },
           {
             "product": "Pandemonium 마우스패드",
@@ -1320,24 +1320,24 @@
             "key": "패드류|aautopsy 마우스패드"
           },
           {
-            "product": "각설탕",
+            "product": "각설탕 47gf 윤활 (입력압 42gf)",
             "category": "스위치",
             "brands": [
               "Wingtree"
             ],
             "status": "배송 중",
             "eta": "26년 12월 중순",
-            "key": "스위치|각설탕"
+            "key": "스위치|각설탕 47gf 윤활 (입력압 42gf)"
           },
           {
-            "product": "DoodleCaps 낙서",
+            "product": "DoodleCaps 낙서 블랙",
             "category": "키캡",
             "brands": [
               "Swagkeys"
             ],
             "status": "배송 중",
             "eta": "26년 12월 중순",
-            "key": "키캡|doodlecaps 낙서"
+            "key": "키캡|doodlecaps 낙서 블랙"
           },
           {
             "product": "햄",
@@ -1695,5 +1695,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-12-15T04:21:12.447Z",
   "fallbackSince": {}
 }
