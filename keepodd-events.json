@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T06:20:43.700Z",
+  "updatedAt": "2026-12-15T06:30:47.549Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4069,6 +4069,50 @@
       "status": "For Sale",
       "sourceUrl": "https://geonworks.kr/customhtml/release/release.html",
       "sourceUrlType": "update"
+    },
+    {
+      "id": "0e2f8cb95711fdeb3bb2cb2a0801bb8d",
+      "source": "GEONWORKS",
+      "name": "MERISI Longhi",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-15T06:30:47.549Z",
+      "categoryHint": "키보드",
+      "maker": "Merisiworks",
+      "saleStart": "2026-12-15",
+      "saleEnd": "2026-12-31",
+      "status": "For Sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/release/release.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "73e45df541799c189b478c0b2917ffc5",
+      "source": "GEONWORKS",
+      "name": "Lilith Idol Artisan Keycap",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-15T06:30:47.549Z",
+      "categoryHint": "키캡",
+      "maker": "Nuxros",
+      "saleStart": "2026-12-15",
+      "saleEnd": "2026-12-20",
+      "status": "For Sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/release/release.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "b090a0d4c9cb818da50d226bf6fb2c92",
+      "source": "GEONWORKS",
+      "name": "GMK CYL Gorp R2",
+      "eventType": "sale_end_changed",
+      "before": "2026-12-16",
+      "after": "2026-12-17",
+      "occurredAt": "2026-12-15T06:30:47.549Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-12-07",
+      "saleEnd": "2026-12-17",
+      "status": "For Sale",
+      "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-gorp-r2-%ED%82%A4%EC%BA%A1/779/category/47/display/1/",
+      "sourceUrlType": "product"
     }
   ]
 }

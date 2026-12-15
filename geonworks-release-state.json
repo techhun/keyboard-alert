@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T06:20:43.700Z",
+  "updatedAt": "2026-12-15T06:30:47.549Z",
   "rows": [
     {
       "product": "GMK CYL Neon Vice",
@@ -23,7 +23,7 @@
       "status": "For Sale",
       "fixed": "확정 / Fixed",
       "start": "2026-12-07",
-      "end": "2026-12-16"
+      "end": "2026-12-17"
     },
     {
       "product": "CAT 60",
@@ -103,6 +103,17 @@
       "end": "2026-12-20"
     },
     {
+      "product": "Lilith Idol Artisan Keycap",
+      "manufacturer": "Nuxros",
+      "region": "KR/GLOBAL",
+      "saleType": "Group Buy",
+      "type": "Keycaps",
+      "status": "For Sale",
+      "fixed": "확정 / Fixed",
+      "start": "2026-12-15",
+      "end": "2026-12-20"
+    },
+    {
       "product": "GMK CYL Draco",
       "manufacturer": "GMK",
       "region": "KR/GLOBAL",
@@ -125,6 +136,17 @@
       "end": "2026-12-27"
     },
     {
+      "product": "MERISI Longhi",
+      "manufacturer": "Merisiworks",
+      "region": "KR/GLOBAL",
+      "saleType": "Group Buy",
+      "type": "Keyboard",
+      "status": "For Sale",
+      "fixed": "확정 / Fixed",
+      "start": "2026-12-15",
+      "end": "2026-12-31"
+    },
+    {
       "product": "Keycult Wrist Rests R2",
       "manufacturer": "Novelkeys",
       "region": "KR/GLOBAL",
@@ -141,6 +163,9 @@
     "72d72bec68dd99bc9b3b2c7a": "2026-12-13T23:40:39.076Z",
     "501aace31f7e97c226306a39": "2026-12-13T23:40:39.310Z",
     "ed928aaacfb9a8b90b2f1a20": "2026-12-14T06:50:32.131Z",
-    "53f35a557bc1e92e5112442f": "2026-12-15T06:20:43.699Z"
+    "53f35a557bc1e92e5112442f": "2026-12-15T06:20:43.699Z",
+    "365d4f929919bae14be277b3": "2026-12-15T06:30:47.190Z",
+    "c33d0dd99c38a05a550128de": "2026-12-15T06:30:47.367Z",
+    "7718bc38556ac909f3033ab1": "2026-12-15T06:30:47.548Z"
   }
 }
