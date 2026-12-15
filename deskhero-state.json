@@ -1,8 +1,14 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T16:21:15.786Z",
+  "updatedAt": "2026-12-15T18:31:16.424Z",
   "rows": [
+    {
+      "category": "Keyboard",
+      "product": "Paper 65 Keyboard",
+      "notes": "Estimated shipping December 2026",
+      "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-keyboard-updates-4856504"
+    },
     {
       "category": "Keyboard",
       "product": "QK 65 Keyboards",
@@ -487,6 +493,12 @@
       "category": "Keyboard",
       "product": "Onyx FRL TKL Keyboard",
       "notes": "Shipping complete.",
+      "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-keyboard-updates-4856504"
+    },
+    {
+      "category": "Keyboard",
+      "product": "Paper 65 Premium Keyboard",
+      "notes": "Estimated shipping Q4 2026",
       "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-keyboard-updates-4856504"
     },
     {
@@ -3850,6 +3862,8 @@
     "170f817828ec6c6c679c55c8": "2026-12-14T19:31:36.972Z",
     "60dced75f864805f119f3f76": "2026-12-15T16:21:15.109Z",
     "52f6ae137abf23d7377e9aa9": "2026-12-15T16:21:15.298Z",
-    "7c739430d797a9dc16824692": "2026-12-15T16:21:15.785Z"
+    "7c739430d797a9dc16824692": "2026-12-15T16:21:15.785Z",
+    "3467b6fadadcf96ab8d52a53": "2026-12-15T18:31:16.262Z",
+    "0e3f5ee08767ca39dd708fd3": "2026-12-15T18:31:16.423Z"
   }
 }
