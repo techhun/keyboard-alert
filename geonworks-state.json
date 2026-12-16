@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T01:00:49.706Z",
+  "updatedAt": "2026-12-16T01:10:29.116Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -114,6 +114,16 @@
       "note": "—"
     },
     {
+      "product": "MERISI Longhi",
+      "gbStart": "2026. 12. 15",
+      "eta": "2027. 12. 31",
+      "type": "Keyboard",
+      "manufacturer": "Merisi.Works",
+      "status": "판매 중 / GB on sale",
+      "update": "2026. 12. 16",
+      "note": "—"
+    },
+    {
       "product": "GMK TA NEO",
       "gbStart": "2026. 6. 19",
       "eta": "2026. 12. 31",
@@ -140,7 +150,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026. 12. 16",
+      "update": "2026.12.16",
       "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors"
     },
     {
@@ -150,7 +160,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.12.07",
+      "update": "2026. 12. 7",
       "note": "컬러매칭 완료. 생산 일정 확인 중 / Color matching complete. Checking the production schedule."
     },
     {
@@ -220,7 +230,7 @@
       "type": "Keycap",
       "manufacturer": "Keyreative",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
+      "update": "2026.12.01",
       "note": "생산 완료. 공장에서 캐논키로 이동 중 / Production complete. Currently en route from the factory to Canonkey."
     },
     {
@@ -240,7 +250,7 @@
       "type": "Keyboard",
       "manufacturer": "Novelkeys",
       "status": "제작 중 / In progress",
-      "update": "2026.06.30",
+      "update": "2026. 6. 30",
       "note": "—"
     },
     {
@@ -440,7 +450,7 @@
       "type": "Keycap",
       "manufacturer": "KEYKOBO",
       "status": "제작 중 / In progress",
-      "update": "2026. 9. 7",
+      "update": "2026.09.07",
       "note": "—"
     },
     {
@@ -450,7 +460,7 @@
       "type": "Keycap",
       "manufacturer": "KEYKOBO",
       "status": "제작 중 / In progress",
-      "update": "2026.10.08",
+      "update": "2026. 10. 8",
       "note": "—"
     },
     {
@@ -570,7 +580,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 27",
+      "update": "2026.11.27",
       "note": "—"
     },
     {
@@ -590,7 +600,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.30",
+      "update": "2026. 11. 30",
       "note": "—"
     },
     {
@@ -642,16 +652,6 @@
       "status": "제작 중 / In progress",
       "update": "2026. 12. 16",
       "note": "—"
-    },
-    {
-      "product": "MERISI Longhi",
-      "gbStart": "",
-      "eta": "",
-      "type": "",
-      "manufacturer": "",
-      "status": "",
-      "update": "2026. 12. 16",
-      "note": "—"
     }
   ],
   "sentChanges": {
@@ -683,6 +683,7 @@
     "417c2847030f93a9b7d7379a": "2026-12-16T01:00:49.130Z",
     "dfe216608f63cddc8bcf6eb5": "2026-12-16T01:00:49.368Z",
     "20664c88cc1ec9057e84d581": "2026-12-16T01:00:49.520Z",
-    "123215764ebef8fc88101b31": "2026-12-16T01:00:49.706Z"
+    "123215764ebef8fc88101b31": "2026-12-16T01:00:49.706Z",
+    "ed6e862755b20e75c1dac032": "2026-12-16T01:10:29.115Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T01:00:49.706Z",
+  "updatedAt": "2026-12-16T01:10:29.116Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4339,6 +4339,51 @@
       "eta": "2026-12-31",
       "status": "통관 중 / In Customs Clearance",
       "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "7eb32d5b27e72aa10ebcbf9a6e6de663",
+      "source": "GEONWORKS",
+      "name": "MERISI Longhi",
+      "eventType": "sale_start_changed",
+      "after": "2026-12-15",
+      "occurredAt": "2026-12-16T01:10:29.116Z",
+      "categoryHint": "키보드",
+      "maker": "Merisi.Works",
+      "saleStart": "2026-12-15",
+      "eta": "2027-12-31",
+      "status": "판매 중 / GB on sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "d3830e785f8cdfdeb6eeae65118dbfa1",
+      "source": "GEONWORKS",
+      "name": "MERISI Longhi",
+      "eventType": "status_changed",
+      "after": "판매 중 / GB on sale",
+      "occurredAt": "2026-12-16T01:10:29.116Z",
+      "categoryHint": "키보드",
+      "maker": "Merisi.Works",
+      "saleStart": "2026-12-15",
+      "eta": "2027-12-31",
+      "status": "판매 중 / GB on sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "ed63a53d7fe486ea8dad46781eb2d828",
+      "source": "GEONWORKS",
+      "name": "MERISI Longhi",
+      "eventType": "eta_changed",
+      "after": "2027-12-31",
+      "occurredAt": "2026-12-16T01:10:29.116Z",
+      "categoryHint": "키보드",
+      "maker": "Merisi.Works",
+      "saleStart": "2026-12-15",
+      "eta": "2027-12-31",
+      "status": "판매 중 / GB on sale",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
