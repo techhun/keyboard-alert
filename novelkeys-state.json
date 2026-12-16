@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T03:01:14.717Z",
+  "updatedAt": "2026-12-16T14:33:20.561Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -357,7 +357,7 @@
       "category": "Deskpad",
       "product": "Gurokawa Deskpads",
       "status": "Shipping to customers.",
-      "eta": "Q1 2026",
+      "eta": "TBD",
       "url": "https://novelkeys.com/products/gurokawa-deskpads"
     },
     {
@@ -416,6 +416,7 @@
     "9ff344b88e506b6a3d63bbb2": "2026-12-15T17:31:14.924Z",
     "e86cf0d9f8022c824706a7d1": "2026-12-15T18:21:19.989Z",
     "3268265adffc751114a34972": "2026-12-15T18:21:20.451Z",
-    "7449450c8abe3084fe54a115": "2026-12-16T03:01:14.717Z"
+    "7449450c8abe3084fe54a115": "2026-12-16T03:01:14.717Z",
+    "7ece235f17464734bba9d814": "2026-12-16T14:33:20.561Z"
   }
 }
