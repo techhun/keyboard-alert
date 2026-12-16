@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T06:10:30.791Z",
+  "updatedAt": "2026-12-16T07:00:45.377Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -655,8 +655,6 @@
     }
   ],
   "sentChanges": {
-    "ac5b9a34330d1616cee70964": "2026-12-09T07:00:42.873Z",
-    "de77139c3609aa0b2af8ee42": "2026-12-09T07:00:43.142Z",
     "2537d4afc504b033725981bb": "2026-12-09T08:10:41.439Z",
     "abe7dfce65e2cddf9f8441a9": "2026-12-11T03:20:32.403Z",
     "3c809fc106d2b358e18c475c": "2026-12-14T00:20:34.899Z",
