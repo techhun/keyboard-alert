@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T02:21:11.033Z",
+  "updatedAt": "2026-12-16T04:40:36.265Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4490,6 +4490,23 @@
       "maker": "Swagkeys",
       "quarter": "Q2",
       "sourceUrl": "https://swagkeys.notion.site/swg-keycap-roadmap",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "b1953f442f8c3240baac6b235d58266a",
+      "source": "GEONWORKS",
+      "name": "KRAZE",
+      "eventType": "note_changed",
+      "before": "QC 및 포장 중 / Undergoing quality control and packaging",
+      "after": "12월 4주 경 공장에서 지온웍스 배대지로 제품 발송 예정 / Products are scheduled to be dispatched from the factory to the Geonworks distribution centre around the fourth week of December.",
+      "occurredAt": "2026-12-16T04:40:36.265Z",
+      "categoryHint": "키보드",
+      "maker": "Nuxroskb",
+      "saleStart": "2026-06-08",
+      "eta": "2026-12-31",
+      "status": "제작 중 / In progress",
+      "note": "12월 4주 경 공장에서 지온웍스 배대지로 제품 발송 예정 / Products are scheduled to be dispatched from the factory to the Geonworks distribution centre around the fourth week of December.",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T01:50:34.835Z",
+  "updatedAt": "2026-12-16T04:40:36.265Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -290,8 +290,8 @@
       "type": "Keyboard",
       "manufacturer": "Nuxroskb",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 7",
-      "note": "QC 및 포장 중 / Undergoing quality control and packaging"
+      "update": "2026. 12. 16",
+      "note": "12월 4주 경 공장에서 지온웍스 배대지로 제품 발송 예정 / Products are scheduled to be dispatched from the factory to the Geonworks distribution centre around the fourth week of December."
     },
     {
       "product": "DCS Handarbeit",
@@ -685,6 +685,7 @@
     "20664c88cc1ec9057e84d581": "2026-12-16T01:00:49.520Z",
     "123215764ebef8fc88101b31": "2026-12-16T01:00:49.706Z",
     "ed6e862755b20e75c1dac032": "2026-12-16T01:10:29.115Z",
-    "e217218498feee4095d4e12f": "2026-12-16T01:50:34.834Z"
+    "e217218498feee4095d4e12f": "2026-12-16T01:50:34.834Z",
+    "bd964336817a15841e36ecde": "2026-12-16T04:40:36.264Z"
   }
 }
