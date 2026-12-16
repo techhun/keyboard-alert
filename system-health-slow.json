@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T13:11:52.463Z",
+  "updatedAt": "2026-12-16T14:01:36.768Z",
   "sources": {
     "geonworks-gb": {
       "status": "ok",
@@ -13,7 +13,10 @@
     },
     "prototypist": {
       "status": "ok",
-      "changedAt": "2026-12-13T17:22:06.424Z"
+      "changedAt": "2026-12-13T17:22:06.424Z",
+      "consecutiveFailures": 1,
+      "lastFailureRunId": "49814119432",
+      "lastFailureAt": "2026-12-16T14:01:36.768Z"
     },
     "swagkeys": {
       "status": "ok",
