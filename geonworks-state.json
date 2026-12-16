@@ -1,18 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T23:40:32.880Z",
+  "updatedAt": "2026-12-16T00:50:33.857Z",
   "rows": [
-    {
-      "product": "GEHIRN60 Barebone Kit",
-      "gbStart": "2026. 1. 19",
-      "eta": "2026. 9. 30",
-      "type": "Keyboard",
-      "manufacturer": "BAIONLENJA",
-      "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 9",
-      "note": "6u HHKB Hotswap PCB 생산중. 그 외 주문 12일 발송 / Production of the 6u HHKB Hotswap PCB is underway. Other orders will be dispatched on the 12th."
-    },
     {
       "product": "TYPFACE KAFKA Barebones Kit",
       "gbStart": "2026. 1. 29",
@@ -20,7 +10,7 @@
       "type": "Keyboard",
       "manufacturer": "TYPFACE",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 9",
+      "update": "2026. 12. 16",
       "note": "목재부품 교체분 수령 후 발송예정. 12월 말 경 생산 완료 예정./ We plan to dispatch the order once we have received the replacement wooden parts. Production is expected to be completed around the end of December."
     },
     {
@@ -44,6 +34,16 @@
       "note": "QC 부적합으로 재생산 진행 중. / Reproduction is currently underway due to a QC non-conformity."
     },
     {
+      "product": "KBDfans Tofu TKL x Lucy",
+      "gbStart": "2026. 6. 23",
+      "eta": "2026. 12. 31",
+      "type": "Keyboard",
+      "manufacturer": "KBDfans",
+      "status": "검수 중 / Inspecting",
+      "update": "2026. 12. 16",
+      "note": "—"
+    },
+    {
       "product": "GMK CYL Noire R2",
       "gbStart": "2026. 7. 20",
       "eta": "2026. 12. 31",
@@ -61,16 +61,6 @@
       "manufacturer": "Signature Plastics",
       "status": "판매 중 / GB on sale",
       "update": "2026. 11. 18",
-      "note": "—"
-    },
-    {
-      "product": "GMK CYL Neon Vice",
-      "gbStart": "2026. 11. 19",
-      "eta": "2027. 6. 30",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 11. 19",
       "note": "—"
     },
     {
@@ -131,6 +121,16 @@
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
       "update": "2026. 12. 1",
+      "note": "—"
+    },
+    {
+      "product": "GMK Analog Dreams R3",
+      "gbStart": "2026. 7. 3",
+      "eta": "2026. 12. 31",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "통관 중 / In Customs Clearance",
+      "update": "2026. 12. 16",
       "note": "—"
     },
     {
@@ -200,8 +200,8 @@
       "type": "Keyboard",
       "manufacturer": "Artifact Inderstry",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
-      "note": "노벨키에서 지온웍스 발송 준비 중 / Geonworks is being prepared for dispatch at Nobelkey"
+      "update": "2026. 12. 16",
+      "note": "노벨키에서 지온웍스 배대지로 출발 / Departure from Nobelkey to the Geonworks distribution centre"
     },
     {
       "product": "BAUER 65",
@@ -294,34 +294,14 @@
       "note": "—"
     },
     {
-      "product": "KBDfans Tofu TKL x Lucy",
-      "gbStart": "2026. 6. 23",
-      "eta": "2026. 12. 31",
-      "type": "Keyboard",
-      "manufacturer": "KBDfans",
-      "status": "제작 중 / In progress",
-      "update": "2026. 7. 22",
-      "note": "—"
-    },
-    {
-      "product": "GMK Analog Dreams R3",
-      "gbStart": "2026. 7. 3",
-      "eta": "2026. 12. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "제작 중 / In progress",
-      "update": "2026. 12. 7",
-      "note": "—"
-    },
-    {
       "product": "Keyboy Advance 50%",
       "gbStart": "2026. 7. 3",
       "eta": "2026. 12. 31",
       "type": "Keyboard",
       "manufacturer": "",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 14",
-      "note": "제품 포장 중 / Product packaging in progress"
+      "update": "2026. 12. 16",
+      "note": "도장 재작업으로 지연 예상. 27년 1분기 내 발송 예정 / Delays are expected due to re-stamping. Dispatch is scheduled for the first quarter of 27."
     },
     {
       "product": "GMK Finer Things R2",
@@ -450,7 +430,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.09.14",
+      "update": "2026. 9. 14",
       "note": "—"
     },
     {
@@ -470,7 +450,7 @@
       "type": "Keycap",
       "manufacturer": "KEYKOBO",
       "status": "제작 중 / In progress",
-      "update": "2026. 10. 8",
+      "update": "2026.10.08",
       "note": "—"
     },
     {
@@ -580,7 +560,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.10.29",
+      "update": "2026. 10. 29",
       "note": "—"
     },
     {
@@ -590,7 +570,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.27",
+      "update": "2026. 11. 27",
       "note": "—"
     },
     {
@@ -600,7 +580,7 @@
       "type": "Keyboard",
       "manufacturer": "KBDfans",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 7",
+      "update": "2026.12.07",
       "note": "—"
     },
     {
@@ -610,7 +590,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 30",
+      "update": "2026.11.30",
       "note": "—"
     },
     {
@@ -621,6 +601,16 @@
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
       "update": "2026. 12. 7",
+      "note": "—"
+    },
+    {
+      "product": "GMK CYL Neon Vice",
+      "gbStart": "2026. 11. 19",
+      "eta": "2027. 6. 30",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "제작 중 / In progress",
+      "update": "2026. 12. 16",
       "note": "—"
     },
     {
@@ -652,6 +642,16 @@
       "status": "제작 중 / In progress",
       "update": "2026. 12. 15",
       "note": "—"
+    },
+    {
+      "product": "GEHIRN60 Barebone Kit",
+      "gbStart": "2026. 1. 19",
+      "eta": "2026. 9. 30",
+      "type": "Keyboard",
+      "manufacturer": "BAIONLENJA",
+      "status": "완료 / DONE",
+      "update": "2026. 12. 16",
+      "note": "6u HHKB Hotswap PCB 생산중. 그 외 주문 12일 발송 / Production of the 6u HHKB Hotswap PCB is underway. Other orders will be dispatched on the 12th."
     }
   ],
   "sentChanges": {
@@ -670,6 +670,13 @@
     "04fb71ad83435e8673394b18": "2026-12-14T02:10:35.539Z",
     "f816f92294a6d7f9d13eee40": "2026-12-14T06:10:43.737Z",
     "319482f2d8a87ac831dd8f5e": "2026-12-14T07:10:32.873Z",
-    "1833bc66bc9cbea1d5b919cb": "2026-12-15T00:10:29.543Z"
+    "1833bc66bc9cbea1d5b919cb": "2026-12-15T00:10:29.543Z",
+    "982af393272274806e1009c0": "2026-12-16T00:50:31.652Z",
+    "916a1f64ea48c9cf0fe2762d": "2026-12-16T00:50:31.881Z",
+    "8a0680695799c0e858f57c53": "2026-12-16T00:50:32.056Z",
+    "e31fbb8d4bc435c576433b28": "2026-12-16T00:50:32.285Z",
+    "0a679f150854573871fcbd4f": "2026-12-16T00:50:32.488Z",
+    "49b1098fd3e40b44934beb0e": "2026-12-16T00:50:33.592Z",
+    "936ac107dcbd2efcb9af6432": "2026-12-16T00:50:33.856Z"
   }
 }
