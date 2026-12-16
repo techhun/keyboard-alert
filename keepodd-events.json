@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T02:10:57.402Z",
+  "updatedAt": "2026-12-16T02:21:11.033Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4478,6 +4478,18 @@
       "status": "판매중",
       "note": "예약판매 미정",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "1b180fd78b634d40bff8cc61b3d0de63",
+      "source": "SWAGKEYS",
+      "name": "스크린샷 2026-12-16 오전 11.15.41",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-16T02:21:11.033Z",
+      "categoryHint": "키캡",
+      "maker": "Swagkeys",
+      "quarter": "Q2",
+      "sourceUrl": "https://swagkeys.notion.site/swg-keycap-roadmap",
       "sourceUrlType": "update"
     }
   ]

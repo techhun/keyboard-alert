@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T02:10:58.774Z",
+  "updatedAt": "2026-12-16T02:21:11.033Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -29,6 +29,7 @@
       "SWG Skeletoon",
       "SWG Rainbow Alert",
       "SWG TARS",
+      "스크린샷 2026-12-16 오전 11.15.41",
       "SWG Midnight Rainbow"
     ],
     "Q3": [
@@ -106,6 +107,11 @@
       "product": "SWG TARS",
       "saleStart": "2026-06-15",
       "saleEnd": "2026-06-29"
+    },
+    "스크린샷20261216오전111541": {
+      "product": "스크린샷 2026-12-16 오전 11.15.41",
+      "saleStart": "",
+      "saleEnd": ""
     },
     "midnightrainbow": {
       "product": "SWG Midnight Rainbow",
@@ -469,7 +475,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-16T02:10:57.384Z",
+    "updatedAt": "2026-12-16T02:21:10.692Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1640,6 +1646,5 @@
     },
     "fallbackSince": {}
   },
-  "keepoddScheduleSeededAt": "2026-12-16T02:10:57.402Z",
   "fallbackSince": {}
 }
