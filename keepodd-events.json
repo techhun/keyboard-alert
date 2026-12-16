@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T04:40:36.265Z",
+  "updatedAt": "2026-12-16T07:40:30.929Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4506,6 +4506,18 @@
       "eta": "2026-12-31",
       "status": "제작 중 / In progress",
       "note": "12월 4주 경 공장에서 지온웍스 배대지로 제품 발송 예정 / Products are scheduled to be dispatched from the factory to the Geonworks distribution centre around the fourth week of December.",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "22457024f27cbd47aefe1cc03cc77a10",
+      "source": "GEONWORKS",
+      "name": "Rien NEX40",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-16T07:40:30.929Z",
+      "categoryHint": "키보드",
+      "maker": "KBDfans",
+      "status": "제작 중 / In progress",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }

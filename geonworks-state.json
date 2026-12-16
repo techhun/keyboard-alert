@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T07:00:45.377Z",
+  "updatedAt": "2026-12-16T07:40:30.929Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -652,6 +652,16 @@
       "status": "제작 중 / In progress",
       "update": "2026. 12. 11",
       "note": "—"
+    },
+    {
+      "product": "Rien NEX40",
+      "gbStart": "",
+      "eta": "",
+      "type": "Keyboard",
+      "manufacturer": "KBDfans",
+      "status": "제작 중 / In progress",
+      "update": "2026. 12. 16",
+      "note": "—"
     }
   ],
   "sentChanges": {
@@ -680,6 +690,7 @@
     "123215764ebef8fc88101b31": "2026-12-16T01:00:49.706Z",
     "ed6e862755b20e75c1dac032": "2026-12-16T01:10:29.115Z",
     "e217218498feee4095d4e12f": "2026-12-16T01:50:34.834Z",
-    "bd964336817a15841e36ecde": "2026-12-16T04:40:36.264Z"
+    "bd964336817a15841e36ecde": "2026-12-16T04:40:36.264Z",
+    "23a09a10dd61fd6f79d2d476": "2026-12-16T07:40:30.928Z"
   }
 }

@@ -1,19 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T06:30:47.549Z",
+  "updatedAt": "2026-12-16T07:40:40.788Z",
   "rows": [
-    {
-      "product": "GMK CYL Neon Vice",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-19",
-      "end": "2026-12-15"
-    },
     {
       "product": "GMK CYL Gorp R2",
       "manufacturer": "GMK",
@@ -156,6 +145,17 @@
       "fixed": "확정 / Fixed",
       "start": "2026-12-14",
       "end": "2027-01-01"
+    },
+    {
+      "product": "Rien NEX40",
+      "manufacturer": "Keynex Studio",
+      "region": "KR/GLOBAL",
+      "saleType": "Group Buy",
+      "type": "Keyboard",
+      "status": "For Sale",
+      "fixed": "확정 / Fixed",
+      "start": "2026-12-16",
+      "end": "2027-01-10"
     }
   ],
   "sentChanges": {
@@ -166,6 +166,8 @@
     "53f35a557bc1e92e5112442f": "2026-12-15T06:20:43.699Z",
     "365d4f929919bae14be277b3": "2026-12-15T06:30:47.190Z",
     "c33d0dd99c38a05a550128de": "2026-12-15T06:30:47.367Z",
-    "7718bc38556ac909f3033ab1": "2026-12-15T06:30:47.548Z"
+    "7718bc38556ac909f3033ab1": "2026-12-15T06:30:47.548Z",
+    "58c79fcb5de3b7d335b8a365": "2026-12-16T07:40:40.474Z",
+    "26678bd120b1fae6818070b5": "2026-12-16T07:40:40.787Z"
   }
 }
