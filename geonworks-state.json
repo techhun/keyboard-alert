@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T07:40:30.929Z",
+  "updatedAt": "2026-12-16T07:50:30.274Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -134,13 +134,23 @@
       "note": "—"
     },
     {
+      "product": "Rien NEX40",
+      "gbStart": "2026. 12. 16",
+      "eta": "2027. 6. 30",
+      "type": "Keyboard",
+      "manufacturer": "Keynex Studio",
+      "status": "판매 중 / GB on sale",
+      "update": "2026. 12. 16",
+      "note": "—"
+    },
+    {
       "product": "GMK TA NEO",
       "gbStart": "2026. 6. 19",
       "eta": "2026. 12. 31",
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026. 12. 16",
+      "update": "2026.12.16",
       "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors"
     },
     {
@@ -150,7 +160,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026.12.16",
+      "update": "2026. 12. 16",
       "note": "—"
     },
     {
@@ -220,7 +230,7 @@
       "type": "Keyboard",
       "manufacturer": "Artifact Inderstry",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 16",
+      "update": "2026.12.16",
       "note": "노벨키에서 지온웍스 배대지로 출발 / Departure from Nobelkey to the Geonworks distribution centre"
     },
     {
@@ -240,7 +250,7 @@
       "type": "Keycap",
       "manufacturer": "Keyreative",
       "status": "제작 중 / In progress",
-      "update": "2026.12.01",
+      "update": "2026. 12. 1",
       "note": "생산 완료. 공장에서 캐논키로 이동 중 / Production complete. Currently en route from the factory to Canonkey."
     },
     {
@@ -440,7 +450,7 @@
       "type": "Desk mat",
       "manufacturer": "GEONWORKS",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 2",
+      "update": "2026.12.02",
       "note": "배대지 도착 / Arrival at the distribution centre"
     },
     {
@@ -450,7 +460,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.09.14",
+      "update": "2026. 9. 14",
       "note": "—"
     },
     {
@@ -570,7 +580,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 4",
+      "update": "2026.11.04",
       "note": "—"
     },
     {
@@ -590,7 +600,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.27",
+      "update": "2026. 11. 27",
       "note": "—"
     },
     {
@@ -650,16 +660,6 @@
       "type": "ETC",
       "manufacturer": "Nuxroskb",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 11",
-      "note": "—"
-    },
-    {
-      "product": "Rien NEX40",
-      "gbStart": "",
-      "eta": "",
-      "type": "Keyboard",
-      "manufacturer": "KBDfans",
-      "status": "제작 중 / In progress",
       "update": "2026. 12. 16",
       "note": "—"
     }
@@ -691,6 +691,8 @@
     "ed6e862755b20e75c1dac032": "2026-12-16T01:10:29.115Z",
     "e217218498feee4095d4e12f": "2026-12-16T01:50:34.834Z",
     "bd964336817a15841e36ecde": "2026-12-16T04:40:36.264Z",
-    "23a09a10dd61fd6f79d2d476": "2026-12-16T07:40:30.928Z"
+    "23a09a10dd61fd6f79d2d476": "2026-12-16T07:40:30.928Z",
+    "9046ee716e14b32002dc85ae": "2026-12-16T07:50:29.728Z",
+    "89a7402f78ce1ea20e3d9fcd": "2026-12-16T07:50:30.273Z"
   }
 }

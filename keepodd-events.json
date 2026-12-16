@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T07:40:30.929Z",
+  "updatedAt": "2026-12-16T07:50:30.274Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4518,6 +4518,52 @@
       "categoryHint": "키보드",
       "maker": "KBDfans",
       "status": "제작 중 / In progress",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "4de7c18ffc535c9597a0413b12def3a1",
+      "source": "GEONWORKS",
+      "name": "Rien NEX40",
+      "eventType": "sale_start_changed",
+      "after": "2026-12-16",
+      "occurredAt": "2026-12-16T07:50:30.274Z",
+      "categoryHint": "키보드",
+      "maker": "Keynex Studio",
+      "saleStart": "2026-12-16",
+      "eta": "2027-06-30",
+      "status": "판매 중 / GB on sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "a7647d65ec9c4d8c89919cdace1e9317",
+      "source": "GEONWORKS",
+      "name": "Rien NEX40",
+      "eventType": "eta_changed",
+      "after": "2027-06-30",
+      "occurredAt": "2026-12-16T07:50:30.274Z",
+      "categoryHint": "키보드",
+      "maker": "Keynex Studio",
+      "saleStart": "2026-12-16",
+      "eta": "2027-06-30",
+      "status": "판매 중 / GB on sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "b1ff042b5c8ce8784bbc6e99733abbba",
+      "source": "GEONWORKS",
+      "name": "Rien NEX40",
+      "eventType": "status_changed",
+      "before": "제작 중 / In progress",
+      "after": "판매 중 / GB on sale",
+      "occurredAt": "2026-12-16T07:50:30.274Z",
+      "categoryHint": "키보드",
+      "maker": "Keynex Studio",
+      "saleStart": "2026-12-16",
+      "eta": "2027-06-30",
+      "status": "판매 중 / GB on sale",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
