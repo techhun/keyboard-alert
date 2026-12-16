@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T14:33:20.561Z",
+  "updatedAt": "2026-12-16T14:44:18.469Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -51,13 +51,6 @@
       "status": "In production.",
       "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/keycult-no-2-tkl"
-    },
-    {
-      "category": "Keyboard",
-      "product": "CLASSIC-TKL Mictlan Edition",
-      "status": "Fulfilled!",
-      "eta": "",
-      "url": "https://novelkeys.com/products/classic-tkl-mictlan-edition-keyboard"
     },
     {
       "category": "Keyboard",
@@ -273,7 +266,7 @@
       "category": "Keycap",
       "product": "CYL Finer Things R2",
       "status": "Shipping to customers.",
-      "eta": "Q4 2026",
+      "eta": "TBD",
       "url": "https://novelkeys.com/products/gmk-cyl-finer-things-r2-keycaps"
     },
     {
@@ -354,13 +347,6 @@
       "url": "https://novelkeys.com/products/finer-things-r2-deskpad"
     },
     {
-      "category": "Deskpad",
-      "product": "Gurokawa Deskpads",
-      "status": "Shipping to customers.",
-      "eta": "TBD",
-      "url": "https://novelkeys.com/products/gurokawa-deskpads"
-    },
-    {
       "category": "Misc.",
       "product": "Keycult Wrist Rests R2",
       "status": "Open for orders",
@@ -417,6 +403,9 @@
     "e86cf0d9f8022c824706a7d1": "2026-12-15T18:21:19.989Z",
     "3268265adffc751114a34972": "2026-12-15T18:21:20.451Z",
     "7449450c8abe3084fe54a115": "2026-12-16T03:01:14.717Z",
-    "7ece235f17464734bba9d814": "2026-12-16T14:33:20.561Z"
+    "7ece235f17464734bba9d814": "2026-12-16T14:33:20.561Z",
+    "faa3dbd71aaee23609b86643": "2026-12-16T14:44:18.008Z",
+    "cfa2f68ce74ff61cd2d4c0f5": "2026-12-16T14:44:18.269Z",
+    "45001f9125b1ace6346ef8e7": "2026-12-16T14:44:18.468Z"
   }
 }
