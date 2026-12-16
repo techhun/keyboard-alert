@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T01:50:34.835Z",
+  "updatedAt": "2026-12-16T02:10:57.402Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4402,6 +4402,83 @@
       "status": "판매 중 / GB on sale",
       "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-gorp-r2-%ED%82%A4%EC%BA%A1/779/category/47/display/1/",
       "sourceUrlType": "product"
+    },
+    {
+      "id": "082cce1c3626e6b6cbf3ba0aed2beaa2",
+      "source": "SWAGKEYS",
+      "name": "Derivative R2",
+      "eventType": "eta_changed",
+      "before": "26년 12월 중순",
+      "after": "26년 12월 말 예상",
+      "occurredAt": "2026-12-16T02:10:57.402Z",
+      "categoryHint": "키보드",
+      "maker": "JJW",
+      "status": "생산 중",
+      "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "0992a7c1e9920476ef49c060de8c24f3",
+      "source": "SWAGKEYS",
+      "name": "Agar Micro",
+      "eventType": "status_changed",
+      "before": "배송 중",
+      "after": "드랍 예정",
+      "occurredAt": "2026-12-16T02:10:57.402Z",
+      "categoryHint": "키보드",
+      "maker": "kbdfans",
+      "saleStart": "2026-07-02",
+      "saleEnd": "2026-07-27",
+      "status": "드랍 예정",
+      "note": "예약판매 2026-07-02 ~ 2026-07-27",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "6b5c8b2484c27f3493e7ddbbe036d230",
+      "source": "SWAGKEYS",
+      "name": "Shy60",
+      "eventType": "status_changed",
+      "before": "배송 중",
+      "after": "드랍 예정",
+      "occurredAt": "2026-12-16T02:10:57.402Z",
+      "categoryHint": "키보드",
+      "maker": "NBH",
+      "saleStart": "2025-12-02",
+      "saleEnd": "2025-12-15",
+      "status": "드랍 예정",
+      "note": "예약판매 2025-12-02 ~ 2025-12-15",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "cadf6644d9000a89b1a7ce0c8f349582",
+      "source": "SWAGKEYS",
+      "name": "Cloudline V2.1",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-16T02:10:57.402Z",
+      "categoryHint": "키보드",
+      "maker": "JJW",
+      "status": "판매중",
+      "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "e8f3e73452368a0f26fb0c701500a49e",
+      "source": "SWAGKEYS",
+      "name": "Cloudline V2.1",
+      "eventType": "status_changed",
+      "before": "생산 중",
+      "after": "판매중",
+      "occurredAt": "2026-12-16T02:10:57.402Z",
+      "categoryHint": "키보드",
+      "maker": "JJW",
+      "status": "판매중",
+      "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
     }
   ]
 }

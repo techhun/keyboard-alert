@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T01:51:10.458Z",
+  "updatedAt": "2026-12-16T02:10:58.774Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -469,7 +469,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-16T01:51:10.445Z",
+    "updatedAt": "2026-12-16T02:10:57.384Z",
     "sources": {
       "reservations": {
         "items": [
@@ -545,7 +545,7 @@
             "brands": [
               "NBH"
             ],
-            "status": "배송 중",
+            "status": "드랍 예정",
             "saleStart": "2025-12-02",
             "saleEnd": "2025-12-15",
             "eta": "26년 3분기 말 예상",
@@ -557,7 +557,7 @@
             "brands": [
               "kbdfans"
             ],
-            "status": "배송 중",
+            "status": "드랍 예정",
             "saleStart": "2026-07-02",
             "saleEnd": "2026-07-27",
             "eta": "26년 4분기",
@@ -581,7 +581,7 @@
             "brands": [
               "JJW"
             ],
-            "status": "생산 중",
+            "status": "판매중",
             "eta": "26년 12월 중순",
             "key": "키보드|cloudline v2.1"
           },
@@ -592,7 +592,7 @@
               "JJW"
             ],
             "status": "생산 중",
-            "eta": "26년 12월 중순",
+            "eta": "26년 12월 말 예상",
             "key": "키보드|derivative r2"
           },
           {
@@ -1640,5 +1640,6 @@
     },
     "fallbackSince": {}
   },
+  "keepoddScheduleSeededAt": "2026-12-16T02:10:57.402Z",
   "fallbackSince": {}
 }
