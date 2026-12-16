@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T00:50:33.857Z",
+  "updatedAt": "2026-12-16T01:00:49.706Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4290,6 +4290,55 @@
       "eta": "2026-12-31",
       "status": "제작 중 / In progress",
       "note": "도장 재작업으로 지연 예상. 27년 1분기 내 발송 예정 / Delays are expected due to re-stamping. Dispatch is scheduled for the first quarter of 27.",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "57083b24ef56c4f2e48e9e125cb956b7",
+      "source": "GEONWORKS",
+      "name": "HAVEN 60",
+      "eventType": "note_changed",
+      "before": "PVD 제품 제외 생산 완료.",
+      "after": "생산 지연으로 27년 1분기 발송 예정. / Due to production delays, dispatch is scheduled for the first quarter of 27.",
+      "occurredAt": "2026-12-16T01:00:49.706Z",
+      "categoryHint": "키보드",
+      "maker": "Atelier",
+      "saleStart": "2025-09-28",
+      "eta": "2026-06-30",
+      "status": "제작 중 / In progress",
+      "note": "생산 지연으로 27년 1분기 발송 예정. / Due to production delays, dispatch is scheduled for the first quarter of 27.",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "c44280a4317b92f7bfb3631ec336f760",
+      "source": "GEONWORKS",
+      "name": "GMK TA NEO",
+      "eventType": "note_changed",
+      "after": "DHL 배송오류 확인 중 / Checking for DHL delivery errors",
+      "occurredAt": "2026-12-16T01:00:49.706Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-06-19",
+      "eta": "2026-12-31",
+      "status": "통관 중 / In Customs Clearance",
+      "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "fa0166d57da8886dbb2678b021cd10ff",
+      "source": "GEONWORKS",
+      "name": "GMK CYL HYPERFUSE ORIGINS R3",
+      "eventType": "note_changed",
+      "after": "DHL 배송오류 확인 중 / Checking for DHL delivery errors",
+      "occurredAt": "2026-12-16T01:00:49.706Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-07-23",
+      "eta": "2026-12-31",
+      "status": "통관 중 / In Customs Clearance",
+      "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }

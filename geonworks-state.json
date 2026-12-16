@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T00:50:33.857Z",
+  "updatedAt": "2026-12-16T01:00:49.706Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -120,8 +120,8 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026. 12. 1",
-      "note": "—"
+      "update": "2026. 12. 16",
+      "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors"
     },
     {
       "product": "GMK Analog Dreams R3",
@@ -140,8 +140,8 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026. 12. 1",
-      "note": "—"
+      "update": "2026. 12. 16",
+      "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors"
     },
     {
       "product": "GMK CYL MOTIF",
@@ -160,8 +160,8 @@
       "type": "Keyboard",
       "manufacturer": "Atelier",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 14",
-      "note": "PVD 제품 제외 생산 완료."
+      "update": "2026. 12. 16",
+      "note": "생산 지연으로 27년 1분기 발송 예정. / Due to production delays, dispatch is scheduled for the first quarter of 27."
     },
     {
       "product": "Cloudnine R2",
@@ -640,18 +640,18 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 15",
+      "update": "2026. 12. 16",
       "note": "—"
     },
     {
-      "product": "GEHIRN60 Barebone Kit",
-      "gbStart": "2026. 1. 19",
-      "eta": "2026. 9. 30",
-      "type": "Keyboard",
-      "manufacturer": "BAIONLENJA",
-      "status": "완료 / DONE",
+      "product": "MERISI Longhi",
+      "gbStart": "",
+      "eta": "",
+      "type": "",
+      "manufacturer": "",
+      "status": "",
       "update": "2026. 12. 16",
-      "note": "6u HHKB Hotswap PCB 생산중. 그 외 주문 12일 발송 / Production of the 6u HHKB Hotswap PCB is underway. Other orders will be dispatched on the 12th."
+      "note": "—"
     }
   ],
   "sentChanges": {
@@ -677,6 +677,12 @@
     "e31fbb8d4bc435c576433b28": "2026-12-16T00:50:32.285Z",
     "0a679f150854573871fcbd4f": "2026-12-16T00:50:32.488Z",
     "49b1098fd3e40b44934beb0e": "2026-12-16T00:50:33.592Z",
-    "936ac107dcbd2efcb9af6432": "2026-12-16T00:50:33.856Z"
+    "936ac107dcbd2efcb9af6432": "2026-12-16T00:50:33.856Z",
+    "daad504f7ed37b2e9cc1cc26": "2026-12-16T01:00:48.727Z",
+    "888d4482480c65cf5c5ba397": "2026-12-16T01:00:48.867Z",
+    "417c2847030f93a9b7d7379a": "2026-12-16T01:00:49.130Z",
+    "dfe216608f63cddc8bcf6eb5": "2026-12-16T01:00:49.368Z",
+    "20664c88cc1ec9057e84d581": "2026-12-16T01:00:49.520Z",
+    "123215764ebef8fc88101b31": "2026-12-16T01:00:49.706Z"
   }
 }
