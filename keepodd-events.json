@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T07:50:30.274Z",
+  "updatedAt": "2026-12-17T07:20:31.606Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4564,6 +4564,35 @@
       "saleStart": "2026-12-16",
       "eta": "2027-06-30",
       "status": "판매 중 / GB on sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "6c7f44622b670ae5495ed14c5455a782",
+      "source": "GEONWORKS",
+      "name": "Black Snail Deskmat",
+      "eventType": "status_changed",
+      "before": "제작 중 / In progress",
+      "after": "검수 중 / Inspecting",
+      "occurredAt": "2026-12-17T07:20:31.606Z",
+      "maker": "GEONWORKS",
+      "saleStart": "2026-08-21",
+      "eta": "2026-12-31",
+      "status": "검수 중 / Inspecting",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "b1bd989d96d8dc59afa684973559bb5b",
+      "source": "GEONWORKS",
+      "name": "Black Snail Deskmat",
+      "eventType": "note_changed",
+      "before": "배대지 도착 / Arrival at the distribution centre",
+      "occurredAt": "2026-12-17T07:20:31.606Z",
+      "maker": "GEONWORKS",
+      "saleStart": "2026-08-21",
+      "eta": "2026-12-31",
+      "status": "검수 중 / Inspecting",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }

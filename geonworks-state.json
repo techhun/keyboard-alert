@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-17T01:20:32.162Z",
+  "updatedAt": "2026-12-17T07:20:31.606Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -10,7 +10,7 @@
       "type": "Keyboard",
       "manufacturer": "TYPFACE",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 16",
+      "update": "2026. 12. 17",
       "note": "목재부품 교체분 수령 후 발송예정. 12월 말 경 생산 완료 예정./ We plan to dispatch the order once we have received the replacement wooden parts. Production is expected to be completed around the end of December."
     },
     {
@@ -42,6 +42,16 @@
       "status": "검수 중 / Inspecting",
       "update": "2026. 12. 9",
       "note": "슬리브 통관중 /Sleeves are currently being cleared through customs"
+    },
+    {
+      "product": "Black Snail Deskmat",
+      "gbStart": "2026. 8. 21",
+      "eta": "2026. 12. 31",
+      "type": "Desk mat",
+      "manufacturer": "GEONWORKS",
+      "status": "검수 중 / Inspecting",
+      "update": "2026. 12. 17",
+      "note": "—"
     },
     {
       "product": "DCS NIGHTS",
@@ -140,7 +150,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026. 12. 16",
+      "update": "2026.12.16",
       "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors"
     },
     {
@@ -150,7 +160,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026.12.16",
+      "update": "2026. 12. 16",
       "note": "—"
     },
     {
@@ -220,7 +230,7 @@
       "type": "Keyboard",
       "manufacturer": "Artifact Inderstry",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 16",
+      "update": "2026.12.16",
       "note": "노벨키에서 지온웍스 배대지로 출발 / Departure from Nobelkey to the Geonworks distribution centre"
     },
     {
@@ -240,7 +250,7 @@
       "type": "Keycap",
       "manufacturer": "Keyreative",
       "status": "제작 중 / In progress",
-      "update": "2026.12.01",
+      "update": "2026. 12. 1",
       "note": "생산 완료. 공장에서 캐논키로 이동 중 / Production complete. Currently en route from the factory to Canonkey."
     },
     {
@@ -432,16 +442,6 @@
       "status": "제작 중 / In progress",
       "update": "2026. 9. 21",
       "note": "—"
-    },
-    {
-      "product": "Black Snail Deskmat",
-      "gbStart": "2026. 8. 21",
-      "eta": "2026. 12. 31",
-      "type": "Desk mat",
-      "manufacturer": "GEONWORKS",
-      "status": "제작 중 / In progress",
-      "update": "2026. 12. 2",
-      "note": "배대지 도착 / Arrival at the distribution centre"
     },
     {
       "product": "GMK CYL Orange Alert",
@@ -683,6 +683,8 @@
     "23a09a10dd61fd6f79d2d476": "2026-12-16T07:40:30.928Z",
     "9046ee716e14b32002dc85ae": "2026-12-16T07:50:29.728Z",
     "89a7402f78ce1ea20e3d9fcd": "2026-12-16T07:50:30.273Z",
-    "7f6add4c8a989ebe1372e92c": "2026-12-17T01:20:32.161Z"
+    "7f6add4c8a989ebe1372e92c": "2026-12-17T01:20:32.161Z",
+    "6bdd6c48ba0b4407115e01b2": "2026-12-17T07:20:31.394Z",
+    "081aceb9ccfb1807fe72020a": "2026-12-17T07:20:31.605Z"
   }
 }
