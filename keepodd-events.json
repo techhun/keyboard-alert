@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T07:20:31.606Z",
+  "updatedAt": "2026-12-17T23:50:29.349Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4591,6 +4591,21 @@
       "occurredAt": "2026-12-17T07:20:31.606Z",
       "maker": "GEONWORKS",
       "saleStart": "2026-08-21",
+      "eta": "2026-12-31",
+      "status": "검수 중 / Inspecting",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "2bc1323289762504183fa323f4433826",
+      "source": "GEONWORKS",
+      "name": "KB-40",
+      "eventType": "status_changed",
+      "before": "제작 중 / In progress",
+      "after": "검수 중 / Inspecting",
+      "occurredAt": "2026-12-17T23:50:29.349Z",
+      "categoryHint": "키보드",
+      "saleStart": "2026-06-04",
       "eta": "2026-12-31",
       "status": "검수 중 / Inspecting",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
