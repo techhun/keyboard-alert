@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T23:50:29.349Z",
+  "updatedAt": "2026-12-18T04:30:47.669Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4606,6 +4606,37 @@
       "occurredAt": "2026-12-17T23:50:29.349Z",
       "categoryHint": "키보드",
       "saleStart": "2026-06-04",
+      "eta": "2026-12-31",
+      "status": "검수 중 / Inspecting",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "98efcea1ea8a999baf428b55287a2b50",
+      "source": "GEONWORKS",
+      "name": "GMK CYL Noire R2",
+      "eventType": "note_changed",
+      "before": "슬리브 통관중 /Sleeves are currently being cleared through customs",
+      "occurredAt": "2026-12-18T04:30:47.669Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-07-20",
+      "eta": "2026-12-31",
+      "status": "검수 중 / Inspecting",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "aff94d08bcd56000662656112113ccdf",
+      "source": "GEONWORKS",
+      "name": "GMK Analog Dreams R3",
+      "eventType": "status_changed",
+      "before": "통관 중 / In Customs Clearance",
+      "after": "검수 중 / Inspecting",
+      "occurredAt": "2026-12-18T04:30:47.669Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-07-03",
       "eta": "2026-12-31",
       "status": "검수 중 / Inspecting",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",

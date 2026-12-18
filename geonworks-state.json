@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-18T03:20:36.468Z",
+  "updatedAt": "2026-12-18T04:30:47.669Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -44,14 +44,24 @@
       "note": "—"
     },
     {
+      "product": "GMK Analog Dreams R3",
+      "gbStart": "2026. 7. 3",
+      "eta": "2026. 12. 31",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "검수 중 / Inspecting",
+      "update": "2026. 12. 18",
+      "note": "—"
+    },
+    {
       "product": "GMK CYL Noire R2",
       "gbStart": "2026. 7. 20",
       "eta": "2026. 12. 31",
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 9",
-      "note": "슬리브 통관중 /Sleeves are currently being cleared through customs"
+      "update": "2026. 12. 18",
+      "note": "—"
     },
     {
       "product": "Black Snail Deskmat",
@@ -140,7 +150,7 @@
       "type": "Keyboard",
       "manufacturer": "Keynex Studio",
       "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 16",
+      "update": "2026.12.16",
       "note": "—"
     },
     {
@@ -150,18 +160,8 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026.12.16",
-      "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors"
-    },
-    {
-      "product": "GMK Analog Dreams R3",
-      "gbStart": "2026. 7. 3",
-      "eta": "2026. 12. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "통관 중 / In Customs Clearance",
       "update": "2026. 12. 16",
-      "note": "—"
+      "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors"
     },
     {
       "product": "GMK CYL HYPERFUSE ORIGINS R3",
@@ -687,6 +687,8 @@
     "081aceb9ccfb1807fe72020a": "2026-12-17T07:20:31.605Z",
     "1b3bc828706410d0a6679de3": "2026-12-17T23:50:29.178Z",
     "928e393b125c2292c7102d5e": "2026-12-17T23:50:29.348Z",
-    "055a5a5f26f203096b926d41": "2026-12-18T00:01:18.512Z"
+    "055a5a5f26f203096b926d41": "2026-12-18T00:01:18.512Z",
+    "083c02dbaabde2a04d679ee1": "2026-12-18T04:30:47.378Z",
+    "d500ec78e1445e820c5c8e43": "2026-12-18T04:30:47.669Z"
   }
 }
