@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-17T23:50:29.349Z",
+  "updatedAt": "2026-12-18T00:01:18.513Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -230,7 +230,7 @@
       "type": "Keyboard",
       "manufacturer": "Artifact Inderstry",
       "status": "제작 중 / In progress",
-      "update": "2026.12.16",
+      "update": "2026.12.18",
       "note": "노벨키에서 지온웍스 배대지로 출발 / Departure from Nobelkey to the Geonworks distribution centre"
     },
     {
@@ -687,6 +687,7 @@
     "6bdd6c48ba0b4407115e01b2": "2026-12-17T07:20:31.394Z",
     "081aceb9ccfb1807fe72020a": "2026-12-17T07:20:31.605Z",
     "1b3bc828706410d0a6679de3": "2026-12-17T23:50:29.178Z",
-    "928e393b125c2292c7102d5e": "2026-12-17T23:50:29.348Z"
+    "928e393b125c2292c7102d5e": "2026-12-17T23:50:29.348Z",
+    "055a5a5f26f203096b926d41": "2026-12-18T00:01:18.512Z"
   }
 }
