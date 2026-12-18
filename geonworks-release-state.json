@@ -1,30 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-17T04:20:37.650Z",
+  "updatedAt": "2026-12-18T00:50:36.225Z",
   "rows": [
-    {
-      "product": "GMK CYL Gorp R2",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-12-07",
-      "end": "2026-12-17"
-    },
-    {
-      "product": "CAT 60",
-      "manufacturer": "KBDfans",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keyboard",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-24",
-      "end": "2026-12-17"
-    },
     {
       "product": "DCS NIGHTS",
       "manufacturer": "Signature Plastics",
@@ -167,6 +145,8 @@
     "c33d0dd99c38a05a550128de": "2026-12-15T06:30:47.367Z",
     "7718bc38556ac909f3033ab1": "2026-12-15T06:30:47.548Z",
     "58c79fcb5de3b7d335b8a365": "2026-12-16T07:40:40.474Z",
-    "26678bd120b1fae6818070b5": "2026-12-16T07:40:40.787Z"
+    "26678bd120b1fae6818070b5": "2026-12-16T07:40:40.787Z",
+    "edb4a0e3d1856ed4444c6e7b": "2026-12-18T00:50:36.055Z",
+    "fb51207de69e27db6c84f227": "2026-12-18T00:50:36.225Z"
   }
 }
