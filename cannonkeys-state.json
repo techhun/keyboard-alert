@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-15T19:42:50.419Z",
+  "updatedAt": "2026-12-18T21:13:48.802Z",
   "rows": [
     {
       "id": 385,
@@ -11,9 +11,9 @@
       "startDate": "2026-09-28",
       "endDate": "2026-12-28",
       "eta": "December 2026",
-      "latestUpdateId": 1950,
-      "latestUpdateDate": "2026-11-12",
-      "latestUpdateDescription": "GB has concluded."
+      "latestUpdateId": 2037,
+      "latestUpdateDate": "2026-12-18",
+      "latestUpdateDescription": "The order was placed shortly after the GB ended and the deskmats are in the production queue."
     },
     {
       "id": 384,
@@ -35,9 +35,9 @@
       "startDate": "2026-10-02",
       "endDate": "2026-11-02",
       "eta": "March 2027",
-      "latestUpdateId": 1948,
-      "latestUpdateDate": "2026-11-06",
-      "latestUpdateDescription": "GB has concluded."
+      "latestUpdateId": 2039,
+      "latestUpdateDate": "2026-12-18",
+      "latestUpdateDescription": "GMK Rainy Day R3 is in the production queue."
     },
     {
       "id": 350,
@@ -95,21 +95,21 @@
       "startDate": "2026-07-10",
       "endDate": "2026-08-09",
       "eta": "",
-      "latestUpdateId": 1954,
-      "latestUpdateDate": "2026-11-13",
-      "latestUpdateDescription": "Blaine V2: SE is currently in production!"
+      "latestUpdateId": 2038,
+      "latestUpdateDate": "2026-12-18",
+      "latestUpdateDescription": "Blaine V2: SE is still in production!"
     },
     {
       "id": 343,
       "displayName": "DCS Handarbeit",
       "category": "keyset",
-      "status": "ordered",
+      "status": "manufacturing",
       "startDate": "2026-06-19",
       "endDate": "2026-07-19",
-      "eta": "",
-      "latestUpdateId": 1956,
-      "latestUpdateDate": "2026-11-13",
-      "latestUpdateDescription": "The current status for DCS Handarbeit has not changed since our last update. For reference, the order has been placed."
+      "eta": "Q1 2027",
+      "latestUpdateId": 2036,
+      "latestUpdateDate": "2026-12-18",
+      "latestUpdateDescription": "The current estimated time for completion of DCS Handarbeit is 2-3 weeks. Once production is finished the caps will then be packed and shipped over to CannonKeys! Since SP is located within the USA, shipping will be much quicker than other manufacturers."
     },
     {
       "id": 339,
@@ -310,10 +310,10 @@
       "status": "en_route",
       "startDate": "2026-03-31",
       "endDate": "2026-04-14",
-      "eta": "Aug/Sept 2026",
-      "latestUpdateId": 1952,
-      "latestUpdateDate": "2026-11-12",
-      "latestUpdateDescription": "Production of PAPER65 has completed and units are being shipped to us via sea shipping!"
+      "eta": "Q1 2027",
+      "latestUpdateId": 2035,
+      "latestUpdateDate": "2026-12-18",
+      "latestUpdateDescription": "PAPER65 units are still on the way to us via sea shipping. We expect to receive the shipment in the next 4 weeks."
     },
     {
       "id": 265,
@@ -322,10 +322,10 @@
       "status": "manufacturing",
       "startDate": "2026-03-26",
       "endDate": "2026-04-13",
-      "eta": "Late Q3 / Early Q4 2026",
-      "latestUpdateId": 1951,
-      "latestUpdateDate": "2026-11-12",
-      "latestUpdateDescription": "The manufacturer is estimating that they will finish in 1-2 weeks and will ship sets via sea shipping to CannonKeys in the weeks to follow."
+      "eta": "Q1 2027",
+      "latestUpdateId": 2034,
+      "latestUpdateDate": "2026-12-18",
+      "latestUpdateDescription": "Production of KAP Ghost has now completed, and we are currently arranging sea shipping for our sets. Once shipped, we expect the sets to arrive in 6-8 weeks."
     },
     {
       "id": 264,
@@ -611,9 +611,9 @@
       "startDate": "2025-10-31",
       "endDate": "2025-12-03",
       "eta": "Q1 2027",
-      "latestUpdateId": 1955,
-      "latestUpdateDate": "2026-11-13",
-      "latestUpdateDescription": "Case production for the Minimi40 is currently underway! Once production is complete packing will begin, and as soon as we have an ETA we will share it."
+      "latestUpdateId": 2032,
+      "latestUpdateDate": "2026-12-18",
+      "latestUpdateDescription": "Case production for the Minimi40 is complete! Packaging has been underway for accessories/addons, and the case/keyboard assembly is scheduled to occur within the next 1-2 weeks."
     },
     {
       "id": 238,
@@ -694,10 +694,10 @@
       "status": "en_route",
       "startDate": "2025-09-19",
       "endDate": "2025-10-20",
-      "eta": "Q4 2026",
-      "latestUpdateId": 1953,
-      "latestUpdateDate": "2026-11-07",
-      "latestUpdateDescription": "A partial shipment of the Altair + Altair-X R2 is currently on its way to us via sea freight, and we expect it to arrive at our facility in 6 to 8 weeks. Regarding the remaining missing parts (mentioned in our October 19th update), our manufacturer has provided a revised production ETA of about 6 weeks. To prevent any further delays, we will be shipping these final components via air freight as soon as production wraps up."
+      "eta": "Q1 2027",
+      "latestUpdateId": 2033,
+      "latestUpdateDate": "2026-12-18",
+      "latestUpdateDescription": "The initial partial shipment is well underway, and we should receive it within 4 weeks. The remaining missing parts we mentioned in our last communication have already been completed and are being shipped to us via air express. These parts should arrive ahead of the initial shipment, meaning no delay in getting these boards out to you should occur."
     },
     {
       "id": 231,
@@ -3449,6 +3449,14 @@
     }
   ],
   "sentChanges": {
-    "e2e329cecffef258e97b0e4a": "2026-12-14T20:41:04.956Z"
+    "e2e329cecffef258e97b0e4a": "2026-12-14T20:41:04.956Z",
+    "ebadb5797dcf32e39ab873ff": "2026-12-18T21:13:47.125Z",
+    "b5d6b74cc58da87bf037afcc": "2026-12-18T21:13:47.406Z",
+    "dceb053841abdac981854dca": "2026-12-18T21:13:47.528Z",
+    "cf5ce486c361cc2d15e9da5a": "2026-12-18T21:13:47.885Z",
+    "63f14866501a64fca3163843": "2026-12-18T21:13:48.010Z",
+    "64bc6748055de771850ec508": "2026-12-18T21:13:48.184Z",
+    "b4dbe1a9b8fa288907a98a2b": "2026-12-18T21:13:48.580Z",
+    "471880d8fed7d2b63a0ec7a8": "2026-12-18T21:13:48.801Z"
   }
 }
