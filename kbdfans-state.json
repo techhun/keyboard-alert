@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T01:01:20.522Z",
+  "updatedAt": "2026-12-18T05:52:47.850Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -17,13 +17,13 @@
     {
       "category": "KEYBOARDS",
       "product": "CAT 60% KEYBOARD KIT",
-      "status": "Group buy",
+      "status": "Order tally",
       "eta": "Q2 2027",
-      "progress": 50,
-      "summary": "",
-      "latestUpdateDate": "",
-      "latestUpdateTitle": "",
-      "latestUpdateBody": ""
+      "progress": 70,
+      "summary": "Tallying the orders",
+      "latestUpdateDate": "2026-12-18",
+      "latestUpdateTitle": "Project update",
+      "latestUpdateBody": "Tallying the orders"
     },
     {
       "category": "KEYBOARDS",
@@ -634,6 +634,7 @@
   "sentChanges": {
     "52fa8313f65430688a88d708": "2026-12-14T00:43:08.426Z",
     "33b9cc21a719996e72533dbf": "2026-12-14T01:42:35.578Z",
-    "ecf78ae1ff784449e6aeb4cd": "2026-12-15T08:31:22.286Z"
+    "ecf78ae1ff784449e6aeb4cd": "2026-12-15T08:31:22.286Z",
+    "b642bcd8366fbf6a8f61c7e3": "2026-12-18T05:52:47.849Z"
   }
 }

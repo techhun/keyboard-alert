@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-18T04:30:47.669Z",
+  "updatedAt": "2026-12-18T05:50:40.050Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -250,8 +250,8 @@
       "type": "Keycap",
       "manufacturer": "Keyreative",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
-      "note": "생산 완료. 공장에서 캐논키로 이동 중 / Production complete. Currently en route from the factory to Canonkey."
+      "update": "2026. 12. 18",
+      "note": "지온웍스 배대지 도착 / Arrival at the Geonworks distribution centre"
     },
     {
       "product": "RF-8X",
@@ -689,6 +689,7 @@
     "928e393b125c2292c7102d5e": "2026-12-17T23:50:29.348Z",
     "055a5a5f26f203096b926d41": "2026-12-18T00:01:18.512Z",
     "083c02dbaabde2a04d679ee1": "2026-12-18T04:30:47.378Z",
-    "d500ec78e1445e820c5c8e43": "2026-12-18T04:30:47.669Z"
+    "d500ec78e1445e820c5c8e43": "2026-12-18T04:30:47.669Z",
+    "fb436cb8c40e2a53e5479782": "2026-12-18T05:50:40.049Z"
   }
 }

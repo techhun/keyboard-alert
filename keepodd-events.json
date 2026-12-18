@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T04:30:47.669Z",
+  "updatedAt": "2026-12-18T05:50:40.050Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4639,6 +4639,23 @@
       "saleStart": "2026-07-03",
       "eta": "2026-12-31",
       "status": "검수 중 / Inspecting",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "07ecb00e34043b68f833688a8d760f93",
+      "source": "GEONWORKS",
+      "name": "PBS-Retro S.M AG",
+      "eventType": "note_changed",
+      "before": "생산 완료. 공장에서 캐논키로 이동 중 / Production complete. Currently en route from the factory to Canonkey.",
+      "after": "지온웍스 배대지 도착 / Arrival at the Geonworks distribution centre",
+      "occurredAt": "2026-12-18T05:50:40.050Z",
+      "categoryHint": "키캡",
+      "maker": "Keyreative",
+      "saleStart": "2026-04-17",
+      "eta": "2026-09-30",
+      "status": "제작 중 / In progress",
+      "note": "지온웍스 배대지 도착 / Arrival at the Geonworks distribution centre",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
