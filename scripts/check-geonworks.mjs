@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import { chromium } from 'playwright';
-import { assertGbRowAssociations, bulkChangeInfo, changeId, changeSignature, clean, diffGeonworksFields, normalizeKey, pruneSentChanges, parseGbGvizResponse, toGbRows, validateGbRows } from './geonworks-safety.mjs';
-import { buildGeonworksKeepoddEvents, commitStateAndKeepoddEvents, enrichKeepoddEventSourceUrls } from './lib/keepodd-events.mjs';
+import { assertGbRowAssociations, bulkChangeInfo, changeId, changeSignature, clean, diffGeonworksFields, normalizeKey, normalizeProductKey, pruneSentChanges, parseGbGvizResponse, toGbRows, validateGbRows } from './geonworks-safety.mjs';
+import { buildGeonworksKeepoddEvents, attachCatalogThumbnails, commitStateAndKeepoddEvents, enrichKeepoddEventSourceUrls, fetchProductCatalog } from './lib/keepodd-events.mjs';
+import { checkedAtNeedsRefresh } from './lib/checked-state.mjs';
 
 const PAGE_URL = 'https://geonworks.kr/customhtml/GB_schedule.html';
 const DATA_URL = 'https://docs.google.com/spreadsheets/d/1i9SK14aWxpElXrjMinidKjVCXDi1XXBQSZJVB7ocbJk/gviz/tq?tqx=out:json&sheet=GB%20Schedule';
@@ -123,18 +124,32 @@ function loadState() {
   }
 }
 
-function statePayload(rows, sentChanges = {}, updatedAt = new Date().toISOString()) {
+function statePayload(rows, sentChanges = {}, updatedAt = new Date().toISOString(), checkedAt = updatedAt) {
   return {
     version: 1,
     initialized: true,
     updatedAt,
+    checkedAt,
     rows,
     sentChanges: pruneSentChanges(sentChanges)
   };
 }
 
-function saveState(rows, sentChanges = {}) {
-  fs.writeFileSync(STATE_PATH, JSON.stringify(statePayload(rows, sentChanges), null, 2) + '\n');
+function saveState(rows, sentChanges = {}, { updatedAt, checkedAt } = {}) {
+  const now = new Date().toISOString();
+  fs.writeFileSync(STATE_PATH, JSON.stringify(
+    statePayload(rows, sentChanges, updatedAt || now, checkedAt || now), null, 2
+  ) + '\n');
+}
+
+// 카탈로그 썸네일을 행에 붙인다. 실패하면 기존 행(이전 썸네일 포함)을 그대로 쓴다.
+async function withThumbnails(rows) {
+  try {
+    return attachCatalogThumbnails('GEONWORKS', rows, await fetchProductCatalog('GEONWORKS'));
+  } catch (error) {
+    console.warn(`GEONWORKS thumbnail lookup failed; keeping rows as-is: ${error?.message || error}`);
+    return rows;
+  }
 }
 
 async function advanceStateWithKeepoddEvents(rows, sentChanges, changes) {
@@ -143,7 +158,7 @@ async function advanceStateWithKeepoddEvents(rows, sentChanges, changes) {
   const events = await enrichKeepoddEventSourceUrls(candidates);
   const merged = commitStateAndKeepoddEvents({
     statePath: STATE_PATH,
-    stateValue: statePayload(rows, sentChanges, occurredAt),
+    stateValue: statePayload(await withThumbnails(rows), sentChanges, occurredAt, occurredAt),
     events,
     now: occurredAt
   });
@@ -153,13 +168,13 @@ async function advanceStateWithKeepoddEvents(rows, sentChanges, changes) {
 function buildMap(rows) {
   const nameCounts = new Map();
   for (const row of rows) {
-    const name = normalizeKey(row.product);
+    const name = normalizeProductKey(row.product, row.manufacturer);
     nameCounts.set(name, (nameCounts.get(name) || 0) + 1);
   }
 
   const map = new Map();
   for (const row of rows) {
-    const name = normalizeKey(row.product);
+    const name = normalizeProductKey(row.product, row.manufacturer);
     const key = nameCounts.get(name) > 1
       ? `${name}|${normalizeKey(row.manufacturer)}|${normalizeKey(row.gbStart)}`
       : name;
@@ -285,7 +300,7 @@ let sentChanges = pruneSentChanges(state?.sentChanges || {});
 
 if (!state?.initialized || previousRows.length === 0) {
   console.log(`Baseline initialization: storing ${rows.length} GEONWORKS rows without notifying.`);
-  saveState(rows, sentChanges);
+  saveState(await withThumbnails(rows), sentChanges);
   process.exit(0);
 }
 
@@ -340,8 +355,18 @@ for (const change of changes) {
 }
 
 if (changes.length === 0) {
-  if (JSON.stringify(sentChanges) !== JSON.stringify(state?.sentChanges || {})) saveState(previousRows, sentChanges);
-  console.log('No GEONWORKS state update needed.');
+  // 무변동이어도 날짜가 바뀌면 checkedAt만 갱신해 저장한다(하루 1회 커밋).
+  // updatedAt(내용 변동 시각)은 그대로 둔다.
+  const sentChanged = JSON.stringify(sentChanges) !== JSON.stringify(state?.sentChanges || {});
+  if (sentChanged || checkedAtNeedsRefresh(state?.checkedAt)) {
+    saveState(await withThumbnails(previousRows), sentChanges, {
+      updatedAt: state?.updatedAt || new Date().toISOString(),
+      checkedAt: new Date().toISOString()
+    });
+    console.log('GEONWORKS checkedAt refreshed without content changes.');
+  } else {
+    console.log('No GEONWORKS state update needed.');
+  }
   process.exit(0);
 }
 
@@ -358,7 +383,10 @@ if (!DISCORD_WEBHOOK_URL) {
 for (const change of pendingChanges) {
   await notify(change);
   sentChanges[changeId(change)] = new Date().toISOString();
-  saveState(previousRows, sentChanges);
+  saveState(previousRows, sentChanges, {
+    updatedAt: state?.updatedAt || new Date().toISOString(),
+    checkedAt: new Date().toISOString()
+  });
 }
 
 await advanceStateWithKeepoddEvents(rows, sentChanges, changes);

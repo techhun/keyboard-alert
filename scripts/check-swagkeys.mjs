@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
-import { buildSwagkeysKeepoddEvents, buildSwagkeysScheduleKeepoddEvents, canonicalProductKey, commitStateAndKeepoddEvents, enrichKeepoddEventSourceUrls } from './lib/keepodd-events.mjs';
+import { attachCatalogThumbnails, buildSwagkeysKeepoddEvents, buildSwagkeysScheduleKeepoddEvents, canonicalProductKey, commitStateAndKeepoddEvents, enrichKeepoddEventSourceUrls, fetchProductCatalog } from './lib/keepodd-events.mjs';
+import { checkedAtNeedsRefresh } from './lib/checked-state.mjs';
 import {
   SCHEDULE_SOURCES,
   diffScheduleItems,
@@ -90,7 +91,14 @@ function comparableFieldValue(fieldKey, value) {
 }
 
 const INVALID_ROADMAP_RE = /^(?:불러오는 중(?:\.{3})?|loading(?:\.{3})?|결과 없음|no results|문제 발생|다시 시도하기|something went wrong|try again)$/i;
-const isInvalidRoadmapValue = (value) => INVALID_ROADMAP_RE.test(clean(value));
+// 로드맵 표에 섞여 들어오는 이미지 행 제목(예: '스크린샷 2026-12-16 오전 11.15.41')과
+// 이미지 파일명은 상품이 아니다.
+const NON_PRODUCT_IMAGE_RE = /^(?:스크린샷|screenshot)\s+\d{4}-\d{2}-\d{2}\b/i;
+const IMAGE_FILENAME_RE = /\.(?:png|jpe?g|gif|webp|heic|heif|avif|bmp|tiff?)$/i;
+export const isInvalidRoadmapValue = (value) => {
+  const text = clean(value);
+  return INVALID_ROADMAP_RE.test(text) || NON_PRODUCT_IMAGE_RE.test(text) || IMAGE_FILENAME_RE.test(text);
+};
 const quarterSnapshotIsValid = (quarters) => QUARTERS.every((quarter) => {
   const products = quarters?.[quarter];
   return Array.isArray(products)
@@ -166,7 +174,7 @@ async function extractRoadmap(page) {
     scanCount = step + 1;
     const found = await page.evaluate(() => {
       const tidy = (value) => String(value ?? '').replace(/\r/g, '').trim();
-      const invalid = /^(?:불러오는 중(?:\.{3})?|loading(?:\.{3})?|결과 없음|no results|문제 발생|다시 시도하기|something went wrong|try again)$/i;
+      const invalid = /^(?:불러오는 중(?:\.{3})?|loading(?:\.{3})?|결과 없음|no results|문제 발생|다시 시도하기|something went wrong|try again)$|^(?:스크린샷|screenshot)\s+\d{4}-\d{2}-\d{2}\b|\.(?:png|jpe?g|gif|webp|heic|heif|avif|bmp|tiff?)$/i;
       const result = {};
 
       for (const block of document.querySelectorAll('.notion-collection_view-block')) {
@@ -885,11 +893,12 @@ function loadState() {
   }
 }
 
-function statePayload(snapshot, updatedAt = new Date().toISOString()) {
+function statePayload(snapshot, updatedAt = new Date().toISOString(), checkedAt = updatedAt) {
   return {
     version: 1,
     initialized: true,
     updatedAt,
+    checkedAt,
     roadmapLayoutVersion: snapshot.roadmapLayoutVersion || 1,
     gbStartsNotified: snapshot.gbStartsNotified || {},
     announcement: snapshot.announcement,
@@ -902,8 +911,35 @@ function statePayload(snapshot, updatedAt = new Date().toISOString()) {
   };
 }
 
-function saveState(snapshot) {
-  fs.writeFileSync(STATE_PATH, JSON.stringify(statePayload(snapshot), null, 2) + '\n');
+function saveState(snapshot, { updatedAt, checkedAt } = {}) {
+  const now = new Date().toISOString();
+  fs.writeFileSync(STATE_PATH, JSON.stringify(
+    statePayload(snapshot, updatedAt || now, checkedAt || now), null, 2
+  ) + '\n');
+}
+
+// products.json 썸네일을 행·로드맵 날짜·일정 품목에 붙인다. 실패하면 원본 유지.
+async function withThumbnails(snapshot) {
+  try {
+    const catalog = await fetchProductCatalog('SWAGKEYS');
+    snapshot.rows = attachCatalogThumbnails('SWAGKEYS', snapshot.rows || [], catalog);
+    if (snapshot.roadmapDates) {
+      const entries = Object.entries(snapshot.roadmapDates).map(([key, value]) => ({ key, ...value }));
+      for (const entry of attachCatalogThumbnails('SWAGKEYS', entries, catalog)) {
+        const { key, ...value } = entry;
+        snapshot.roadmapDates[key] = value;
+      }
+    }
+    for (const source of Object.values(snapshot.schedule?.sources || {})) {
+      if (Array.isArray(source?.items)) {
+        source.items = attachCatalogThumbnails('SWAGKEYS', source.items, catalog,
+          (item) => item?.product, (item) => item?.brands?.[0]);
+      }
+    }
+  } catch (error) {
+    console.warn(`SWAGKEYS thumbnail lookup failed; keeping snapshot as-is: ${error?.message || error}`);
+  }
+  return snapshot;
 }
 
 // 예약판매 표가 Keepodd 이벤트로 연결되기 전부터 표에 있던 품목은 added diff가 없어
@@ -916,6 +952,7 @@ async function seedReservationScheduleKeepoddEvents(snapshot, scheduleEvents) {
 
 async function advanceStateWithKeepoddEvents(snapshot, quarterChanges, changes, starts = [], scheduleEvents = null) {
   const occurredAt = new Date().toISOString();
+  await withThumbnails(snapshot);
   const candidates = buildSwagkeysKeepoddEvents({ changes, quarterChanges, starts, snapshot, occurredAt });
   // 예약판매 품목 현황(NEO80 Cu·GMK Liminal·GMK CYL Purple 등)은 로드맵과 다른 표라
   // 별도 빌더로 Keepodd 이벤트를 만든다. 전에는 디스코드 임베드로만 나갔다.
@@ -930,7 +967,7 @@ async function advanceStateWithKeepoddEvents(snapshot, quarterChanges, changes, 
   const events = await enrichKeepoddEventSourceUrls(candidates);
   const merged = commitStateAndKeepoddEvents({
     statePath: STATE_PATH,
-    stateValue: statePayload(snapshot, occurredAt),
+    stateValue: statePayload(snapshot, occurredAt, occurredAt),
     events,
     now: occurredAt
   });
@@ -1332,13 +1369,13 @@ async function main() {
 
   if (!state?.initialized || previousRows.length === 0) {
     console.log(`Baseline initialization: storing ${snapshot.rows.length} SWAGKEYS rows without notifying.`);
-    saveState(snapshot);
+    saveState(await withThumbnails(snapshot));
     return;
   }
 
   if (!quarterSnapshotIsValid(state.quarters)) {
     console.warn('Stored SWAGKEYS quarter roadmap was incomplete or polluted by Notion error placeholders. Replacing it with a verified snapshot without notifying.');
-    saveState(snapshot);
+    saveState(await withThumbnails(snapshot));
     return;
   }
 
@@ -1432,8 +1469,15 @@ async function main() {
 
   if (!announcementChanged && !quartersChanged && changes.length === 0 && starts.length === 0 && scheduleActivity === 0) {
     if (snapshot.fallbackMetadataChanged || roadmapDatesInitialized || snapshot.roadmapLayoutVersion !== (state.roadmapLayoutVersion || 1) || scheduleStateChanged) {
-      saveState(snapshot);
+      saveState(await withThumbnails(snapshot));
       console.log('SWAGKEYS verified roadmap metadata updated without backfilling historical events.');
+    } else if (checkedAtNeedsRefresh(state?.checkedAt)) {
+      // 무변동이어도 날짜가 바뀌면 checkedAt만 갱신해 저장한다(하루 1회 커밋).
+      saveState(await withThumbnails(snapshot), {
+        updatedAt: state?.updatedAt || new Date().toISOString(),
+        checkedAt: new Date().toISOString()
+      });
+      console.log('SWAGKEYS checkedAt refreshed without content changes.');
     } else {
       console.log('No SWAGKEYS state update needed.');
     }
