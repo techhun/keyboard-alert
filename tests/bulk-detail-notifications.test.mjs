@@ -41,7 +41,7 @@ for (const path of CHECKERS) {
 
     const pending = source.indexOf('const pendingChanges = changes.filter');
     const loop = source.indexOf('for (const change of pendingChanges)', pending);
-    const checkpoint = source.indexOf('saveState(previousRows, sentChanges)', loop);
+    const checkpoint = source.indexOf('saveState(previousRows, sentChanges', loop);
 
     assert.ok(pending >= 0, 'pendingChanges filter must remain');
     assert.ok(loop > pending, 'verified changes must use the per-change notification loop');

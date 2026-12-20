@@ -47,6 +47,22 @@ export function normalizeKey(value) {
   return comparableValue(value).toLocaleLowerCase('en-US');
 }
 
+// 제품명 앞 제조사 접두를 떼어 'SENSY Seal80'/'Seal80' 표기 변형이
+// 같은 행으로 diff되게 한다(Keepodd gb-name 규칙과 같은 방향).
+export function normalizeProductKey(product, maker = '') {
+  const text = comparableValue(product);
+  const makerText = comparableValue(maker);
+  if (text && makerText) {
+    const tokens = makerText.split(/\s+/).filter(Boolean);
+    const words = text.split(/\s+/);
+    if (words.length > tokens.length
+      && words.slice(0, tokens.length).join(' ').toLocaleLowerCase('en-US') === makerText.toLocaleLowerCase('en-US')) {
+      return normalizeKey(words.slice(tokens.length).join(' '));
+    }
+  }
+  return normalizeKey(text);
+}
+
 const isUrl = (value) => /^https?:\/\//i.test(comparableValue(value));
 const isDateLike = (value) => /^\d{4}\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2}/.test(comparableValue(value));
 

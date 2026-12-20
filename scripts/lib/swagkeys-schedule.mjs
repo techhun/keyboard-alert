@@ -115,6 +115,8 @@ export function isScheduleProductRow(item) {
   if (/^(?:디스코드|카페|노션)\s*[-:：]|^안녕하세요(?:\s|[.,!])|^고객님(?:\s|[.,!])/i.test(title)) return false;
   if (/(?:고객님|문의하신).*(?:감사합니다|부탁드립니다|안내드립니다|공지 참고)/i.test(title)) return false;
   if (/^(?:불러오는 중(?:\.{3})?|loading(?:\.{3})?|결과 없음|no results|문제 발생|다시 시도하기|something went wrong|try again)$/i.test(title)) return false;
+  if (/^(?:스크린샷|screenshot)\s+\d{4}-\d{2}-\d{2}\b/i.test(title)) return false;
+  if (/\.(?:png|jpe?g|gif|webp|heic|heif|avif|bmp|tiff?)$/i.test(title)) return false;
   return true;
 }
 

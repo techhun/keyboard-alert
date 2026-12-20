@@ -58,18 +58,40 @@ function correctKnownTypos(value) {
   return cleanKeepoddValue(value).replace(/\bntnu\b/gi, 'MTNU');
 }
 
-export function canonicalProductKey(source, value) {
-  let text = stripDecorations(correctKnownTypos(value)).toLocaleLowerCase('en-US');
+// Keepodd gb-name 규칙과 같은 방향: 제품명 앞 제조사 접두를 떼어
+// 'SENSY Seal80'과 'Seal80'이 같은 제품으로 매칭되게 한다.
+export function stripMakerPrefix(value, maker = '') {
+  const text = cleanKeepoddValue(value);
+  const makerText = cleanKeepoddValue(maker);
+  if (!text || !makerText) return text;
+  const tokens = makerText.split(/\s+/).filter(Boolean);
+  const words = text.split(/\s+/);
+  if (words.length <= tokens.length) return text;
+  const head = words.slice(0, tokens.length).join(' ').toLocaleLowerCase('en-US');
+  return head === makerText.toLocaleLowerCase('en-US') ? words.slice(tokens.length).join(' ') : text;
+}
+
+export function httpsThumbnailUrl(value) {
+  const text = cleanKeepoddValue(value);
+  if (!text) return '';
+  const url = text.startsWith('//') ? `https:${text}` : text;
+  return /^https:\/\//i.test(url) ? url : '';
+}
+
+export function canonicalProductKey(source, value, maker = '') {
+  let text = stripDecorations(correctKnownTypos(stripMakerPrefix(value, maker))).toLocaleLowerCase('en-US');
   if (String(source).toUpperCase() === 'SWAGKEYS') {
     text = text.replace(/^(?:swg|sws)\s+/i, '');
   }
+  // 'GMK Liminal'과 'Liminal'은 같은 제품이다(제조사 접두와 같은 취급).
+  text = text.replace(/^gmk\s+/i, '');
   return text.replace(/[^a-z0-9가-힣]+/g, '');
 }
 
 // 이벤트 중복 판정용 키. SWAGKEYS는 SWG/SWS 계열을 남겨 'SWG Beige'와 'SWS Beige'를
 // 서로 다른 제품으로 유지한다(다른 제품이 같은 신규 GB로 합쳐지지 않도록).
-export function eventIdentityKey(source, value) {
-  const key = canonicalProductKey(source, value);
+export function eventIdentityKey(source, value, maker = '') {
+  const key = canonicalProductKey(source, value, maker);
   if (!key || String(source).toUpperCase() !== 'SWAGKEYS') return key;
   const raw = cleanKeepoddValue(value);
   const family = /^sws\b/i.test(raw) ? 'sws' : /^swg\b/i.test(raw) ? 'swg' : '';
@@ -143,6 +165,7 @@ function eventFrom({ source, name, eventType, before, after, occurredAt, row = {
     ...(normalizeKeepoddDate(row.eta) ? { eta: normalizeKeepoddDate(row.eta) } : {}),
     ...(meaningful(row.status ?? row.currentStatus) ? { status: meaningful(row.status ?? row.currentStatus) } : {}),
     ...(meaningful(row.note) ? { note: meaningful(row.note) } : {}),
+    ...(httpsThumbnailUrl(row.thumbnailUrl ?? row.ogImage) ? { thumbnailUrl: httpsThumbnailUrl(row.thumbnailUrl ?? row.ogImage) } : {}),
     ...(quarter ? { quarter } : {}),
     sourceUrl: fallbackUrl,
     sourceUrlType: 'update'
@@ -159,7 +182,7 @@ export function buildGeonworksKeepoddEvents(changes = [], options = {}) {
   for (const change of changes || []) {
     const row = change?.row || {};
     if (!meaningful(row.product)) continue;
-    const canonicalKey = canonicalProductKey('GEONWORKS', row.product);
+    const canonicalKey = canonicalProductKey('GEONWORKS', row.product, row.manufacturer);
 
     if (change.kind === 'added') {
       // 목록에서 잠깐 빠졌다 다시 들어온 구작은 신규 GB가 아니다.
@@ -210,7 +233,7 @@ export function buildGeonworksReleaseKeepoddEvents(changes = [], options = {}) {
     const row = change?.row || {};
     if (!meaningful(row.product) || !isConfirmedGeonworksReleaseGroupBuy(row)) continue;
 
-    const canonicalKey = canonicalProductKey('GEONWORKS', row.product);
+    const canonicalKey = canonicalProductKey('GEONWORKS', row.product, row.manufacturer);
     const becameConfirmed = change.kind === 'added'
       || (change.kind === 'changed' && !isConfirmedGeonworksReleaseGroupBuy(change.before || {}));
 
@@ -310,6 +333,7 @@ function swagEventRow(row = {}, roadmapDates = {}) {
     type: 'Keycap',
     saleStart: roadmapDates?.saleStart || row.saleStart,
     saleEnd: roadmapDates?.saleEnd || row.saleEnd,
+    thumbnailUrl: row.thumbnailUrl || roadmapDates?.thumbnailUrl,
     ...(colorMatching ? { note: `컬러매칭 ${colorMatching}` } : {})
   };
 }
@@ -466,7 +490,8 @@ function scheduleRow(item = {}) {
     status: item.status,
     saleStart: start,
     saleEnd: end,
-    note: `예약판매 ${range}`
+    note: `예약판매 ${range}`,
+    ...(httpsThumbnailUrl(item.thumbnailUrl ?? item.ogImage) ? { thumbnailUrl: httpsThumbnailUrl(item.thumbnailUrl ?? item.ogImage) } : {})
   };
 }
 
@@ -572,7 +597,7 @@ export function mergeKeepoddEvents(feed, newEvents = [], { now = new Date().toIS
   const existing = Array.isArray(feed?.events) ? feed.events.filter(validEvent) : [];
   const byId = new Map(existing.map((event) => [event.id, event]));
   const newGbIdentity = (event) => {
-    const key = eventIdentityKey(event?.source, event?.name);
+    const key = eventIdentityKey(event?.source, event?.name, event?.maker);
     return key ? `${cleanKeepoddValue(event?.source).toUpperCase()}:${key}` : '';
   };
   const newGbKeys = new Set(existing
@@ -664,8 +689,18 @@ export function parseGeonworksCatalogHtml(html, baseUrl = 'https://geonworks.kr/
     if (!title) continue;
     let url;
     try { url = new URL(decodeHtml(match[1]), baseUrl).href; } catch { continue; }
+    // 목록 썸네일: 앵커 안 img의 src/data-src(가능 범위). https만 채택한다.
+    const img = match[2].match(/<img\b[^>]*(?:data-src|src)=["']([^"']+)["']/i);
+    let thumbnailUrl = '';
+    if (img) {
+      try { thumbnailUrl = httpsThumbnailUrl(new URL(decodeHtml(img[1]), baseUrl).href); } catch {}
+    }
     const previous = byUrl.get(url);
-    if (!previous || title.length > previous.title.length) byUrl.set(url, { title, url });
+    if (!previous || title.length > previous.title.length) {
+      byUrl.set(url, { title, url, ...(thumbnailUrl || previous?.thumbnailUrl ? { thumbnailUrl: thumbnailUrl || previous.thumbnailUrl } : {}) });
+    } else if (!previous.thumbnailUrl && thumbnailUrl) {
+      previous.thumbnailUrl = thumbnailUrl;
+    }
   }
   return [...byUrl.values()];
 }
@@ -675,19 +710,35 @@ export function parseSwagkeysProductsJson(payload) {
   return (Array.isArray(data?.products) ? data.products : [])
     .map((product) => ({
       title: cleanKeepoddValue(product?.title),
-      url: product?.handle ? `https://swagkeys.com/products/${product.handle}` : ''
+      url: product?.handle ? `https://swagkeys.com/products/${product.handle}` : '',
+      ...(httpsThumbnailUrl(product?.images?.[0]?.src) ? { thumbnailUrl: httpsThumbnailUrl(product.images[0].src) } : {})
     }))
     .filter((product) => product.title && product.url);
 }
 
-export function findExactProductUrl(source, name, catalog = []) {
-  const key = canonicalProductKey(source, name);
-  if (!key) return '';
-  const matches = [...new Set((catalog || [])
-    .filter((item) => canonicalProductKey(source, item?.title) === key)
-    .map((item) => cleanKeepoddValue(item?.url))
-    .filter(Boolean))];
-  return matches.length === 1 ? matches[0] : '';
+export function findExactProduct(source, name, catalog = [], maker = '') {
+  const key = canonicalProductKey(source, name, maker);
+  if (!key) return null;
+  const byUrl = new Map();
+  for (const item of catalog || []) {
+    if (canonicalProductKey(source, item?.title, maker) !== key) continue;
+    const url = cleanKeepoddValue(item?.url);
+    if (url) byUrl.set(url, item);
+  }
+  return byUrl.size === 1 ? [...byUrl.values()][0] : null;
+}
+
+export function findExactProductUrl(source, name, catalog = [], maker = '') {
+  return findExactProduct(source, name, catalog, maker)?.url || '';
+}
+
+// 카탈로그에서 정확히 일치하는 제품의 썸네일을 행에 붙인다(실패 시 원본 유지).
+export function attachCatalogThumbnails(source, rows = [], catalog = [], nameOf = (row) => row?.product, makerOf = (row) => row?.manufacturer) {
+  return (rows || []).map((row) => {
+    const item = findExactProduct(source, nameOf(row), catalog, makerOf(row));
+    const thumbnailUrl = httpsThumbnailUrl(item?.thumbnailUrl ?? item?.ogImage);
+    return thumbnailUrl ? { ...row, thumbnailUrl } : row;
+  });
 }
 
 async function fetchWithTimeout(fetchImpl, url, timeoutMs) {
@@ -767,10 +818,12 @@ export async function enrichKeepoddEventSourceUrls(events = [], options = {}) {
 
       for (const event of result) {
         if (event.source !== source) continue;
-        const url = findExactProductUrl(source, event.name, catalog);
-        if (url) {
-          event.sourceUrl = url;
+        const item = findExactProduct(source, event.name, catalog, event.maker);
+        if (item?.url) {
+          event.sourceUrl = item.url;
           event.sourceUrlType = 'product';
+          const thumbnailUrl = httpsThumbnailUrl(item.thumbnailUrl ?? item.ogImage);
+          if (thumbnailUrl) event.thumbnailUrl = thumbnailUrl;
           exactMatches += 1;
         } else {
           fallbacks += 1;
