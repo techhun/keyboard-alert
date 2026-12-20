@@ -6,7 +6,9 @@
 // 커밋을 하루 1회로 제한한다. Keepodd 신선도 판정은 날짜 단위라
 // 이 주기로 충분하다.
 
-export function kstDayString(value = new Date()) {
+// 기본값을 두지 않는다: checkedAt이 없는 구 상태(undefined)를 오늘로
+// 오인하면 갱신이 영원히 일어나지 않는다.
+export function kstDayString(value) {
   const stamp = value instanceof Date ? value.getTime() : Date.parse(value);
   if (!Number.isFinite(stamp)) return '';
   return new Date(stamp + 9 * 3_600_000).toISOString().slice(0, 10);
