@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-20T16:04:01.886Z",
+  "updatedAt": "2026-12-20T16:13:19.673Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -475,7 +475,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-20T16:04:01.874Z",
+    "updatedAt": "2026-12-20T16:13:19.661Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1005,7 +1005,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": true
+        "fresh": false
       },
       "instock": {
         "items": [
@@ -1647,7 +1647,8 @@
       "키캡|gmk liminal|2026-12-22|1": "2026-12-21"
     },
     "fallbackSince": {
-      "instock": "2026-12-20T15:44:00.663Z"
+      "instock": "2026-12-20T15:44:00.663Z",
+      "reservations": "2026-12-20T16:13:19.588Z"
     }
   },
   "fallbackSince": {

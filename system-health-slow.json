@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-20T16:04:01.996Z",
+  "updatedAt": "2026-12-20T16:13:19.781Z",
   "sources": {
     "geonworks-gb": {
       "status": "ok",
@@ -23,7 +23,8 @@
       "fallbackSources": [
         "roadmap",
         "status",
-        "instock"
+        "instock",
+        "reservations"
       ],
       "consecutiveFailures": 541,
       "lastFailureRunId": "50644145330",
