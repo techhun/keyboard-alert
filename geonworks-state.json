@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-18T06:20:35.273Z",
-  "checkedAt": "2026-12-20T22:50:41.096Z",
+  "updatedAt": "2026-12-21T00:01:11.975Z",
+  "checkedAt": "2026-12-21T00:01:11.975Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -65,63 +65,13 @@
       "note": "—"
     },
     {
-      "product": "DCS NIGHTS",
-      "gbStart": "2026. 11. 18",
-      "eta": "2027. 6. 30",
-      "type": "Keycap",
-      "manufacturer": "Signature Plastics",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 11. 18",
-      "note": "—"
-    },
-    {
-      "product": "GMK CYL Ghostship",
-      "gbStart": "2026. 11. 25",
-      "eta": "2027. 6. 30",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 11. 25",
-      "note": "—"
-    },
-    {
-      "product": "GMK CYL Pilot",
-      "gbStart": "2026. 11. 27",
-      "eta": "2027. 6. 30",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 11. 27",
-      "note": "—"
-    },
-    {
       "product": "GMK CYL Draco",
       "gbStart": "2026. 11. 27",
       "eta": "2027. 6. 30",
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 14",
-      "note": "—"
-    },
-    {
-      "product": "GMK CYL Denim R2",
-      "gbStart": "2026. 12. 1",
-      "eta": "2027. 6. 30",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 1",
-      "note": "—"
-    },
-    {
-      "product": "SENSY Seal80 DCS Night Edition",
-      "gbStart": "2026. 12. 7",
-      "eta": "2027. 6. 30",
-      "type": "Keyboard",
-      "manufacturer": "SENSY",
-      "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 7",
+      "update": "2026. 12. 21",
       "note": "—"
     },
     {
@@ -151,7 +101,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "통관 중 / In Customs Clearance",
-      "update": "2026.12.16",
+      "update": "2026. 12. 16",
       "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors"
     },
     {
@@ -201,7 +151,7 @@
       "type": "Keyboard",
       "manufacturer": "Vida",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 14",
+      "update": "2026.12.14",
       "note": "—"
     },
     {
@@ -231,7 +181,7 @@
       "type": "Keyboard",
       "manufacturer": "Omnitype",
       "status": "제작 중 / In progress",
-      "update": "2026.11.26",
+      "update": "2026. 11. 26",
       "note": "CASE 가공완료, 후처리 진행 중. PCB 양산 전 테스트 중 / CASE machining complete; post-processing in progress. Testing prior to PCB mass production."
     },
     {
@@ -241,7 +191,7 @@
       "type": "Keycap",
       "manufacturer": "Keyreative",
       "status": "제작 중 / In progress",
-      "update": "2026.12.18",
+      "update": "2026. 12. 18",
       "note": "지온웍스 배대지 도착 / Arrival at the Geonworks distribution centre"
     },
     {
@@ -281,7 +231,7 @@
       "type": "Keyboard",
       "manufacturer": "Nuxroskb",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 16",
+      "update": "2026.12.16",
       "note": "12월 4주 경 공장에서 지온웍스 배대지로 제품 발송 예정 / Products are scheduled to be dispatched from the factory to the Geonworks distribution centre around the fourth week of December."
     },
     {
@@ -291,7 +241,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026. 7. 22",
+      "update": "2026.07.22",
       "note": "—"
     },
     {
@@ -451,7 +401,7 @@
       "type": "Keycap",
       "manufacturer": "KEYKOBO",
       "status": "제작 중 / In progress",
-      "update": "2026.10.08",
+      "update": "2026. 10. 8",
       "note": "—"
     },
     {
@@ -501,7 +451,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026. 10. 20",
+      "update": "2026.10.20",
       "note": "—"
     },
     {
@@ -581,7 +531,7 @@
       "type": "Keyboard",
       "manufacturer": "KBDfans",
       "status": "제작 중 / In progress",
-      "update": "2026.12.07",
+      "update": "2026. 12. 7",
       "note": "—"
     },
     {
@@ -591,7 +541,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.30",
+      "update": "2026. 11. 30",
       "note": "—"
     },
     {
@@ -605,6 +555,16 @@
       "note": "—"
     },
     {
+      "product": "DCS NIGHTS",
+      "gbStart": "2026. 11. 18",
+      "eta": "2027. 6. 30",
+      "type": "Keycap",
+      "manufacturer": "Signature Plastics",
+      "status": "제작 중 / In progress",
+      "update": "2026. 12. 21",
+      "note": "—"
+    },
+    {
       "product": "GMK CYL Neon Vice",
       "gbStart": "2026. 11. 19",
       "eta": "2027. 6. 30",
@@ -612,6 +572,26 @@
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
       "update": "2026. 12. 16",
+      "note": "—"
+    },
+    {
+      "product": "GMK CYL Ghostship",
+      "gbStart": "2026. 11. 25",
+      "eta": "2027. 6. 30",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "제작 중 / In progress",
+      "update": "2026.12.21",
+      "note": "—"
+    },
+    {
+      "product": "GMK CYL Pilot",
+      "gbStart": "2026. 11. 27",
+      "eta": "2027. 6. 30",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "제작 중 / In progress",
+      "update": "2026.11.27",
       "note": "—"
     },
     {
@@ -632,6 +612,26 @@
       "manufacturer": "Nuxroskb",
       "status": "제작 중 / In progress",
       "update": "2026. 12. 16",
+      "note": "—"
+    },
+    {
+      "product": "GMK CYL Denim R2",
+      "gbStart": "2026. 12. 1",
+      "eta": "2027. 6. 30",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "제작 중 / In progress",
+      "update": "2026. 12. 21",
+      "note": "—"
+    },
+    {
+      "product": "SENSY Seal80 DCS Night Edition",
+      "gbStart": "2026. 12. 7",
+      "eta": "2027. 6. 30",
+      "type": "Keyboard",
+      "manufacturer": "SENSY",
+      "status": "제작 중 / In progress",
+      "update": "2026. 12. 21",
       "note": "—"
     },
     {
@@ -682,6 +682,12 @@
     "083c02dbaabde2a04d679ee1": "2026-12-18T04:30:47.378Z",
     "d500ec78e1445e820c5c8e43": "2026-12-18T04:30:47.669Z",
     "fb436cb8c40e2a53e5479782": "2026-12-18T05:50:40.049Z",
-    "8266ca84b3d7939cb9860967": "2026-12-18T06:20:35.272Z"
+    "8266ca84b3d7939cb9860967": "2026-12-18T06:20:35.272Z",
+    "c52fd396148be4f66ca9f6a6": "2026-12-21T00:01:10.658Z",
+    "9ac74ea2c0c4c6253287650e": "2026-12-21T00:01:10.866Z",
+    "6be565e722312230cc234a07": "2026-12-21T00:01:11.051Z",
+    "f4307379b26605f2aa460231": "2026-12-21T00:01:11.237Z",
+    "066c76c95461c95efc11cfc2": "2026-12-21T00:01:11.590Z",
+    "8fe00584321120f0d34b7d0e": "2026-12-21T00:01:11.975Z"
   }
 }
