@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-21T13:14:00.542Z",
+  "updatedAt": "2026-12-21T13:23:14.588Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -287,7 +287,7 @@
       "category": "Keycap",
       "product": "CYL Motif",
       "status": "In production.",
-      "eta": "Q4 2026",
+      "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/gmk-cyl-motif-keycaps"
     },
     {
@@ -372,6 +372,7 @@
     "143d9e7290666b8543b3701e": "2026-12-16T15:03:53.817Z",
     "491ae9a40028ff644553ac3a": "2026-12-16T15:03:54.245Z",
     "c40117f08003231daad13a33": "2026-12-21T13:03:53.423Z",
-    "30cded6002b39629e7ae89c2": "2026-12-21T13:14:00.541Z"
+    "30cded6002b39629e7ae89c2": "2026-12-21T13:14:00.541Z",
+    "abd78d22691c7b04bd4c3e0f": "2026-12-21T13:23:14.587Z"
   }
 }
