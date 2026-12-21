@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-21T13:03:53.423Z",
+  "updatedAt": "2026-12-21T13:14:00.542Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -251,8 +251,8 @@
     {
       "category": "Keycap",
       "product": "GMK Analog Dreams R3",
-      "status": "Order placed.",
-      "eta": "Q3 2026",
+      "status": "In transit to NovelKeys.",
+      "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/gmk-analog-dreams-r3-keycaps"
     },
     {
@@ -371,6 +371,7 @@
     "84f0b3796f5a580c5d239794": "2026-12-16T15:03:53.643Z",
     "143d9e7290666b8543b3701e": "2026-12-16T15:03:53.817Z",
     "491ae9a40028ff644553ac3a": "2026-12-16T15:03:54.245Z",
-    "c40117f08003231daad13a33": "2026-12-21T13:03:53.423Z"
+    "c40117f08003231daad13a33": "2026-12-21T13:03:53.423Z",
+    "30cded6002b39629e7ae89c2": "2026-12-21T13:14:00.541Z"
   }
 }
