@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import { chromium } from 'playwright';
-import { bulkChangeInfo, changeId, changeSignature, clean, diffGeonworksFields, normalizeKey, normalizeProductKey, pruneSentChanges, validateReleaseRows } from './geonworks-safety.mjs';
+import { assertReleaseRowCount, bulkChangeInfo, changeId, changeSignature, clean, diffGeonworksFields, normalizeKey, normalizeProductKey, pruneSentChanges, validateReleaseRows } from './geonworks-safety.mjs';
 import { buildGeonworksReleaseKeepoddEvents, attachCatalogThumbnails, commitStateAndKeepoddEvents, enrichKeepoddEventSourceUrls, fetchProductCatalog } from './lib/keepodd-events.mjs';
-import { checkedAtNeedsRefresh } from './lib/checked-state.mjs';
+import { checkedAtNeedsRefresh, kstDayString } from './lib/checked-state.mjs';
 
 const PAGE_URL = 'https://geonworks.kr/customhtml/release/release.html';
 const DATA_URL = 'https://script.google.com/macros/s/AKfycbzOHhh_erWY6B-Ru1hpRZbwImXFP4UBWZj6gRiuvcOv9bVPOAIWN3-zGWFaQyIQE6xG/exec';
@@ -405,9 +405,8 @@ if (!state?.initialized || previousRows.length === 0) {
 
 const validateRows = (candidateRows) => {
   validateReleaseRows(candidateRows);
-  if (candidateRows.length < Math.max(1, Math.floor(previousRows.length * 0.5))) {
-    throw new Error(`GEONWORKS Release row count dropped unexpectedly: ${previousRows.length} -> ${candidateRows.length}. State was not updated.`);
-  }
+  // 종료일 경과 행의 일괄 정리로 인한 급감은 허용한다(부분 파싱 실패 가드는 유지).
+  assertReleaseRowCount(previousRows, candidateRows, kstDayString(new Date()));
 };
 const removalSignature = (candidateChanges) => candidateChanges
   .filter((change) => change.kind === 'removed')

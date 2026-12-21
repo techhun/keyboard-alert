@@ -202,6 +202,48 @@ export function validateReleaseRows(rows) {
   return rows;
 }
 
+// 행 수 급감 가드. 부분 파싱 실패를 막는 게 목적이지만, 종료일이 지난
+// 행이 한꺼번에 정리되는 정상 케이스(예: 12행 중 7행이 12-18~12-20
+// 종료 후 일괄 제거돼 5행)까지 막으면 state가 영원히 전진하지 못한다.
+// 사라진 행이 전부 종료일 경과분일 때만 급감을 허용한다. 그래도 호출측의
+// 재조회 검증(removal/bulk 시 두 번 읽어 서명 일치)을 그대로 거친다.
+export function assertReleaseRowCount(previousRows, candidateRows, todayKst = '') {
+  const previous = Array.isArray(previousRows) ? previousRows : [];
+  const candidate = Array.isArray(candidateRows) ? candidateRows : [];
+  if (candidate.length >= Math.max(1, Math.floor(previous.length * 0.5))) return true;
+
+  const today = normalizeDateValue(todayKst)
+    || new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
+  const identity = (row) => [
+    normalizeProductKey(row?.product, row?.manufacturer),
+    normalizeKey(row?.manufacturer),
+    normalizeKey(row?.region),
+    normalizeKey(row?.saleType),
+    normalizeDateValue(row?.start)
+  ].join('|');
+  const remaining = new Map();
+  for (const row of candidate) {
+    const key = identity(row);
+    remaining.set(key, (remaining.get(key) || 0) + 1);
+  }
+  const removed = previous.filter((row) => {
+    const key = identity(row);
+    const count = remaining.get(key) || 0;
+    if (count > 0) {
+      remaining.set(key, count - 1);
+      return false;
+    }
+    return true;
+  });
+  const expiredOnly = removed.length > 0 && removed.every((row) => {
+    const end = normalizeDateValue(row?.end);
+    return /^\d{4}-\d{2}-\d{2}$/.test(end) && end < today;
+  });
+  if (expiredOnly) return true;
+
+  throw new Error(`GEONWORKS Release row count dropped unexpectedly: ${previous.length} -> ${candidate.length}. State was not updated.`);
+}
+
 function gvizCellValue(cell) {
   if (!cell) return '';
   if (cell.f !== undefined && cell.f !== null) return clean(cell.f);
