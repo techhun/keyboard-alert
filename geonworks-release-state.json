@@ -1,86 +1,9 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-18T00:50:36.225Z",
-  "checkedAt": "2026-12-20T23:41:38.710Z",
+  "updatedAt": "2026-12-21T16:01:03.347Z",
+  "checkedAt": "2026-12-21T16:01:03.347Z",
   "rows": [
-    {
-      "product": "DCS NIGHTS",
-      "manufacturer": "Signature Plastics",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-18",
-      "end": "2026-12-18"
-    },
-    {
-      "product": "Glare 60 FE",
-      "manufacturer": "GEONWORKS",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keyboard",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-27",
-      "end": "2026-12-18"
-    },
-    {
-      "product": "Seal80 DCS Night Edition",
-      "manufacturer": "SENSY",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keyboard",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-12-07",
-      "end": "2026-12-18"
-    },
-    {
-      "product": "GMK CYL Pilot",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-27",
-      "end": "2026-12-19"
-    },
-    {
-      "product": "GMK CYL 3077",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-24",
-      "end": "2026-12-20"
-    },
-    {
-      "product": "GMK CYL Ghostship",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-25",
-      "end": "2026-12-20"
-    },
-    {
-      "product": "Lilith Idol Artisan Keycap",
-      "manufacturer": "Nuxros",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-12-15",
-      "end": "2026-12-20"
-    },
     {
       "product": "GMK CYL Draco",
       "manufacturer": "GMK",
@@ -90,7 +13,8 @@
       "status": "For Sale",
       "fixed": "확정 / Fixed",
       "start": "2026-11-27",
-      "end": "2026-12-27"
+      "end": "2026-12-27",
+      "thumbnailUrl": "https://geonworks.kr/web/product/big/202611/f36ab9f231709330cbb1a53f0cee38ad.png"
     },
     {
       "product": "Tiga 2 Keyboard",
@@ -123,7 +47,8 @@
       "status": "For Sale",
       "fixed": "확정 / Fixed",
       "start": "2026-12-14",
-      "end": "2027-01-01"
+      "end": "2027-01-01",
+      "thumbnailUrl": "https://geonworks.kr/web/product/big/202612/ca12db67b882fa9bfdb42f5d3597997e.png"
     },
     {
       "product": "Rien NEX40",
@@ -138,7 +63,6 @@
     }
   ],
   "sentChanges": {
-    "ed928aaacfb9a8b90b2f1a20": "2026-12-14T06:50:32.131Z",
     "53f35a557bc1e92e5112442f": "2026-12-15T06:20:43.699Z",
     "365d4f929919bae14be277b3": "2026-12-15T06:30:47.190Z",
     "c33d0dd99c38a05a550128de": "2026-12-15T06:30:47.367Z",
@@ -146,6 +70,13 @@
     "58c79fcb5de3b7d335b8a365": "2026-12-16T07:40:40.474Z",
     "26678bd120b1fae6818070b5": "2026-12-16T07:40:40.787Z",
     "edb4a0e3d1856ed4444c6e7b": "2026-12-18T00:50:36.055Z",
-    "fb51207de69e27db6c84f227": "2026-12-18T00:50:36.225Z"
+    "fb51207de69e27db6c84f227": "2026-12-18T00:50:36.225Z",
+    "a8c83d6f69d7a5442a7dc7d6": "2026-12-21T16:01:02.175Z",
+    "c6725df946838b8e6d0344df": "2026-12-21T16:01:02.418Z",
+    "dba8513c19dfc2fd7e9861d0": "2026-12-21T16:01:02.598Z",
+    "a5f586d675b95e86164cea08": "2026-12-21T16:01:02.772Z",
+    "bc7d89e56f27dddcdb6b3327": "2026-12-21T16:01:02.913Z",
+    "36e2811d4bcaf8aa75a9dedf": "2026-12-21T16:01:03.083Z",
+    "dda82264c7eb423aac82463d": "2026-12-21T16:01:03.347Z"
   }
 }
