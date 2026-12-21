@@ -238,7 +238,11 @@ function saveState(rows, sentChanges = {}, { updatedAt, checkedAt } = {}) {
 // 카탈로그 썸네일을 행에 붙인다. 실패하면 기존 행(이전 썸네일 포함)을 그대로 쓴다.
 async function withThumbnails(rows) {
   try {
-    return attachCatalogThumbnails('GEONWORKS', rows, await fetchProductCatalog('GEONWORKS'));
+    const catalog = await fetchProductCatalog('GEONWORKS');
+    const enriched = attachCatalogThumbnails('GEONWORKS', rows, catalog);
+    console.log(`GEONWORKS Release catalog enrichment: catalog=${catalog.length} rows=${rows.length} `
+      + `thumbnails=${enriched.filter((row) => row.thumbnailUrl).length}`);
+    return enriched;
   } catch (error) {
     console.warn(`GEONWORKS thumbnail lookup failed; keeping rows as-is: ${error?.message || error}`);
     return rows;

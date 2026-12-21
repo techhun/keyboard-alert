@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { chromium } from 'playwright';
 import { assertGbRowAssociations, bulkChangeInfo, changeId, changeSignature, clean, diffGeonworksFields, normalizeKey, normalizeProductKey, pruneSentChanges, parseGbGvizResponse, toGbRows, validateGbRows } from './geonworks-safety.mjs';
-import { buildGeonworksKeepoddEvents, attachCatalogThumbnails, commitStateAndKeepoddEvents, enrichKeepoddEventSourceUrls, fetchProductCatalog } from './lib/keepodd-events.mjs';
+import { buildGeonworksKeepoddEvents, attachCatalogThumbnails, commitStateAndKeepoddEvents, enrichGeonworksDetailRows, enrichKeepoddEventSourceUrls, fetchProductCatalog } from './lib/keepodd-events.mjs';
 import { checkedAtNeedsRefresh } from './lib/checked-state.mjs';
 
 const PAGE_URL = 'https://geonworks.kr/customhtml/GB_schedule.html';
@@ -142,12 +142,20 @@ function saveState(rows, sentChanges = {}, { updatedAt, checkedAt } = {}) {
   ) + '\n');
 }
 
-// 카탈로그 썸네일을 행에 붙인다. 실패하면 기존 행(이전 썸네일 포함)을 그대로 쓴다.
+// 저장 시점 enrichment: 카탈로그 썸네일 + 종료일 없는 판매 중 행의 상세 보완.
+// 실패하면 기존 행(이전 썸네일·종료일 포함)을 그대로 쓴다.
 async function withThumbnails(rows) {
   try {
-    return attachCatalogThumbnails('GEONWORKS', rows, await fetchProductCatalog('GEONWORKS'));
+    const catalog = await fetchProductCatalog('GEONWORKS');
+    const withThumb = attachCatalogThumbnails('GEONWORKS', rows, catalog);
+    const { rows: enriched, stats } = await enrichGeonworksDetailRows(withThumb, catalog);
+    console.log(`GEONWORKS catalog enrichment: catalog=${catalog.length} rows=${rows.length} `
+      + `thumbnails=${enriched.filter((row) => row.thumbnailUrl).length} `
+      + `detailCandidates=${stats.candidates} matched=${stats.matched} fetched=${stats.fetched} `
+      + `saleEndFilled=${stats.filled} soldOut=${stats.soldOut} failed=${stats.failed}`);
+    return enriched;
   } catch (error) {
-    console.warn(`GEONWORKS thumbnail lookup failed; keeping rows as-is: ${error?.message || error}`);
+    console.warn(`GEONWORKS catalog enrichment failed; keeping rows as-is: ${error?.message || error}`);
     return rows;
   }
 }
