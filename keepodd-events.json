@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T00:01:11.975Z",
+  "updatedAt": "2026-12-21T11:37:10.984Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4738,6 +4738,24 @@
       "status": "제작 중 / In progress",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
+    },
+    {
+      "id": "c9063c651883584463399b980235262a",
+      "source": "SWAGKEYS",
+      "name": "SWG Koyo",
+      "eventType": "status_changed",
+      "before": "공제 중",
+      "after": "생산 중",
+      "occurredAt": "2026-12-21T11:37:10.984Z",
+      "categoryHint": "키캡",
+      "maker": "Swagkeys",
+      "saleStart": "2026-11-30",
+      "saleEnd": "2026-12-21",
+      "status": "생산 중",
+      "note": "예약판매 2026-11-30 ~ 2026-12-21",
+      "sourceUrl": "https://swagkeys.com/products/group-buy-swg-koyo",
+      "sourceUrlType": "product",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/BaseKit_b308c745-2187-4296-9b41-70c022831307.png?v=1796004638"
     }
   ]
 }
