@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-16T19:12:41.192Z",
+  "updatedAt": "2026-12-21T22:33:09.599Z",
   "rows": [
     {
       "product": "PBTfans G3",
@@ -77,9 +77,5 @@
       "sourceUrl": "https://omnitype.com/pages/product-updates"
     }
   ],
-  "sentChanges": {
-    "260297fd4a43b903a494552b": "2026-12-14T22:22:50.081Z",
-    "ede0c6f163045d637db01c0c": "2026-12-14T22:22:50.519Z",
-    "7f90e9e23af28375748361ff": "2026-12-14T22:31:09.482Z"
-  }
+  "sentChanges": {}
 }
