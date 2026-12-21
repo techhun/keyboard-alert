@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import { chromium } from 'playwright';
-import { bulkChangeInfo, changeId, changeSignature, clean, diffGeonworksFields, normalizeKey, normalizeProductKey, pruneSentChanges, validateReleaseRows } from './geonworks-safety.mjs';
+import { assertReleaseRowCount, bulkChangeInfo, changeId, changeSignature, clean, diffGeonworksFields, normalizeKey, normalizeProductKey, pruneSentChanges, validateReleaseRows } from './geonworks-safety.mjs';
 import { buildGeonworksReleaseKeepoddEvents, attachCatalogThumbnails, commitStateAndKeepoddEvents, enrichKeepoddEventSourceUrls, fetchProductCatalog } from './lib/keepodd-events.mjs';
-import { checkedAtNeedsRefresh } from './lib/checked-state.mjs';
+import { checkedAtNeedsRefresh, kstDayString } from './lib/checked-state.mjs';
 
 const PAGE_URL = 'https://geonworks.kr/customhtml/release/release.html';
 const DATA_URL = 'https://script.google.com/macros/s/AKfycbzOHhh_erWY6B-Ru1hpRZbwImXFP4UBWZj6gRiuvcOv9bVPOAIWN3-zGWFaQyIQE6xG/exec';
@@ -238,7 +238,11 @@ function saveState(rows, sentChanges = {}, { updatedAt, checkedAt } = {}) {
 // 카탈로그 썸네일을 행에 붙인다. 실패하면 기존 행(이전 썸네일 포함)을 그대로 쓴다.
 async function withThumbnails(rows) {
   try {
-    return attachCatalogThumbnails('GEONWORKS', rows, await fetchProductCatalog('GEONWORKS'));
+    const catalog = await fetchProductCatalog('GEONWORKS');
+    const enriched = attachCatalogThumbnails('GEONWORKS', rows, catalog);
+    console.log(`GEONWORKS Release catalog enrichment: catalog=${catalog.length} rows=${rows.length} `
+      + `thumbnails=${enriched.filter((row) => row.thumbnailUrl).length}`);
+    return enriched;
   } catch (error) {
     console.warn(`GEONWORKS thumbnail lookup failed; keeping rows as-is: ${error?.message || error}`);
     return rows;
@@ -401,9 +405,8 @@ if (!state?.initialized || previousRows.length === 0) {
 
 const validateRows = (candidateRows) => {
   validateReleaseRows(candidateRows);
-  if (candidateRows.length < Math.max(1, Math.floor(previousRows.length * 0.5))) {
-    throw new Error(`GEONWORKS Release row count dropped unexpectedly: ${previousRows.length} -> ${candidateRows.length}. State was not updated.`);
-  }
+  // 종료일 경과 행의 일괄 정리로 인한 급감은 허용한다(부분 파싱 실패 가드는 유지).
+  assertReleaseRowCount(previousRows, candidateRows, kstDayString(new Date()));
 };
 const removalSignature = (candidateChanges) => candidateChanges
   .filter((change) => change.kind === 'removed')

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 
 import {
   assertGbRowAssociations,
+  assertReleaseRowCount,
   bulkChangeInfo,
   changeId,
   changeSignature,
@@ -113,6 +114,46 @@ test('Release validation rejects malformed field types', () => {
   const bad = structuredClone(valid);
   bad[0].manufacturer = '2026-09-21';
   assert.throws(() => validateReleaseRows(bad), /manufacturer unexpectedly contains a date/);
+});
+
+test('Release row count guard allows expiry purge but not unexplained drops', () => {
+  const row = (product, end) => ({
+    product, manufacturer: 'GMK', region: 'KR/GLOBAL', saleType: 'Group Buy',
+    type: 'Keycaps', status: 'For Sale', fixed: '확정 / Fixed',
+    start: '2026-11-27', end
+  });
+  // 2026-12-21 실제 케이스 재현: 12행 중 종료일 12-18~12-20인 7행이
+  // 일괄 정리돼 5행. 50% 임계(6) 아래지만 만료분만 사라졌으므로 허용.
+  const previous = [
+    ...Array.from({ length: 7 }, (_, i) => row(`Expired ${i}`, `2026-12-${18 + (i % 3)}`)),
+    ...Array.from({ length: 5 }, (_, i) => row(`Live ${i}`, '2026-12-27'))
+  ];
+  const live = previous.slice(7);
+  assert.equal(assertReleaseRowCount(previous, live, '2026-12-22'), true);
+
+  // 임계 이상이면 기존대로 통과.
+  assert.equal(assertReleaseRowCount(previous, previous.slice(6), '2026-12-22'), true);
+
+  // 사라진 행 중 하나라도 종료일이 안 지났으면 부분 파싱 실패로 보고 차단.
+  const unexplained = structuredClone(previous);
+  unexplained[0].end = '2026-12-27';
+  assert.throws(
+    () => assertReleaseRowCount(unexplained, live, '2026-12-22'),
+    /row count dropped unexpectedly: 12 -> 5/
+  );
+
+  // 종료일 당일 제거는 만료 정리로 보지 않는다.
+  const endsToday = structuredClone(previous);
+  endsToday[0].end = '2026-12-22';
+  assert.throws(
+    () => assertReleaseRowCount(endsToday, live, '2026-12-22'),
+    /row count dropped unexpectedly/
+  );
+
+  // 점 표기 종료일도 만료 판정에 쓴다.
+  const dotted = structuredClone(previous);
+  dotted[0].end = '2026. 12. 18';
+  assert.equal(assertReleaseRowCount(dotted, live, '2026-12-22'), true);
 });
 
 test('bulk change guard catches large or broad change sets', () => {

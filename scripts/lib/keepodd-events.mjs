@@ -43,14 +43,25 @@ export function normalizeKeepoddDate(value) {
 }
 
 function stripDecorations(value) {
-  return cleanKeepoddValue(value)
+  let text = cleanKeepoddValue(value)
+    // Cafe24 목록 제목에 가격 정보가 붙어 오는 경우 이름 뒤를 잘라낸다.
+    .split(/\s*(?:판매가|소비자가|정가|가격)\s*[:：]/)[0]
     .replace(/^(?:상품명|product\s*name)\s*[:：]\s*/i, ' ')
-    .replace(/\[(?:예약판매|예판|group[- ]?buy|pre[- ]?order|in[- ]?stock)\]/gi, ' ')
+    .replace(/\[(?:예약판매|예판|공제|group[- ]?buy|pre[- ]?order|in[- ]?stock|sold\s*out|품절)\]/gi, ' ')
     .replace(/\((?:국내\s*)?인스탁\s*판매\)/gi, ' ')
     .replace(/\(in[- ]?stock\)/gi, ' ')
-    .replace(/\s+(?:keyboard\s*kit|키캡|keycaps?)$/gi, ' ')
+    .replace(/^(?:예약판매|예판|공제|품절)\s+/i, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+  // 베이스킷/노벨티/Keyboard 같은 말미 분류 접미사는 양쪽 모두 떼어 비교한다.
+  // (예: 'GMK CYL Denim R2 베이스킷 키캡' == 'GMK CYL Denim R2', 'Tiga 2 Keyboard' == 'Tiga 2')
+  // 단, 접미사를 떼면 이름이 비는 경우는 건드리지 않는다.
+  for (;;) {
+    const stripped = text.replace(/\s+(?:베이스킷|노벨티|novelt(?:y|ies)|base\s*kit|keyboard\s*kit|keyboard|키보드|키캡|keycaps?|kit|세트)$/gi, '').trim();
+    if (!stripped || stripped === text) break;
+    text = stripped;
+  }
+  return text;
 }
 
 // 원본 표의 알려진 오타를 보정한다. GMK NTNU Dasher / GMK MTNU Dasher가 두 건으로 갈라지지 않게 한다.
@@ -166,6 +177,7 @@ function eventFrom({ source, name, eventType, before, after, occurredAt, row = {
     ...(meaningful(row.status ?? row.currentStatus) ? { status: meaningful(row.status ?? row.currentStatus) } : {}),
     ...(meaningful(row.note) ? { note: meaningful(row.note) } : {}),
     ...(httpsThumbnailUrl(row.thumbnailUrl ?? row.ogImage) ? { thumbnailUrl: httpsThumbnailUrl(row.thumbnailUrl ?? row.ogImage) } : {}),
+    ...(row.soldOut === true ? { soldOut: true } : {}),
     ...(quarter ? { quarter } : {}),
     sourceUrl: fallbackUrl,
     sourceUrlType: 'update'
@@ -685,24 +697,122 @@ export function parseGeonworksCatalogHtml(html, baseUrl = 'https://geonworks.kr/
   const re = /<a\b[^>]*href=["']([^"']*\/product\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   let match;
   while ((match = re.exec(String(html ?? '')))) {
-    const title = textFromHtml(match[2]);
-    if (!title) continue;
     let url;
     try { url = new URL(decodeHtml(match[1]), baseUrl).href; } catch { continue; }
-    // 목록 썸네일: 앵커 안 img의 src/data-src(가능 범위). https만 채택한다.
-    const img = match[2].match(/<img\b[^>]*(?:data-src|src)=["']([^"']+)["']/i);
+    // Cafe24 목록은 이미지 앵커와 제목 앵커가 분리돼 있다. 같은 URL이면 합친다.
+    const img = match[2].match(/<img\b[^>]*>/i)?.[0] || '';
+    const attr = (name) => img.match(new RegExp(`${name}=["']([^"']+)["']`, 'i'))?.[1] || '';
+    const srcsetFirst = attr('srcset').split(',')[0]?.trim().split(/\s+/)[0] || '';
+    const rawSrc = attr('data-src') || attr('data-original') || srcsetFirst || attr('src');
     let thumbnailUrl = '';
-    if (img) {
-      try { thumbnailUrl = httpsThumbnailUrl(new URL(decodeHtml(img[1]), baseUrl).href); } catch {}
+    if (rawSrc) {
+      try { thumbnailUrl = httpsThumbnailUrl(new URL(decodeHtml(rawSrc), baseUrl).href); } catch {}
     }
-    const previous = byUrl.get(url);
-    if (!previous || title.length > previous.title.length) {
-      byUrl.set(url, { title, url, ...(thumbnailUrl || previous?.thumbnailUrl ? { thumbnailUrl: thumbnailUrl || previous.thumbnailUrl } : {}) });
-    } else if (!previous.thumbnailUrl && thumbnailUrl) {
-      previous.thumbnailUrl = thumbnailUrl;
+    const title = textFromHtml(match[2]) || cleanKeepoddValue(decodeHtml(attr('alt')));
+    if (!title && !thumbnailUrl) continue;
+    const previous = byUrl.get(url) || { title: '', url };
+    byUrl.set(url, {
+      title: title.length > previous.title.length ? title : previous.title,
+      url,
+      ...(thumbnailUrl || previous.thumbnailUrl ? { thumbnailUrl: thumbnailUrl || previous.thumbnailUrl } : {})
+    });
+  }
+  return [...byUrl.values()].filter((item) => item.title);
+}
+
+function validIsoDay(year, month, day) {
+  const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const stamp = Date.parse(`${iso}T00:00:00Z`);
+  return Number.isFinite(stamp) && new Date(stamp).toISOString().slice(0, 10) === iso ? iso : '';
+}
+
+// 상품 상세 HTML에서 예약 판매 기간과 품절 여부를 뽑는다.
+// 기간 공지가 상단 배너 이미지인 경우가 있어 본문 텍스트뿐 아니라
+// img alt/title, meta content 속성까지 함께 본다(OCR은 하지 않는다).
+export function parseGeonworksProductDetailHtml(html) {
+  const raw = String(html ?? '');
+  const attrs = [...raw.matchAll(/\b(?:alt|title|content)=["']([^"']+)["']/gi)].map((m) => decodeHtml(m[1]));
+  const text = cleanKeepoddValue(`${textFromHtml(raw)} ${attrs.join(' ')}`);
+  const dateRe = '(\\d{4})[.\-/년]\\s*(\\d{1,2})[.\-/월]\\s*(\\d{1,2})일?';
+  const rangeRe = new RegExp(`${dateRe}\\s*(?:\\([^)]*\\))?\\s*(?:\\d{1,2}:\\d{2})?\\s*[~\u2013\u2014-]\\s*(?:(\\d{4})[.\-/년]\\s*)?(\\d{1,2})[.\-/월]\\s*(\\d{1,2})일?`, 'g');
+  let saleStart = '';
+  let saleEnd = '';
+  for (const label of text.matchAll(/(?:예약\s*판매\s*기간|예약판매\s*기간|판매\s*기간|공제\s*기간|group\s*buy\s*period)/gi)) {
+    const window = text.slice(label.index, label.index + 160);
+    rangeRe.lastIndex = 0;
+    const range = rangeRe.exec(window);
+    if (range) {
+      saleStart = validIsoDay(range[1], range[2], range[3]);
+      saleEnd = validIsoDay(range[4] || range[1], range[5], range[6]);
+      if (saleStart && saleEnd && saleEnd >= saleStart) break;
+      saleStart = ''; saleEnd = '';
     }
   }
-  return [...byUrl.values()];
+  const ogImage = raw.match(/<meta\b[^>]*(?:property|name)=["']og:image["'][^>]*content=["']([^"']+)["']/i)?.[1]
+    || raw.match(/<meta\b[^>]*content=["']([^"']+)["'][^>]*(?:property|name)=["']og:image["']/i)?.[1] || '';
+  let thumbnailUrl = '';
+  if (ogImage) {
+    try { thumbnailUrl = httpsThumbnailUrl(new URL(decodeHtml(ogImage), 'https://geonworks.kr/').href); } catch {}
+  }
+  const soldOut = /outofstock|soldout|sold\s*out/i.test(raw)
+    || attrs.some((value) => /품절|sold\s*out/i.test(value))
+    || /(?:^|\s)품절(?:\s|$)/.test(text.replace(/일부\s*옵션\s*품절/g, ' '));
+  return {
+    ...(saleStart ? { saleStart } : {}),
+    ...(saleEnd ? { saleEnd } : {}),
+    soldOut,
+    ...(thumbnailUrl ? { thumbnailUrl } : {})
+  };
+}
+
+export function isGeonworksOnSale(row) {
+  return /gb on sale|for sale|판매\s*중|판매중/i.test(cleanKeepoddValue(row?.status));
+}
+
+// GB Schedule에 종료일이 없는 판매 중 행만 상품 상세를 열어 종료일·품절을 보완한다.
+// 카탈로그 정확 일치(유일 URL)가 안 되면 건드리지 않는다. 실패한 행은 원본 유지.
+export async function enrichGeonworksDetailRows(rows = [], catalog = [], {
+  fetchImpl = fetch,
+  timeoutMs = 7000,
+  now = new Date().toISOString(),
+  maxDetailFetches = 40
+} = {}) {
+  const todayKst = kstDayOf(now);
+  const stats = { candidates: 0, matched: 0, fetched: 0, filled: 0, soldOut: 0, failed: 0 };
+  const result = [];
+  for (const row of rows || []) {
+    const checkedToday = row?.saleEndCheckedAt && kstDayOf(row.saleEndCheckedAt) === todayKst;
+    if (!isGeonworksOnSale(row) || (row?.saleEnd && checkedToday)) { result.push(row); continue; }
+    stats.candidates += 1;
+    const item = findExactProduct('GEONWORKS', row?.product, catalog, row?.manufacturer);
+    if (!item?.url || stats.fetched >= maxDetailFetches) { result.push(row); continue; }
+    stats.matched += 1;
+    stats.fetched += 1;
+    try {
+      const response = await fetchWithTimeout(fetchImpl, item.url, timeoutMs);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const detail = parseGeonworksProductDetailHtml(await response.text());
+      const rowStart = isoDay(row?.gbStart);
+      // 시작일이 표와 다르면 다른 라운드/상품일 수 있어 종료일을 받지 않는다.
+      const end = detail.saleEnd && (!detail.saleStart || !rowStart || detail.saleStart === rowStart)
+        && (!rowStart || detail.saleEnd >= rowStart) ? detail.saleEnd : '';
+      if (end) stats.filled += 1;
+      if (detail.soldOut) stats.soldOut += 1;
+      result.push({
+        ...row,
+        productUrl: item.url,
+        ...(end ? { saleEnd: end } : {}),
+        ...(detail.soldOut ? { soldOut: true } : {}),
+        ...(end || detail.soldOut ? { saleEndCheckedAt: now } : {}),
+        ...(!row?.thumbnailUrl && (item.thumbnailUrl || detail.thumbnailUrl)
+          ? { thumbnailUrl: httpsThumbnailUrl(item.thumbnailUrl || detail.thumbnailUrl) } : {})
+      });
+    } catch {
+      stats.failed += 1;
+      result.push(row);
+    }
+  }
+  return { rows: result, stats };
 }
 
 export function parseSwagkeysProductsJson(payload) {

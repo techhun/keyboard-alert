@@ -5,9 +5,11 @@ import {
   attachCatalogThumbnails,
   buildGeonworksReleaseKeepoddEvents,
   canonicalProductKey,
+  enrichGeonworksDetailRows,
   enrichKeepoddEventSourceUrls,
   findExactProduct,
   parseGeonworksCatalogHtml,
+  parseGeonworksProductDetailHtml,
   parseSwagkeysProductsJson,
   stripMakerPrefix
 } from '../scripts/lib/keepodd-events.mjs';
@@ -112,4 +114,66 @@ test('exact product match ignores maker prefix and attaches thumbnail', async ()
   }], { catalogs: { GEONWORKS: catalog } });
   assert.equal(events[0].sourceUrlType, 'product');
   assert.equal(events[0].thumbnailUrl, 'https://cdn.example.com/s.jpg');
+});
+
+test('cafe24 split image/title anchors merge by product url', () => {
+  const catalog = parseGeonworksCatalogHtml(`
+    <a href="/product/denim/774/"><img src="//cdn.example.com/denim.jpg" alt=""></a>
+    <a href="/product/denim/774/">상품명 : [예약판매] GMK CYL Denim R2 베이스킷 키캡</a>
+    <a href="/product/tiga/775/"><img data-src="//cdn.example.com/tiga.jpg"></a>
+    <a href="/product/tiga/775/">상품명 : Tiga 2 판매가 : 450,000원</a>
+  `);
+  assert.equal(catalog.length, 2);
+  assert.equal(catalog[0].thumbnailUrl, 'https://cdn.example.com/denim.jpg');
+  const rows = attachCatalogThumbnails('GEONWORKS', [
+    { product: 'GMK CYL Denim R2', manufacturer: 'GMK' },
+    { product: 'Tiga 2 Keyboard', manufacturer: '' }
+  ], catalog);
+  assert.equal(rows[0].thumbnailUrl, 'https://cdn.example.com/denim.jpg');
+  assert.equal(rows[1].thumbnailUrl, 'https://cdn.example.com/tiga.jpg');
+  // 베이스킷/노벨티가 둘 다 있으면 유일성 조건으로 오매칭을 막는다.
+  const ambiguous = parseGeonworksCatalogHtml(`
+    <a href="/product/a/1/">[예약판매] GMK CYL Denim R2 베이스킷 키캡</a>
+    <a href="/product/b/2/">[예약판매] GMK CYL Denim R2 노벨티 키캡</a>
+  `);
+  assert.equal(findExactProduct('GEONWORKS', 'GMK CYL Denim R2', ambiguous, 'GMK'), null);
+});
+
+test('product detail parser reads labelled period from text and banner alt, sold out', () => {
+  assert.deepEqual(
+    parseGeonworksProductDetailHtml('<p>예약 판매 기간 : 2026.12.1 ~ 2026.12.20</p><p>배송 2027.6.30</p>'),
+    { saleStart: '2026-12-01', saleEnd: '2026-12-20', soldOut: false });
+  const banner = parseGeonworksProductDetailHtml(
+    '<img src="/banner.jpg" alt="예약 판매 기간 2026.12.14(월) 14:00 ~ 2027.01.01"><meta property="og:image" content="//cdn.example.com/og.jpg">');
+  assert.equal(banner.saleEnd, '2027-01-01');
+  assert.equal(banner.thumbnailUrl, 'https://cdn.example.com/og.jpg');
+  assert.equal(parseGeonworksProductDetailHtml('<button>SOLD OUT</button>').soldOut, true);
+  assert.equal(parseGeonworksProductDetailHtml('<p>일부 옵션 품절</p>').soldOut, false);
+  // 라벨 없는 날짜 범위는 받지 않는다.
+  assert.equal(parseGeonworksProductDetailHtml('<p>2026.12.1 ~ 2026.12.20</p>').saleEnd, undefined);
+});
+
+test('detail enrichment only fills on-sale rows without saleEnd and guards start mismatch', async () => {
+  const catalog = [
+    { title: '상품명 : [예약판매] GMK CYL Denim R2 베이스킷 키캡', url: 'https://geonworks.kr/product/denim/774/', thumbnailUrl: 'https://cdn.example.com/d.jpg' },
+    { title: 'Other', url: 'https://geonworks.kr/product/other/1/' }
+  ];
+  const fetchImpl = async () => ({ ok: true, text: async () => '<p>예약 판매 기간 2026.12.1 ~ 2026.12.20</p>' });
+  const rows = [
+    { product: 'GMK CYL Denim R2', manufacturer: 'GMK', gbStart: '2026. 12. 1', status: '판매 중 / GB on sale' },
+    { product: 'GMK CYL Denim R2', manufacturer: 'GMK', gbStart: '2025. 12. 1', status: '판매 중 / GB on sale' },
+    { product: 'Other', manufacturer: '', gbStart: '2026. 12. 1', status: '제작 중 / In progress' },
+    { product: 'Missing', manufacturer: '', gbStart: '2026. 12. 1', status: 'For Sale' }
+  ];
+  const { rows: enriched, stats } = await enrichGeonworksDetailRows(rows, catalog,
+    { fetchImpl, now: '2026-12-21T00:00:00.000Z' });
+  assert.equal(enriched[0].saleEnd, '2026-12-20');
+  assert.equal(enriched[0].saleEndCheckedAt, '2026-12-21T00:00:00.000Z');
+  assert.equal(enriched[0].productUrl, catalog[0].url);
+  assert.equal(enriched[0].thumbnailUrl, 'https://cdn.example.com/d.jpg');
+  assert.equal(enriched[1].saleEnd, undefined); // 시작일 불일치 = 다른 라운드 방어
+  assert.equal(enriched[2].saleEnd, undefined); // 판매 중 아님
+  assert.equal(enriched[3].saleEnd, undefined); // 카탈로그 매칭 실패
+  assert.equal(stats.candidates, 3);
+  assert.equal(stats.filled, 1);
 });
