@@ -1,7 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-20T16:53:29.009Z",
+  "updatedAt": "2026-12-21T00:37:21.064Z",
+  "checkedAt": "2026-12-21T00:37:21.064Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -61,7 +62,8 @@
     "rubber": {
       "product": "SWG Rubber",
       "saleStart": "2026-01-12",
-      "saleEnd": "2026-01-19"
+      "saleEnd": "2026-01-19",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/7df01c46b8021aa4ddf81998bf74aa25.jpg?v=1787018035"
     },
     "nimbus": {
       "product": "SWG Nimbus",
@@ -71,37 +73,44 @@
     "euler": {
       "product": "SWG Euler",
       "saleStart": "2026-03-06",
-      "saleEnd": "2026-03-20"
+      "saleEnd": "2026-03-20",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/a2ac173a384d0524df4660aa817056d7.jpg?v=1787017400"
     },
     "prepress": {
       "product": "SWG Prepress",
       "saleStart": "2026-03-16",
-      "saleEnd": "2026-03-30"
+      "saleEnd": "2026-03-30",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/93db65d181e69be023b95a47a6706f1a.jpg?v=1787018778"
     },
     "classicred": {
       "product": "SWG Classic Red",
       "saleStart": "2026-03-26",
-      "saleEnd": "2026-04-26"
+      "saleEnd": "2026-04-26",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/swgclassicredbase.png?v=1775431751"
     },
     "ferrofluid": {
       "product": "SWG Ferrofluid",
       "saleStart": "2026-04-07",
-      "saleEnd": "2026-04-28"
+      "saleEnd": "2026-04-28",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/b7bc3337bf753e6332aeb988ac3368e4.jpg?v=1788757978"
     },
     "classicblue": {
       "product": "SWG Classic Blue",
       "saleStart": "2026-05-04",
-      "saleEnd": "2026-05-18"
+      "saleEnd": "2026-05-18",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/5841.webp?v=1777852574"
     },
     "skeletoon": {
       "product": "SWG Skeletoon",
       "saleStart": "2026-05-18",
-      "saleEnd": "2026-06-01"
+      "saleEnd": "2026-06-01",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/8781.png?v=1779065118"
     },
     "rainbowalert": {
       "product": "SWG Rainbow Alert",
       "saleStart": "2026-06-01",
-      "saleEnd": "2026-06-15"
+      "saleEnd": "2026-06-15",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/03b2ef67e4b9a8841e5ab758d1bb459e.jpg?v=1787019806"
     },
     "tars": {
       "product": "SWG TARS",
@@ -186,7 +195,8 @@
     "koyo": {
       "product": "SWG Koyo",
       "saleStart": "2026-11-30",
-      "saleEnd": "2026-12-21"
+      "saleEnd": "2026-12-21",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/BaseKit_b308c745-2187-4296-9b41-70c022831307.png?v=1796004638"
     },
     "sws:beige": {
       "product": "SWS Beige",
@@ -205,7 +215,8 @@
       "inStock": 100,
       "colorMatching": "Complete",
       "eta": "2026-08-28",
-      "currentStatus": "Sold Out"
+      "currentStatus": "Sold Out",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/b7bc3337bf753e6332aeb988ac3368e4.jpg?v=1788757978"
     },
     {
       "product": "Bolch",
@@ -229,7 +240,8 @@
       "inStock": 100,
       "colorMatching": "Complete",
       "eta": "2026-10-15",
-      "currentStatus": "인스탁 판매중 (In-Stock)"
+      "currentStatus": "인스탁 판매중 (In-Stock)",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/swgclassicredbase.png?v=1775431751"
     },
     {
       "product": "Classic Blue",
@@ -241,7 +253,8 @@
       "inStock": 100,
       "colorMatching": "Complete",
       "eta": "2026-10-30",
-      "currentStatus": "인스탁 판매중 (In-Stock)"
+      "currentStatus": "인스탁 판매중 (In-Stock)",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/5841.webp?v=1777852574"
     },
     {
       "product": "Salmon",
@@ -265,7 +278,8 @@
       "inStock": 0,
       "colorMatching": "Complete",
       "eta": "2026-12-23",
-      "currentStatus": "생산중 (In Production)"
+      "currentStatus": "생산중 (In Production)",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/8781.png?v=1779065118"
     },
     {
       "product": "Rainbow Alert",
@@ -277,7 +291,8 @@
       "inStock": 0,
       "colorMatching": "Complete",
       "eta": "2027-01-18",
-      "currentStatus": "생산 대기중 (Awaiting Production)"
+      "currentStatus": "생산 대기중 (Awaiting Production)",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/03b2ef67e4b9a8841e5ab758d1bb459e.jpg?v=1787019806"
     },
     {
       "product": "Midnight Rainbow",
@@ -469,13 +484,14 @@
       "inStock": 0,
       "colorMatching": "Not started",
       "eta": "",
-      "currentStatus": "Not started"
+      "currentStatus": "Not started",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/BaseKit_b308c745-2187-4296-9b41-70c022831307.png?v=1796004638"
     }
   ],
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-20T16:53:28.996Z",
+    "updatedAt": "2026-12-21T00:37:19.073Z",
     "sources": {
       "reservations": {
         "items": [
@@ -762,7 +778,8 @@
             "saleStart": "2026-11-30",
             "saleEnd": "2026-12-21",
             "eta": "27년 9월 말",
-            "key": "키캡|swg koyo"
+            "key": "키캡|swg koyo",
+            "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/BaseKit_b308c745-2187-4296-9b41-70c022831307.png?v=1796004638"
           },
           {
             "product": "SWS Beige",
@@ -978,7 +995,8 @@
             "saleStart": "2026-06-01",
             "saleEnd": "2026-06-15",
             "eta": "26년 10월 말",
-            "key": "키캡|swg rainbow alert"
+            "key": "키캡|swg rainbow alert",
+            "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/03b2ef67e4b9a8841e5ab758d1bb459e.jpg?v=1787019806"
           },
           {
             "product": "SWG Skeletoon",
@@ -990,7 +1008,8 @@
             "saleStart": "2026-05-18",
             "saleEnd": "2026-06-01",
             "eta": "26년 9월 말",
-            "key": "키캡|swg skeletoon"
+            "key": "키캡|swg skeletoon",
+            "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/8781.png?v=1779065118"
           },
           {
             "product": "SWG Neowell",
@@ -1005,59 +1024,19 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
           {
-            "product": "NV60 빌드 에디션",
-            "category": "키보드",
-            "brands": [
-              "GDK Lab"
-            ],
-            "status": "판매 예정",
-            "eta": "26년 11월",
-            "key": "키보드|nv60 빌드 에디션"
-          },
-          {
-            "product": "Smurve80 투명 빌드 에디션",
-            "category": "키보드",
-            "brands": [
-              "Play Keyboard,Swagkeys"
-            ],
-            "status": "판매중",
-            "eta": "26년 11월",
-            "key": "키보드|smurve80 투명 빌드 에디션"
-          },
-          {
-            "product": "트랜지션106",
+            "product": "트랜지션87 HE",
             "category": "키보드",
             "brands": [
               "Swagkeys"
             ],
             "status": "배송 중",
             "eta": "26년 12월",
-            "key": "키보드|트랜지션106#431f75d5"
-          },
-          {
-            "product": "QK60 HE",
-            "category": "키보드",
-            "brands": [
-              "Qwertykeys"
-            ],
-            "status": "배송 중",
-            "eta": "27년 12월",
-            "key": "키보드|qk60 he"
-          },
-          {
-            "product": "DP104",
-            "category": "키보드",
-            "brands": [
-              "Ticktype"
-            ],
-            "status": "배송 중",
-            "eta": "26년 11월",
-            "key": "키보드|dp104"
+            "key": "키보드|트랜지션87 he"
           },
           {
             "product": "EVO80",
@@ -1065,7 +1044,7 @@
             "brands": [
               "Ticktype"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "27년 12월",
             "key": "키보드|evo80#3faf75d5"
           },
@@ -1080,16 +1059,6 @@
             "key": "키보드|트랜지션 87"
           },
           {
-            "product": "트랜지션87 HE",
-            "category": "키보드",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "생산 중",
-            "eta": "26년 12월",
-            "key": "키보드|트랜지션87 he"
-          },
-          {
             "product": "트랜지션106",
             "category": "키보드",
             "brands": [
@@ -1097,17 +1066,7 @@
             ],
             "status": "생산 중",
             "eta": "26년 12월 말",
-            "key": "키보드|트랜지션106#425f75d5"
-          },
-          {
-            "product": "Eave65 MX",
-            "category": "키보드",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월",
-            "key": "키보드|eave65 mx"
+            "key": "키보드|트랜지션106"
           },
           {
             "product": "QK100MK2 - Aquamarine Blue",
@@ -1115,9 +1074,19 @@
             "brands": [
               "Qwertykeys"
             ],
-            "status": "생산 중",
+            "status": "판매중",
             "eta": "26년 12월 중순",
             "key": "키보드|qk100mk2 - aquamarine blue"
+          },
+          {
+            "product": "Gradient",
+            "category": "키보드",
+            "brands": [
+              "JJW"
+            ],
+            "status": "생산 중",
+            "eta": "27년 1분기",
+            "key": "키보드|gradient"
           },
           {
             "product": "NEO60 Core",
@@ -1257,88 +1226,28 @@
             "key": "키보드|트랜지션87 불투명 컬러"
           },
           {
-            "product": "Gradient",
-            "category": "키보드",
-            "brands": [
-              "JJW"
-            ],
-            "status": "생산 중",
-            "eta": "27년 1분기",
-            "key": "키보드|gradient"
-          },
-          {
-            "product": "AM Infinity .97 화이트",
-            "category": "마우스",
-            "brands": [
-              "Angrymiao"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월 중순",
-            "key": "마우스|am infinity .97 화이트"
-          },
-          {
-            "product": "MX2A 흑축 무윤활",
+            "product": "센티폴리아 로즈",
             "category": "스위치",
             "brands": [
-              "Cherry"
+              "HMX"
             ],
             "status": "배송 중",
-            "eta": "26년 12월 중순",
-            "key": "스위치|mx2a 흑축 무윤활"
+            "eta": "26년 12월 말",
+            "key": "스위치|센티폴리아 로즈"
           },
           {
             "product": "Pandemonium 마우스패드",
             "category": "패드류",
-            "status": "배송 중",
+            "status": "판매 예정",
             "eta": "26년 12월 중순",
             "key": "패드류|pandemonium 마우스패드"
           },
           {
             "product": "Aautopsy 마우스패드",
             "category": "패드류",
-            "status": "배송 중",
+            "status": "판매 예정",
             "eta": "26년 12월 중순",
             "key": "패드류|aautopsy 마우스패드"
-          },
-          {
-            "product": "각설탕 47gf 윤활 (입력압 42gf)",
-            "category": "스위치",
-            "brands": [
-              "Wingtree"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월 중순",
-            "key": "스위치|각설탕 47gf 윤활 (입력압 42gf)"
-          },
-          {
-            "product": "DoodleCaps 낙서 블랙",
-            "category": "키캡",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월 중순",
-            "key": "키캡|doodlecaps 낙서 블랙"
-          },
-          {
-            "product": "햄",
-            "category": "스위치",
-            "brands": [
-              "Wingtree"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월 중순",
-            "key": "스위치|햄"
-          },
-          {
-            "product": "JJK TT Blue",
-            "category": "스위치",
-            "brands": [
-              "Keygeek"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월 중순",
-            "key": "스위치|jjk tt blue"
           },
           {
             "product": "SWG Salmon 장패드",
@@ -1351,141 +1260,11 @@
             "key": "패드류|swg salmon 장패드"
           },
           {
-            "product": "프리즘 팜레스트",
-            "category": "툴",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월 중순",
-            "key": "툴|프리즘 팜레스트"
-          },
-          {
-            "product": "Euler 장패드",
-            "category": "패드류",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월",
-            "key": "패드류|euler 장패드"
-          },
-          {
-            "product": "Snowspire Lake",
-            "category": "키캡",
-            "brands": [
-              "LeleLab"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월",
-            "key": "키캡|snowspire lake"
-          },
-          {
-            "product": "딸기모찌",
-            "category": "스위치",
-            "brands": [
-              "Wingtree"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월 중순",
-            "key": "스위치|딸기모찌"
-          },
-          {
-            "product": "Suki",
-            "category": "스위치",
-            "brands": [
-              "Keygeek"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월 중순",
-            "key": "스위치|suki"
-          },
-          {
-            "product": "아낙수나문",
-            "category": "스위치",
-            "brands": [
-              "HMX"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월 중순",
-            "key": "스위치|아낙수나문"
-          },
-          {
-            "product": "AM Slant Cable",
-            "category": "툴",
-            "brands": [
-              "Angrymiao"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월",
-            "key": "툴|am slant cable"
-          },
-          {
-            "product": "RAMA Caps",
-            "category": "키캡",
-            "brands": [
-              "RAMA"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월",
-            "key": "키캡|rama caps"
-          },
-          {
-            "product": "3 in 1 풀러",
-            "category": "툴",
-            "brands": [
-              "Gateron"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월",
-            "key": "툴|3 in 1 풀러"
-          },
-          {
-            "product": "세라키 핑크 크레이즈 각인",
-            "category": "키캡",
-            "brands": [
-              "Cerakey"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월",
-            "key": "키캡|세라키 핑크 크레이즈 각인"
-          },
-          {
-            "product": "SW 나이트 스테빌라이저 윤활 버전",
-            "category": "툴",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "생산 중",
-            "eta": "26년 12월",
-            "key": "툴|sw 나이트 스테빌라이저 윤활 버전"
-          },
-          {
-            "product": "SW 나이트 스테빌라이저 스냅인 버전",
-            "category": "툴",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "생산 중",
-            "eta": "26년 12월 말",
-            "key": "툴|sw 나이트 스테빌라이저 스냅인 버전"
-          },
-          {
             "product": "배럴 스프링",
             "category": "툴",
             "status": "배송 중",
             "eta": "26년 12월",
             "key": "툴|배럴 스프링"
-          },
-          {
-            "product": "우베 택타일",
-            "category": "스위치",
-            "brands": [
-              "Swagkeys,Wingtree"
-            ],
-            "status": "판매 예정",
-            "eta": "26년 12월",
-            "key": "스위치|우베 택타일"
           },
           {
             "product": "Doodlecaps Playful Hands",
@@ -1536,16 +1315,6 @@
             "key": "스위치|머랭"
           },
           {
-            "product": "문라이트 레드 (Azalea)",
-            "category": "스위치",
-            "brands": [
-              "HMX"
-            ],
-            "status": "배송 중",
-            "eta": "생산 지연중. 현지 발송 시 업데이트 예정",
-            "key": "스위치|문라이트 레드 (azalea)"
-          },
-          {
             "product": "화이트피치",
             "category": "스위치",
             "brands": [
@@ -1572,16 +1341,6 @@
             "status": "샘플링",
             "eta": "26년 4분기",
             "key": "키캡|swg beige (shinethrough kit 추가)"
-          },
-          {
-            "product": "DoodleCaps 인절미",
-            "category": "키캡",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "판매 예정",
-            "eta": "26년 12월 중순",
-            "key": "키캡|doodlecaps 인절미"
           },
           {
             "product": "SW 멜라민 키캡",
@@ -1634,7 +1393,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1646,13 +1405,8 @@
       "키캡|gmk liminal|2026-12-22|3": "2026-12-19",
       "키캡|gmk liminal|2026-12-22|1": "2026-12-21"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-20T16:53:28.959Z",
-      "instock": "2026-12-20T16:53:28.996Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-20T15:43:20.637Z",
-    "status": "2026-12-20T16:53:28.861Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-21T00:37:19.172Z",
+  "fallbackSince": {}
 }
