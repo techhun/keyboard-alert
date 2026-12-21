@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-21T14:03:55.005Z",
+  "updatedAt": "2026-12-21T15:23:53.699Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -132,7 +132,7 @@
     {
       "category": "Keycap",
       "product": "GMK CYL Pilot",
-      "status": "Open for orders",
+      "status": "Order placed.",
       "eta": "Q2 2027",
       "url": "https://novelkeys.com/products/gmk-cyl-pilot"
     },
@@ -374,6 +374,7 @@
     "c40117f08003231daad13a33": "2026-12-21T13:03:53.423Z",
     "30cded6002b39629e7ae89c2": "2026-12-21T13:14:00.541Z",
     "abd78d22691c7b04bd4c3e0f": "2026-12-21T13:23:14.587Z",
-    "4eb690c4aee68a94f1f16329": "2026-12-21T14:03:55.004Z"
+    "4eb690c4aee68a94f1f16329": "2026-12-21T14:03:55.004Z",
+    "f47aa7311aa2ecaf3d9843ad": "2026-12-21T15:23:53.699Z"
   }
 }
