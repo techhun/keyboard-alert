@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-21T00:43:42.751Z",
-  "checkedAt": "2026-12-21T00:43:42.751Z",
+  "updatedAt": "2026-12-21T02:37:11.192Z",
+  "checkedAt": "2026-12-21T02:37:11.192Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-21T00:43:42.393Z",
+    "updatedAt": "2026-12-21T02:37:10.177Z",
     "sources": {
       "reservations": {
         "items": [
@@ -516,6 +516,40 @@
             "status": "드랍 예정",
             "eta": "26년 2분기",
             "key": "키보드|vida"
+          },
+          {
+            "product": "Shy60",
+            "category": "키보드",
+            "brands": [
+              "NBH"
+            ],
+            "status": "드랍 예정",
+            "saleStart": "2025-12-02",
+            "saleEnd": "2025-12-15",
+            "eta": "26년 3분기 말 예상",
+            "key": "키보드|shy60"
+          },
+          {
+            "product": "Agar Micro",
+            "category": "키보드",
+            "brands": [
+              "kbdfans"
+            ],
+            "status": "드랍 예정",
+            "saleStart": "2026-07-02",
+            "saleEnd": "2026-07-27",
+            "eta": "26년 4분기",
+            "key": "키보드|agar micro"
+          },
+          {
+            "product": "Cloudline V2.1",
+            "category": "키보드",
+            "brands": [
+              "JJW"
+            ],
+            "status": "판매중",
+            "eta": "26년 12월 중순",
+            "key": "키보드|cloudline v2.1"
           },
           {
             "product": "SW x StelLive 하나코 나나 콜라보 굿즈",
@@ -562,30 +596,6 @@
             "key": "키보드|np-r 넘패드"
           },
           {
-            "product": "Shy60",
-            "category": "키보드",
-            "brands": [
-              "NBH"
-            ],
-            "status": "드랍 예정",
-            "saleStart": "2025-12-02",
-            "saleEnd": "2025-12-15",
-            "eta": "26년 3분기 말 예상",
-            "key": "키보드|shy60"
-          },
-          {
-            "product": "Agar Micro",
-            "category": "키보드",
-            "brands": [
-              "kbdfans"
-            ],
-            "status": "드랍 예정",
-            "saleStart": "2026-07-02",
-            "saleEnd": "2026-07-27",
-            "eta": "26년 4분기",
-            "key": "키보드|agar micro"
-          },
-          {
             "product": "[Raffle] Aria80",
             "category": "키보드",
             "brands": [
@@ -596,16 +606,6 @@
             "saleEnd": "2026-11-29",
             "eta": "26년 12월 말",
             "key": "키보드|[raffle] aria80"
-          },
-          {
-            "product": "Cloudline V2.1",
-            "category": "키보드",
-            "brands": [
-              "JJW"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월 중순",
-            "key": "키보드|cloudline v2.1"
           },
           {
             "product": "Derivative R2",
@@ -700,6 +700,19 @@
             "key": "키보드|class60 v2"
           },
           {
+            "product": "Ko-Onibi 60%",
+            "category": "키보드",
+            "brands": [
+              "kbdfans"
+            ],
+            "status": "공제 중",
+            "saleStart": "2026-12-15",
+            "saleEnd": "2027-01-17",
+            "eta": "27년 2분기",
+            "url": "https://kbdfans.com/products/ko-onibi?_pos=3&_sid=339fde010&_ss=r",
+            "key": "키보드|ko-onibi 60%"
+          },
+          {
             "product": "Bowlttleship",
             "category": "키보드",
             "brands": [
@@ -714,19 +727,6 @@
               "NBH"
             ],
             "key": "키보드|pc ccrx"
-          },
-          {
-            "product": "Ko-Onibi 60%",
-            "category": "키보드",
-            "brands": [
-              "kbdfans"
-            ],
-            "status": "공제 중",
-            "saleStart": "2026-12-15",
-            "saleEnd": "2027-01-17",
-            "eta": "27년 2분기",
-            "url": "https://kbdfans.com/products/ko-onibi?_pos=3&_sid=339fde010&_ss=r",
-            "key": "키보드|ko-onibi 60%"
           },
           {
             "product": "60% Prototype",
@@ -745,6 +745,15 @@
             ],
             "status": "샘플링",
             "key": "키보드|b60"
+          },
+          {
+            "product": "CODE SOLO",
+            "category": "키보드",
+            "brands": [
+              "Matrix Lab"
+            ],
+            "eta": "27년",
+            "key": "키보드|code solo"
           },
           {
             "product": "SWG Cadet 4종",
@@ -1024,7 +1033,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1393,7 +1402,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1405,13 +1414,8 @@
       "키캡|gmk liminal|2026-12-22|3": "2026-12-19",
       "키캡|gmk liminal|2026-12-22|1": "2026-12-21"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-21T00:43:42.313Z",
-      "instock": "2026-12-21T00:43:42.393Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-21T00:43:02.603Z",
-    "status": "2026-12-21T00:43:42.149Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-21T02:37:10.300Z",
+  "fallbackSince": {}
 }
