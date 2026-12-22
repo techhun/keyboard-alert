@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-21T01:43:38.605Z",
+  "updatedAt": "2026-12-22T02:03:25.311Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -149,9 +149,9 @@
     {
       "category": "KEYBOARDS",
       "product": "chien chaud",
-      "status": "Promotion",
-      "eta": "Dec 2026",
-      "progress": 50,
+      "status": "Group buy",
+      "eta": "Q2 2027",
+      "progress": 60,
       "summary": "Group Buy Date: December 22, 2026 – January 22, 2027",
       "latestUpdateDate": "2026-12-22",
       "latestUpdateTitle": "Project Progress",
@@ -635,6 +635,7 @@
     "ecf78ae1ff784449e6aeb4cd": "2026-12-15T08:31:22.286Z",
     "b642bcd8366fbf6a8f61c7e3": "2026-12-18T05:52:47.849Z",
     "b06a01cb8f78b0b580539b42": "2026-12-18T06:42:37.780Z",
-    "b92cb1a9407967730195c07d": "2026-12-18T06:42:38.102Z"
+    "b92cb1a9407967730195c07d": "2026-12-18T06:42:38.102Z",
+    "9a957f6aaf68302f9f3a6b60": "2026-12-22T02:03:25.311Z"
   }
 }
