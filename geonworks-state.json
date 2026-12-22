@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-21T00:01:11.975Z",
-  "checkedAt": "2026-12-21T15:00:58.963Z",
+  "updatedAt": "2026-12-22T00:00:57.282Z",
+  "checkedAt": "2026-12-22T00:00:57.282Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -31,28 +31,8 @@
       "type": "Keyboard",
       "manufacturer": "Atelier Magnus",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 2",
+      "update": "2026. 12. 22",
       "note": "QC 부적합으로 재생산 진행 중. / Reproduction is currently underway due to a QC non-conformity."
-    },
-    {
-      "product": "KB-40",
-      "gbStart": "2026. 6. 4",
-      "eta": "2026. 12. 31",
-      "type": "Keyboard",
-      "manufacturer": "",
-      "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 18",
-      "note": "—"
-    },
-    {
-      "product": "GMK Analog Dreams R3",
-      "gbStart": "2026. 7. 3",
-      "eta": "2026. 12. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 18",
-      "note": "—"
     },
     {
       "product": "GMK CYL Noire R2",
@@ -71,8 +51,12 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 21",
-      "note": "—"
+      "update": "2026. 12. 22",
+      "note": "—",
+      "thumbnailUrl": "https://geonworks.kr/web/product/big/202611/f36ab9f231709330cbb1a53f0cee38ad.png",
+      "productUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-draco-%ED%82%A4%EC%BA%A1/772/category/47/display/1/",
+      "soldOut": true,
+      "saleEndCheckedAt": "2026-12-22T00:01:00.520Z"
     },
     {
       "product": "MERISI Longhi",
@@ -151,7 +135,7 @@
       "type": "Keyboard",
       "manufacturer": "Vida",
       "status": "제작 중 / In progress",
-      "update": "2026.12.14",
+      "update": "2026. 12. 14",
       "note": "—"
     },
     {
@@ -171,7 +155,7 @@
       "type": "Keyboard",
       "manufacturer": "Artifact Inderstry",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 18",
+      "update": "2026.12.18",
       "note": "노벨키에서 지온웍스 배대지로 출발 / Departure from Nobelkey to the Geonworks distribution centre"
     },
     {
@@ -231,7 +215,7 @@
       "type": "Keyboard",
       "manufacturer": "Nuxroskb",
       "status": "제작 중 / In progress",
-      "update": "2026.12.16",
+      "update": "2026. 12. 16",
       "note": "12월 4주 경 공장에서 지온웍스 배대지로 제품 발송 예정 / Products are scheduled to be dispatched from the factory to the Geonworks distribution centre around the fourth week of December."
     },
     {
@@ -241,7 +225,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026.07.22",
+      "update": "2026. 7. 22",
       "note": "—"
     },
     {
@@ -251,7 +235,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026. 6. 24",
+      "update": "2026.06.24",
       "note": "—"
     },
     {
@@ -261,7 +245,7 @@
       "type": "Keyboard",
       "manufacturer": "",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 16",
+      "update": "2026.12.16",
       "note": "도장 재작업으로 지연 예상. 27년 1분기 내 발송 예정 / Delays are expected due to re-stamping. Dispatch is scheduled for the first quarter of 27."
     },
     {
@@ -451,7 +435,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026.10.20",
+      "update": "2026. 10. 20",
       "note": "—"
     },
     {
@@ -471,7 +455,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 3",
+      "update": "2026.11.03",
       "note": "—"
     },
     {
@@ -481,7 +465,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 3",
+      "update": "2026. 12. 22",
       "note": "—"
     },
     {
@@ -581,7 +565,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.12.21",
+      "update": "2026. 12. 21",
       "note": "—"
     },
     {
@@ -591,7 +575,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.27",
+      "update": "2026. 11. 27",
       "note": "—"
     },
     {
@@ -601,7 +585,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 14",
+      "update": "2026.12.14",
       "note": "—"
     },
     {
@@ -611,7 +595,7 @@
       "type": "ETC",
       "manufacturer": "Nuxroskb",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 16",
+      "update": "2026.12.16",
       "note": "—"
     },
     {
@@ -622,7 +606,8 @@
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
       "update": "2026. 12. 21",
-      "note": "—"
+      "note": "—",
+      "thumbnailUrl": "https://geonworks.kr/web/product/big/202612/e72210ce825a6da60e136789889b437a.png"
     },
     {
       "product": "SENSY Seal80 DCS Night Edition",
@@ -681,6 +666,11 @@
     "6be565e722312230cc234a07": "2026-12-21T00:01:11.051Z",
     "f4307379b26605f2aa460231": "2026-12-21T00:01:11.237Z",
     "066c76c95461c95efc11cfc2": "2026-12-21T00:01:11.590Z",
-    "8fe00584321120f0d34b7d0e": "2026-12-21T00:01:11.975Z"
+    "8fe00584321120f0d34b7d0e": "2026-12-21T00:01:11.975Z",
+    "ce1a7560ab605d74595c5f54": "2026-12-22T00:00:56.113Z",
+    "2c60da42927637f4280be63f": "2026-12-22T00:00:56.447Z",
+    "0648f304c14297055ea6b2dc": "2026-12-22T00:00:56.802Z",
+    "258d45b7c06d32d988c0d9a1": "2026-12-22T00:00:56.998Z",
+    "f58ff24e3211f5b18a749109": "2026-12-22T00:00:57.281Z"
   }
 }
