@@ -1,8 +1,20 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-21T20:43:49.967Z",
+  "updatedAt": "2026-12-22T22:03:21.171Z",
   "rows": [
+    {
+      "id": 418,
+      "displayName": "Chien Chaud",
+      "category": "keyboard",
+      "status": "ordered",
+      "startDate": "2026-12-22",
+      "endDate": "2027-01-22",
+      "eta": "Q3 2027",
+      "latestUpdateId": 2069,
+      "latestUpdateDate": "2026-12-22",
+      "latestUpdateDescription": "**[GB live.](https://cannonkeys.com/products/chien-chaud)**"
+    },
     {
       "id": 385,
       "displayName": "Retro UI Deskmats",
@@ -220,18 +232,6 @@
       "latestUpdateDescription": "All pre-orders for the Salted Butter Deskmat have been fulfilled and are currently shipping out to participants!"
     },
     {
-      "id": 271,
-      "displayName": "Nyawice",
-      "category": "keyboard",
-      "status": "manufacturing",
-      "startDate": "2026-04-17",
-      "endDate": "2026-05-17",
-      "eta": "Q1 2027",
-      "latestUpdateId": 1994,
-      "latestUpdateDate": "2026-11-25",
-      "latestUpdateDescription": "Nyawice has entered the anodization process!"
-    },
-    {
       "id": 270,
       "displayName": "PBS Retro S.M AG",
       "category": "keyset",
@@ -244,16 +244,16 @@
       "latestUpdateDescription": "PBS Retro S.M AG is on track to arrive to us later this month!"
     },
     {
-      "id": 268,
-      "displayName": "CK x Touhou NicePBT Youmu Keycaps",
-      "category": "keyset",
-      "status": "complete",
-      "startDate": "2026-04-10",
-      "endDate": "2026-05-10",
-      "eta": "September 2026",
-      "latestUpdateId": 1875,
-      "latestUpdateDate": "2026-10-09",
-      "latestUpdateDescription": "All pre-order for CK x Touhou NicePBT Youmu Keycaps & Deskmats have been fulfilled and are currently shipping out to participants!"
+      "id": 271,
+      "displayName": "Nyawice",
+      "category": "keyboard",
+      "status": "manufacturing",
+      "startDate": "2026-04-17",
+      "endDate": "2026-05-17",
+      "eta": "Q1 2027",
+      "latestUpdateId": 1994,
+      "latestUpdateDate": "2026-11-25",
+      "latestUpdateDescription": "Nyawice has entered the anodization process!"
     },
     {
       "id": 337,
@@ -278,6 +278,18 @@
       "latestUpdateId": 1876,
       "latestUpdateDate": "2026-10-09",
       "latestUpdateDescription": "all pre-order for CK x Touhou NicePBT Youmu Keycaps & Deskmats have been fulfilled and are currently shipping out to participants!"
+    },
+    {
+      "id": 268,
+      "displayName": "CK x Touhou NicePBT Youmu Keycaps",
+      "category": "keyset",
+      "status": "complete",
+      "startDate": "2026-04-10",
+      "endDate": "2026-05-10",
+      "eta": "September 2026",
+      "latestUpdateId": 1875,
+      "latestUpdateDate": "2026-10-09",
+      "latestUpdateDescription": "All pre-order for CK x Touhou NicePBT Youmu Keycaps & Deskmats have been fulfilled and are currently shipping out to participants!"
     },
     {
       "id": 267,
@@ -316,18 +328,6 @@
       "latestUpdateDescription": "PAPER65 units are still on the way to us via sea shipping. We expect to receive the shipment in the next 4 weeks."
     },
     {
-      "id": 265,
-      "displayName": "KAP Ghost",
-      "category": "keyset",
-      "status": "manufacturing",
-      "startDate": "2026-03-26",
-      "endDate": "2026-04-13",
-      "eta": "Q1 2027",
-      "latestUpdateId": 2034,
-      "latestUpdateDate": "2026-12-18",
-      "latestUpdateDescription": "Production of KAP Ghost has now completed, and we are currently arranging sea shipping for our sets. Once shipped, we expect the sets to arrive in 6-8 weeks."
-    },
-    {
       "id": 264,
       "displayName": "Touchstone",
       "category": "keyboard",
@@ -338,6 +338,18 @@
       "latestUpdateId": 1997,
       "latestUpdateDate": "2026-11-25",
       "latestUpdateDescription": "Touchstone has entered the anodization process!"
+    },
+    {
+      "id": 265,
+      "displayName": "KAP Ghost",
+      "category": "keyset",
+      "status": "manufacturing",
+      "startDate": "2026-03-26",
+      "endDate": "2026-04-13",
+      "eta": "Q1 2027",
+      "latestUpdateId": 2034,
+      "latestUpdateDate": "2026-12-18",
+      "latestUpdateDescription": "Production of KAP Ghost has now completed, and we are currently arranging sea shipping for our sets. Once shipped, we expect the sets to arrive in 6-8 weeks."
     },
     {
       "id": 261,
@@ -364,6 +376,18 @@
       "latestUpdateDescription": "All group buy orders for PBS WoB have been fulfilled and are currently shipping out to participants!"
     },
     {
+      "id": 253,
+      "displayName": "Bullet Train",
+      "category": "keyboard",
+      "status": "manufacturing",
+      "startDate": "2026-02-05",
+      "endDate": "2026-03-08",
+      "eta": "Q4 2026",
+      "latestUpdateId": 1989,
+      "latestUpdateDate": "2026-11-17",
+      "latestUpdateDescription": "Previously we had mentioned that PCBs were still in production. This delay was due to the discontinuation of a component used in the daughterboard, resulting in the need to redesign the Fly DB used in the Bullet Train. Since the last update, the redesigned daughterboard has been successfully designed, tested, and is now in production. We are constantly checking in with the manufacturer and once we have another update we will be sure to share it with you as soon as possible!"
+    },
+    {
       "id": 256,
       "displayName": "PFF Verdant Retro",
       "category": "keyset",
@@ -386,18 +410,6 @@
       "latestUpdateId": 1996,
       "latestUpdateDate": "2026-11-25",
       "latestUpdateDescription": "All group buy orders for PFF WoB have been fulfilled and are currently shipping out to participants!"
-    },
-    {
-      "id": 253,
-      "displayName": "Bullet Train",
-      "category": "keyboard",
-      "status": "manufacturing",
-      "startDate": "2026-02-05",
-      "endDate": "2026-03-08",
-      "eta": "Q4 2026",
-      "latestUpdateId": 1989,
-      "latestUpdateDate": "2026-11-17",
-      "latestUpdateDescription": "Previously we had mentioned that PCBs were still in production. This delay was due to the discontinuation of a component used in the daughterboard, resulting in the need to redesign the Fly DB used in the Bullet Train. Since the last update, the redesigned daughterboard has been successfully designed, tested, and is now in production. We are constantly checking in with the manufacturer and once we have another update we will be sure to share it with you as soon as possible!"
     },
     {
       "id": 252,
@@ -472,18 +484,6 @@
       "latestUpdateDescription": "GMK BKRE, including artisan orders have shipped! Please fully inspect your units prior to building and let us know if you have any questions. Please give your tracking a couple days to update, sometimes with these larger batches of orders the couriers don't immediately scan."
     },
     {
-      "id": 260,
-      "displayName": "Aurora Deskmat",
-      "category": "deskmat",
-      "status": "complete",
-      "startDate": "2025-12-18",
-      "endDate": "2026-01-18",
-      "eta": "Q2 2026",
-      "latestUpdateId": 1667,
-      "latestUpdateDate": "2026-05-20",
-      "latestUpdateDescription": "Aurora Deskmats have arrived at our facilities! They are currently being sorted, counted, and packed by our fulfillment team in preparation for shipping. Please note, if your order contained keycaps we will wait for those to arrive before shipping!"
-    },
-    {
       "id": 250,
       "displayName": "NicePBT Aurora",
       "category": "keyset",
@@ -494,6 +494,18 @@
       "latestUpdateId": 1685,
       "latestUpdateDate": "2026-06-04",
       "latestUpdateDescription": "NicePBT Aurora has arrived at our facilities! Sets are currently being sorted, counted, and packed by our fulfillment team in preparation for shipping."
+    },
+    {
+      "id": 260,
+      "displayName": "Aurora Deskmat",
+      "category": "deskmat",
+      "status": "complete",
+      "startDate": "2025-12-18",
+      "endDate": "2026-01-18",
+      "eta": "Q2 2026",
+      "latestUpdateId": 1667,
+      "latestUpdateDate": "2026-05-20",
+      "latestUpdateDescription": "Aurora Deskmats have arrived at our facilities! They are currently being sorted, counted, and packed by our fulfillment team in preparation for shipping. Please note, if your order contained keycaps we will wait for those to arrive before shipping!"
     },
     {
       "id": 244,
@@ -568,18 +580,6 @@
       "latestUpdateDescription": "GB orders have shipped to participants! Please allow 3-5 business days for tracking info to update."
     },
     {
-      "id": 246,
-      "displayName": "King of Keebs Deskmats",
-      "category": "deskmat",
-      "status": "complete",
-      "startDate": "2025-11-05",
-      "endDate": "2025-12-05",
-      "eta": "Q1 2026",
-      "latestUpdateId": 1539,
-      "latestUpdateDate": "2026-04-03",
-      "latestUpdateDescription": "GB orders have shipped to participants! Please allow 3-5 business days for tracking info to update."
-    },
-    {
       "id": 245,
       "displayName": "Wagasa Deskmats",
       "category": "deskmat",
@@ -588,6 +588,18 @@
       "endDate": "2025-12-05",
       "eta": "Q1 2026",
       "latestUpdateId": 1540,
+      "latestUpdateDate": "2026-04-03",
+      "latestUpdateDescription": "GB orders have shipped to participants! Please allow 3-5 business days for tracking info to update."
+    },
+    {
+      "id": 246,
+      "displayName": "King of Keebs Deskmats",
+      "category": "deskmat",
+      "status": "complete",
+      "startDate": "2025-11-05",
+      "endDate": "2025-12-05",
+      "eta": "Q1 2026",
+      "latestUpdateId": 1539,
       "latestUpdateDate": "2026-04-03",
       "latestUpdateDescription": "GB orders have shipped to participants! Please allow 3-5 business days for tracking info to update."
     },
@@ -664,18 +676,6 @@
       "latestUpdateDescription": "is0GR2 has arrived at our facilities! Units are currently being sorted, counted, and packed by our fulfillment team in preparation for shipping."
     },
     {
-      "id": 233,
-      "displayName": "Euphoria Deskmat",
-      "category": "deskmat",
-      "status": "complete",
-      "startDate": "2025-09-29",
-      "endDate": "2025-10-29",
-      "eta": "Q4 2025",
-      "latestUpdateId": 1461,
-      "latestUpdateDate": "2026-01-30",
-      "latestUpdateDescription": "GB orders have shipped to participants! Please allow 3-5 business days for tracking info to update. **[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/euphoria-deskmats)**"
-    },
-    {
       "id": 234,
       "displayName": "Surface Deskmats",
       "category": "deskmat",
@@ -686,6 +686,18 @@
       "latestUpdateId": 1460,
       "latestUpdateDate": "2026-01-30",
       "latestUpdateDescription": "GB orders have shipped to participants! Please allow 3-5 business days for tracking info to update. **[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/surface-deskmats)**"
+    },
+    {
+      "id": 233,
+      "displayName": "Euphoria Deskmat",
+      "category": "deskmat",
+      "status": "complete",
+      "startDate": "2025-09-29",
+      "endDate": "2025-10-29",
+      "eta": "Q4 2025",
+      "latestUpdateId": 1461,
+      "latestUpdateDate": "2026-01-30",
+      "latestUpdateDescription": "GB orders have shipped to participants! Please allow 3-5 business days for tracking info to update. **[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/euphoria-deskmats)**"
     },
     {
       "id": 232,
@@ -736,18 +748,6 @@
       "latestUpdateDescription": "Unfortunately due to low sales, we have had to cancel this group buy. All orders made for items in this GB will be cancelled and fully refunded within 1-2 business days. We're so sorry for the bad news."
     },
     {
-      "id": 228,
-      "displayName": "Manga Faces Deskmats",
-      "category": "deskmat",
-      "status": "complete",
-      "startDate": "2025-08-22",
-      "endDate": "2025-09-22",
-      "eta": "Q4 2025",
-      "latestUpdateId": 1463,
-      "latestUpdateDate": "2026-01-30",
-      "latestUpdateDescription": "GB orders have shipped to participants! Please allow 3-5 business days for tracking info to update. **[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/manga-faces-deskmats)**"
-    },
-    {
       "id": 227,
       "displayName": "Cat-Shaped Clouds Deskmats",
       "category": "deskmat",
@@ -758,6 +758,18 @@
       "latestUpdateId": 1462,
       "latestUpdateDate": "2026-01-30",
       "latestUpdateDescription": "GB orders have shipped to participants! Please allow 3-5 business days for tracking info to update. **[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/cat-shaped-clouds-deskmats)**"
+    },
+    {
+      "id": 228,
+      "displayName": "Manga Faces Deskmats",
+      "category": "deskmat",
+      "status": "complete",
+      "startDate": "2025-08-22",
+      "endDate": "2025-09-22",
+      "eta": "Q4 2025",
+      "latestUpdateId": 1463,
+      "latestUpdateDate": "2026-01-30",
+      "latestUpdateDescription": "GB orders have shipped to participants! Please allow 3-5 business days for tracking info to update. **[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/manga-faces-deskmats)**"
     },
     {
       "id": 251,
@@ -1384,18 +1396,6 @@
       "latestUpdateDescription": "All Petrichor GB orders have shipped to participants! Please allow 3-5 business days for tracking info to update. We highly recommend following **[this build guide](https://c5e58bbf.ck-docs.pages.dev/petrichor-guide/)** as an aide in your building process."
     },
     {
-      "id": 170,
-      "displayName": "KAM ASTHA",
-      "category": "keyset",
-      "status": "complete",
-      "startDate": "2024-05-31",
-      "endDate": "2024-07-01",
-      "eta": "October 2024",
-      "latestUpdateId": 1023,
-      "latestUpdateDate": "2024-11-07",
-      "latestUpdateDescription": "All GB orders for KAM Astha have shipped to participants. **Waiting on extras info.**"
-    },
-    {
       "id": 173,
       "displayName": "Zoom65 V3",
       "category": "keyboard",
@@ -1406,6 +1406,18 @@
       "latestUpdateId": 1062,
       "latestUpdateDate": "2024-12-18",
       "latestUpdateDescription": "All GB orders have shipped to participants! Please wait 3-5 business days for tracking to update. **Waiting on extras.**"
+    },
+    {
+      "id": 170,
+      "displayName": "KAM ASTHA",
+      "category": "keyset",
+      "status": "complete",
+      "startDate": "2024-05-31",
+      "endDate": "2024-07-01",
+      "eta": "October 2024",
+      "latestUpdateId": 1023,
+      "latestUpdateDate": "2024-11-07",
+      "latestUpdateDescription": "All GB orders for KAM Astha have shipped to participants. **Waiting on extras info.**"
     },
     {
       "id": 172,
@@ -2056,18 +2068,6 @@
       "latestUpdateDescription": "**[Extras are in-stock and ready to ship!](https://cannonkeys.com/products/ws-stellar?_pos=1&_sid=385544f3d&_ss=r)**"
     },
     {
-      "id": 116,
-      "displayName": "Chimera Deskmats",
-      "category": "deskmat",
-      "status": "complete",
-      "startDate": "2023-04-14",
-      "endDate": "2023-04-30",
-      "eta": "Q3 2023",
-      "latestUpdateId": 633,
-      "latestUpdateDate": "2023-09-01",
-      "latestUpdateDescription": "All Chimera Deskmats have been shipped to GB participants! Please wait a few business days for tracking to update. **Waiting on extras info.**"
-    },
-    {
       "id": 115,
       "displayName": "Chimera65 R2",
       "category": "keyboard",
@@ -2078,6 +2078,18 @@
       "latestUpdateId": 841,
       "latestUpdateDate": "2024-03-15",
       "latestUpdateDescription": "The vast majority of the GB orders for Chimera65 R2 have shipped to participants! Please allow **3-5 business days** for tracking info to update. We've contacted those customers whose orders we cannot fulfill just yet."
+    },
+    {
+      "id": 116,
+      "displayName": "Chimera Deskmats",
+      "category": "deskmat",
+      "status": "complete",
+      "startDate": "2023-04-14",
+      "endDate": "2023-04-30",
+      "eta": "Q3 2023",
+      "latestUpdateId": 633,
+      "latestUpdateDate": "2023-09-01",
+      "latestUpdateDescription": "All Chimera Deskmats have been shipped to GB participants! Please wait a few business days for tracking to update. **Waiting on extras info.**"
     },
     {
       "id": 114,
@@ -2572,18 +2584,6 @@
       "latestUpdateDescription": "MW Voynich GB orders have been fulfilled and shipped out to GB participants! **[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/gb-mw-voynich?_pos=1&_psq=voynich&_ss=e&_v=1.0&variant=40773177016431)**"
     },
     {
-      "id": 47,
-      "displayName": "GMK Orange Boi",
-      "category": "keyset",
-      "status": "complete",
-      "startDate": "2022-03-02",
-      "endDate": "2022-04-01",
-      "eta": "September 2023",
-      "latestUpdateId": 629,
-      "latestUpdateDate": "2023-08-30",
-      "latestUpdateDescription": "**[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/gmk-orange-boi)**"
-    },
-    {
       "id": 53,
       "displayName": "Orange Boi Deskmats",
       "category": "deskmat",
@@ -2594,6 +2594,18 @@
       "latestUpdateId": 535,
       "latestUpdateDate": "2023-06-20",
       "latestUpdateDescription": "**[Orange Boi deskmat extras are available in-stock and ready to ship!](https://cannonkeys.com/products/orange-boi-deskmats?variant=40757376614511)**"
+    },
+    {
+      "id": 47,
+      "displayName": "GMK Orange Boi",
+      "category": "keyset",
+      "status": "complete",
+      "startDate": "2022-03-02",
+      "endDate": "2022-04-01",
+      "eta": "September 2023",
+      "latestUpdateId": 629,
+      "latestUpdateDate": "2023-08-30",
+      "latestUpdateDescription": "**[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/gmk-orange-boi)**"
     },
     {
       "id": 75,
@@ -2716,6 +2728,18 @@
       "latestUpdateDescription": "**[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/november-fog-deskmats?variant=40642702245999)**"
     },
     {
+      "id": 11,
+      "displayName": "Ikki68 Aurora R2 x Zen Pond",
+      "category": "keyboard",
+      "status": "complete",
+      "startDate": "2021-11-20",
+      "endDate": "2021-11-27",
+      "eta": "June 2022",
+      "latestUpdateId": 234,
+      "latestUpdateDate": "2022-08-19",
+      "latestUpdateDescription": "Extras are live - **[view the collection here!](https://cannonkeys.com/collections/ikki68-aurora-r2-extras)**"
+    },
+    {
       "id": 12,
       "displayName": "Ikki68 Aurora R2 x Winter Breath",
       "category": "keyboard",
@@ -2740,18 +2764,6 @@
       "latestUpdateDescription": "Extras are live - **[view the collection here!](https://cannonkeys.com/collections/ikki68-aurora-r2-extras)**"
     },
     {
-      "id": 11,
-      "displayName": "Ikki68 Aurora R2 x Zen Pond",
-      "category": "keyboard",
-      "status": "complete",
-      "startDate": "2021-11-20",
-      "endDate": "2021-11-27",
-      "eta": "June 2022",
-      "latestUpdateId": 234,
-      "latestUpdateDate": "2022-08-19",
-      "latestUpdateDescription": "Extras are live - **[view the collection here!](https://cannonkeys.com/collections/ikki68-aurora-r2-extras)**"
-    },
-    {
       "id": 45,
       "displayName": "GMK Villanelle",
       "category": "keyset",
@@ -2762,18 +2774,6 @@
       "latestUpdateId": 610,
       "latestUpdateDate": "2023-08-11",
       "latestUpdateDescription": "**[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/gmk-villanelle?_pos=1&_psq=gmk+villanelle&_ss=e&_v=1.0)**"
-    },
-    {
-      "id": 41,
-      "displayName": "GMK Rudy R2",
-      "category": "keyset",
-      "status": "complete",
-      "startDate": "2021-10-02",
-      "endDate": "2021-11-02",
-      "eta": "June 2023",
-      "latestUpdateId": 587,
-      "latestUpdateDate": "2023-07-24",
-      "latestUpdateDescription": "**[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/gb-gmk-rudy?_pos=1&_psq=gmk+rudy&_ss=e&_v=1.0)**"
     },
     {
       "id": 42,
@@ -2798,6 +2798,18 @@
       "latestUpdateId": 615,
       "latestUpdateDate": "2023-08-18",
       "latestUpdateDescription": "All orders for GMK November Fog have been fulfilled and are currently shipping to GB and pre-order participants! Please allow 3-5 business days for tracking information to update. **Waiting on extras info.**"
+    },
+    {
+      "id": 41,
+      "displayName": "GMK Rudy R2",
+      "category": "keyset",
+      "status": "complete",
+      "startDate": "2021-10-02",
+      "endDate": "2021-11-02",
+      "eta": "June 2023",
+      "latestUpdateId": 587,
+      "latestUpdateDate": "2023-07-24",
+      "latestUpdateDescription": "**[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/gb-gmk-rudy?_pos=1&_psq=gmk+rudy&_ss=e&_v=1.0)**"
     },
     {
       "id": 9,
@@ -3004,11 +3016,11 @@
       "latestUpdateDescription": "**[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/pre-order-gmk-peaches-n-cream-lite?_pos=1&_psq=gmk+peaches+n&_ss=e&_v=1.0&variant=39863911055471)**"
     },
     {
-      "id": 83,
-      "displayName": "PnC Lite Deskmat",
-      "category": "deskmat",
+      "id": 66,
+      "displayName": "Ikki68 Aurora x PNC",
+      "category": "keyboard",
       "status": "complete",
-      "startDate": "2021-04-16",
+      "startDate": "2021-05-09",
       "endDate": "2021-05-16",
       "eta": "",
       "latestUpdateId": null,
@@ -3016,11 +3028,11 @@
       "latestUpdateDescription": ""
     },
     {
-      "id": 66,
-      "displayName": "Ikki68 Aurora x PNC",
-      "category": "keyboard",
+      "id": 83,
+      "displayName": "PnC Lite Deskmat",
+      "category": "deskmat",
       "status": "complete",
-      "startDate": "2021-05-09",
+      "startDate": "2021-04-16",
       "endDate": "2021-05-16",
       "eta": "",
       "latestUpdateId": null,
@@ -3220,16 +3232,16 @@
       "latestUpdateDescription": "GMK Red Dragon GB orders have been fulfilled and shipped out to GB participants! **[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/preorder-gmk-red-dragon?_pos=1&_psq=red+dragon&_ss=e&_v=1.0&variant=39349050146927)**"
     },
     {
-      "id": 82,
-      "displayName": "Yuru Deskmat",
-      "category": "deskmat",
+      "id": 20,
+      "displayName": "KAT Mizu",
+      "category": "keyset",
       "status": "complete",
       "startDate": "2020-09-02",
       "endDate": "2020-10-02",
-      "eta": "",
-      "latestUpdateId": null,
-      "latestUpdateDate": "",
-      "latestUpdateDescription": ""
+      "eta": "April 2023",
+      "latestUpdateId": 525,
+      "latestUpdateDate": "2023-06-20",
+      "latestUpdateDescription": "**[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/kat-mizu)**"
     },
     {
       "id": 81,
@@ -3244,16 +3256,16 @@
       "latestUpdateDescription": ""
     },
     {
-      "id": 20,
-      "displayName": "KAT Mizu",
-      "category": "keyset",
+      "id": 82,
+      "displayName": "Yuru Deskmat",
+      "category": "deskmat",
       "status": "complete",
       "startDate": "2020-09-02",
       "endDate": "2020-10-02",
-      "eta": "April 2023",
-      "latestUpdateId": 525,
-      "latestUpdateDate": "2023-06-20",
-      "latestUpdateDescription": "**[Extras are available in-stock and ready to ship!](https://cannonkeys.com/products/kat-mizu)**"
+      "eta": "",
+      "latestUpdateId": null,
+      "latestUpdateDate": "",
+      "latestUpdateDescription": ""
     },
     {
       "id": 19,
@@ -3328,18 +3340,6 @@
       "latestUpdateDescription": ""
     },
     {
-      "id": 79,
-      "displayName": "Crusader Deskmat",
-      "category": "deskmat",
-      "status": "complete",
-      "startDate": "2020-01-02",
-      "endDate": "2020-02-02",
-      "eta": "",
-      "latestUpdateId": null,
-      "latestUpdateDate": "",
-      "latestUpdateDescription": ""
-    },
-    {
       "id": 23,
       "displayName": "GMK Shanshui",
       "category": "keyset",
@@ -3350,6 +3350,18 @@
       "latestUpdateId": 364,
       "latestUpdateDate": "2022-12-22",
       "latestUpdateDescription": "Extras are live - **[view the collection here](https://cannonkeys.com/products/gmk-shanshui-keycaps?_pos=1&_sid=91a566609&_ss=r)**"
+    },
+    {
+      "id": 79,
+      "displayName": "Crusader Deskmat",
+      "category": "deskmat",
+      "status": "complete",
+      "startDate": "2020-01-02",
+      "endDate": "2020-02-02",
+      "eta": "",
+      "latestUpdateId": null,
+      "latestUpdateDate": "",
+      "latestUpdateDescription": ""
     },
     {
       "id": 24,
@@ -3456,6 +3468,7 @@
     "63f14866501a64fca3163843": "2026-12-18T21:13:48.010Z",
     "64bc6748055de771850ec508": "2026-12-18T21:13:48.184Z",
     "b4dbe1a9b8fa288907a98a2b": "2026-12-18T21:13:48.580Z",
-    "471880d8fed7d2b63a0ec7a8": "2026-12-18T21:13:48.801Z"
+    "471880d8fed7d2b63a0ec7a8": "2026-12-18T21:13:48.801Z",
+    "01184ffcee294ade4d831c30": "2026-12-22T22:03:21.170Z"
   }
 }
