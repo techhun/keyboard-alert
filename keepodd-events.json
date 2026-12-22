@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T07:40:38.443Z",
+  "updatedAt": "2026-12-22T07:50:36.724Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4788,6 +4788,54 @@
       "eta": "2026-12-31",
       "status": "제작 중 / In progress",
       "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "6d567e0d3e254a754727f011c3495be2",
+      "source": "GEONWORKS",
+      "name": "Seal 80 DCS DOLCH SPECIAL EDITION",
+      "eventType": "status_changed",
+      "before": "제작 중 / In progress",
+      "after": "통관 중 / In Customs Clearance",
+      "occurredAt": "2026-12-22T07:50:36.724Z",
+      "categoryHint": "키보드",
+      "maker": "SENSY",
+      "saleStart": "2026-07-22",
+      "eta": "2027-03-31",
+      "status": "통관 중 / In Customs Clearance",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "6dd574c41888a3615db2ad7dba6b3556",
+      "source": "GEONWORKS",
+      "name": "Seal 80 DCS DOLCH SPECIAL EDITION",
+      "eventType": "note_changed",
+      "before": "제작자(Sensy)가 공장에서 검수 중 / The manufacturer (Sensy) is carrying out an inspection at the factory",
+      "occurredAt": "2026-12-22T07:50:36.724Z",
+      "categoryHint": "키보드",
+      "maker": "SENSY",
+      "saleStart": "2026-07-22",
+      "eta": "2027-03-31",
+      "status": "통관 중 / In Customs Clearance",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "bb8ec1761e345300e604e8d211b98817",
+      "source": "GEONWORKS",
+      "name": "GMK Finer Things R2",
+      "eventType": "note_changed",
+      "before": "금속 아티산 제조사에서 지온웍스 배대지로 출발 / Dispatched from the metal artisan manufacturer to the Geonworks distribution centre",
+      "after": "메탈 아티산 통관중 / Metal Artisan is currently being cleared through customs",
+      "occurredAt": "2026-12-22T07:50:36.724Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-07-07",
+      "eta": "2026-12-31",
+      "status": "제작 중 / In progress",
+      "note": "메탈 아티산 통관중 / Metal Artisan is currently being cleared through customs",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }

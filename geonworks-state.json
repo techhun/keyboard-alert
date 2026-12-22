@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-22T07:40:38.443Z",
-  "checkedAt": "2026-12-22T07:40:38.443Z",
+  "updatedAt": "2026-12-22T07:50:36.724Z",
+  "checkedAt": "2026-12-22T07:50:36.724Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -56,7 +56,7 @@
       "thumbnailUrl": "https://cafe24img.poxo.com/geonworks/web/product/big/202611/f36ab9f231709330cbb1a53f0cee38ad.png",
       "productUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-draco-%ED%82%A4%EC%BA%A1/772/category/47/display/1/",
       "soldOut": true,
-      "saleEndCheckedAt": "2026-12-22T07:40:43.009Z"
+      "saleEndCheckedAt": "2026-12-22T07:50:40.336Z"
     },
     {
       "product": "MERISI Longhi",
@@ -76,6 +76,16 @@
       "manufacturer": "Keynex Studio",
       "status": "판매 중 / GB on sale",
       "update": "2026. 12. 16",
+      "note": "—"
+    },
+    {
+      "product": "Seal 80 DCS DOLCH SPECIAL EDITION",
+      "gbStart": "2026. 7. 22",
+      "eta": "2027. 3. 31",
+      "type": "Keyboard",
+      "manufacturer": "SENSY",
+      "status": "통관 중 / In Customs Clearance",
+      "update": "2026. 12. 22",
       "note": "—"
     },
     {
@@ -145,7 +155,7 @@
       "type": "Keyboard",
       "manufacturer": "Omnitype",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 26",
+      "update": "2026.11.26",
       "note": "CASE 가공완료, 후처리 진행 중. PCB 양산 전 테스트 중 / CASE machining complete; post-processing in progress. Testing prior to PCB mass production."
     },
     {
@@ -155,7 +165,7 @@
       "type": "Keycap",
       "manufacturer": "Keyreative",
       "status": "제작 중 / In progress",
-      "update": "2026.12.18",
+      "update": "2026. 12. 18",
       "note": "지온웍스 배대지 도착 / Arrival at the Geonworks distribution centre"
     },
     {
@@ -225,7 +235,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026. 6. 24",
+      "update": "2026.06.24",
       "note": "—"
     },
     {
@@ -245,8 +255,8 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.12.14",
-      "note": "금속 아티산 제조사에서 지온웍스 배대지로 출발 / Dispatched from the metal artisan manufacturer to the Geonworks distribution centre"
+      "update": "2026. 12. 22",
+      "note": "메탈 아티산 통관중 / Metal Artisan is currently being cleared through customs"
     },
     {
       "product": "Tofu TKL R2",
@@ -257,16 +267,6 @@
       "status": "제작 중 / In progress",
       "update": "2026. 11. 6",
       "note": "—"
-    },
-    {
-      "product": "Seal 80 DCS DOLCH SPECIAL EDITION",
-      "gbStart": "2026. 7. 22",
-      "eta": "2027. 3. 31",
-      "type": "Keyboard",
-      "manufacturer": "SENSY",
-      "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
-      "note": "제작자(Sensy)가 공장에서 검수 중 / The manufacturer (Sensy) is carrying out an inspection at the factory"
     },
     {
       "product": "DCS Soju",
@@ -672,6 +672,8 @@
     "258d45b7c06d32d988c0d9a1": "2026-12-22T00:00:56.998Z",
     "f58ff24e3211f5b18a749109": "2026-12-22T00:00:57.281Z",
     "6140867947548f9ae8149850": "2026-12-22T07:40:38.158Z",
-    "39d5616903c3e55aaa6055c3": "2026-12-22T07:40:38.443Z"
+    "39d5616903c3e55aaa6055c3": "2026-12-22T07:40:38.443Z",
+    "ce7b09965e1589e52d348400": "2026-12-22T07:50:36.489Z",
+    "eb5d6ecdc57ec85451c9a8c4": "2026-12-22T07:50:36.723Z"
   }
 }
