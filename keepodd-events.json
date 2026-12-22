@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T11:37:10.984Z",
+  "updatedAt": "2026-12-22T07:40:38.443Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4756,6 +4756,40 @@
       "sourceUrl": "https://swagkeys.com/products/group-buy-swg-koyo",
       "sourceUrlType": "product",
       "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/BaseKit_b308c745-2187-4296-9b41-70c022831307.png?v=1796004638"
+    },
+    {
+      "id": "c5367d42e8bc688098d5d5abc68f9bc2",
+      "source": "GEONWORKS",
+      "name": "GMK TA NEO",
+      "eventType": "status_changed",
+      "before": "통관 중 / In Customs Clearance",
+      "after": "제작 중 / In progress",
+      "occurredAt": "2026-12-22T07:40:38.443Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-06-19",
+      "eta": "2026-12-31",
+      "status": "제작 중 / In progress",
+      "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "c6378e5a735d4402f0d14a813eb0e830",
+      "source": "GEONWORKS",
+      "name": "GMK CYL HYPERFUSE ORIGINS R3",
+      "eventType": "status_changed",
+      "before": "통관 중 / In Customs Clearance",
+      "after": "제작 중 / In progress",
+      "occurredAt": "2026-12-22T07:40:38.443Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-07-23",
+      "eta": "2026-12-31",
+      "status": "제작 중 / In progress",
+      "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
     }
   ]
 }
