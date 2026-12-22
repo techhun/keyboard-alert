@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-22T16:22:55.523Z",
+  "updatedAt": "2026-12-22T17:42:55.249Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -684,7 +684,7 @@
     {
       "category": "Keyset",
       "product": "GMK Motif Keycaps",
-      "notes": "Artisans received. Keysets further delayed again. New estimated shipping for keysets late October 2026/early November if last sample is approved by designer. Motif Cables still in production. Oct 12 - Colour matching finally completed - production to start. New estimated shipping December 2026 | Artisans received. Motif Cables still in production. Oct 12 - Colour matching finally completed - production to start. New estimated shipping December 2026",
+      "notes": "Artisans received. Keysets further delayed again. New estimated shipping for keysets late October 2026/early November if last sample is approved by designer. Motif Cables still in production. Oct 12 - Colour matching finally completed - production to start. Dec. 15 - UV Printing Issues. New estimated shipping late January 2027. | Artisans received. Motif Cables still in production. Oct 12 - Colour matching finally completed - production to start. UV Printing issues. New estimated shipping late January 2027",
       "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-keyset-updates-4855831"
     },
     {
@@ -3865,6 +3865,7 @@
   "sentChanges": {
     "3467b6fadadcf96ab8d52a53": "2026-12-15T18:31:16.262Z",
     "0e3f5ee08767ca39dd708fd3": "2026-12-15T18:31:16.423Z",
-    "e91fb1d2def94b9dc6fa1f68": "2026-12-15T18:52:37.679Z"
+    "e91fb1d2def94b9dc6fa1f68": "2026-12-15T18:52:37.679Z",
+    "0b36e2a0d228093edb89df7f": "2026-12-22T17:42:55.248Z"
   }
 }
