@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-22T02:03:25.311Z",
+  "updatedAt": "2026-12-22T06:22:53.206Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -64,10 +64,10 @@
       "status": "Shipping complete",
       "eta": "Dec 2026",
       "progress": 100,
-      "summary": "start fulfilling orders",
+      "summary": "extras will be available in Jan, 2027",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Graphite Project Progress",
-      "latestUpdateBody": "start fulfilling orders"
+      "latestUpdateBody": "extras will be available in Jan, 2027"
     },
     {
       "category": "KEYBOARDS",
@@ -636,6 +636,7 @@
     "b642bcd8366fbf6a8f61c7e3": "2026-12-18T05:52:47.849Z",
     "b06a01cb8f78b0b580539b42": "2026-12-18T06:42:37.780Z",
     "b92cb1a9407967730195c07d": "2026-12-18T06:42:38.102Z",
-    "9a957f6aaf68302f9f3a6b60": "2026-12-22T02:03:25.311Z"
+    "9a957f6aaf68302f9f3a6b60": "2026-12-22T02:03:25.311Z",
+    "912a221aa08b43b164c2a6c0": "2026-12-22T06:22:53.205Z"
   }
 }
