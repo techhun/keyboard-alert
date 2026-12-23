@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-23T14:22:58.797Z",
+  "updatedAt": "2026-12-23T14:32:52.480Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -34,8 +34,8 @@
     {
       "category": "Keyboard",
       "product": "Hope Keyboard",
-      "status": "In production.",
-      "eta": "Q4 2026",
+      "status": "In transit to NovelKeys.",
+      "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/hope-keyboard"
     },
     {
@@ -372,6 +372,7 @@
     "c10e48b658e5d5816ba9c2aa": "2026-12-23T12:23:44.295Z",
     "606cd75e8627459f5e83cacd": "2026-12-23T13:52:46.196Z",
     "430dcf73340b1b4c54751cc1": "2026-12-23T14:03:24.326Z",
-    "7f75e13ac3c21a4a64672f41": "2026-12-23T14:22:58.797Z"
+    "7f75e13ac3c21a4a64672f41": "2026-12-23T14:22:58.797Z",
+    "4babcc28420906cba370374a": "2026-12-23T14:32:52.480Z"
   }
 }
