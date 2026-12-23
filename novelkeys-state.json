@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-23T19:53:06.671Z",
+  "updatedAt": "2026-12-23T22:52:42.613Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -90,15 +90,15 @@
     {
       "category": "Keyboard",
       "product": "Lily R2 Extra Components",
-      "status": "Shipping to customers.",
-      "eta": "Q3 2026",
+      "status": "Fulfilled!",
+      "eta": "",
       "url": "https://novelkeys.com/products/lily-r2-extra-components"
     },
     {
       "category": "Keyboard",
       "product": "Lily R2 EC Keyboard Kit",
-      "status": "Shipping to customers.",
-      "eta": "Q3 2026",
+      "status": "Fulfilled!",
+      "eta": "",
       "url": "https://novelkeys.com/products/lily-r2"
     },
     {
@@ -146,8 +146,8 @@
     {
       "category": "Keycap",
       "product": "GMK CYL Beige Boogaloo",
-      "status": "Order placed.",
-      "eta": "TBD",
+      "status": "In queue for production.",
+      "eta": "Q2 2027",
       "url": "https://novelkeys.com/products/gmk-cyl-beige-boogaloo"
     },
     {
@@ -223,8 +223,8 @@
     {
       "category": "Keycap",
       "product": "GMK CYL Mini Orange Accent Pack",
-      "status": "Order placed.",
-      "eta": "Q4 2026",
+      "status": "In queue for production.",
+      "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/gmk-cyl-mini-orange-accent-pack"
     },
     {
@@ -293,8 +293,8 @@
     {
       "category": "Deskpad",
       "product": "NovelKeys Glasspad",
-      "status": "Order placed.",
-      "eta": "Q4 2026",
+      "status": "In production.",
+      "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/novelkeys-glasspad"
     },
     {
@@ -315,7 +315,7 @@
       "category": "Misc.",
       "product": "NK-M1",
       "status": "In production.",
-      "eta": "Q4 2026",
+      "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/nk-m1-mouse"
     },
     {
@@ -360,6 +360,12 @@
     "4babcc28420906cba370374a": "2026-12-23T14:32:52.480Z",
     "30eb1e4cc0921e6d4098e696": "2026-12-23T19:42:45.818Z",
     "9b42debd7ac6e1cdc5ff4a42": "2026-12-23T19:42:46.053Z",
-    "aec9afd0ea8d3b4705b12701": "2026-12-23T19:53:06.671Z"
+    "aec9afd0ea8d3b4705b12701": "2026-12-23T19:53:06.671Z",
+    "fba17f1cb68eed50ef0262f0": "2026-12-23T22:52:41.752Z",
+    "bbe326b6fe73bbfee2430cd9": "2026-12-23T22:52:42.029Z",
+    "8aae864653512b28dc834d12": "2026-12-23T22:52:42.159Z",
+    "12fbacc6a0468be2fe05fe65": "2026-12-23T22:52:42.357Z",
+    "bfe64c76fb90c986f43424a3": "2026-12-23T22:52:42.479Z",
+    "444fc74172f7577db2851d83": "2026-12-23T22:52:42.613Z"
   }
 }
