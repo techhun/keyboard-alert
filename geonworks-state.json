@@ -2,7 +2,7 @@
   "version": 1,
   "initialized": true,
   "updatedAt": "2026-12-23T01:00:57.217Z",
-  "checkedAt": "2026-12-23T07:40:41.566Z",
+  "checkedAt": "2026-12-23T07:50:38.609Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -56,7 +56,7 @@
       "thumbnailUrl": "https://cafe24img.poxo.com/geonworks/web/product/big/202611/f36ab9f231709330cbb1a53f0cee38ad.png",
       "productUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-draco-%ED%82%A4%EC%BA%A1/772/category/47/display/1/",
       "soldOut": true,
-      "saleEndCheckedAt": "2026-12-23T07:40:41.008Z"
+      "saleEndCheckedAt": "2026-12-23T07:50:38.057Z"
     },
     {
       "product": "MERISI Longhi",
@@ -631,8 +631,6 @@
     }
   ],
   "sentChanges": {
-    "9046ee716e14b32002dc85ae": "2026-12-16T07:50:29.728Z",
-    "89a7402f78ce1ea20e3d9fcd": "2026-12-16T07:50:30.273Z",
     "7f6add4c8a989ebe1372e92c": "2026-12-17T01:20:32.161Z",
     "6bdd6c48ba0b4407115e01b2": "2026-12-17T07:20:31.394Z",
     "081aceb9ccfb1807fe72020a": "2026-12-17T07:20:31.605Z",
