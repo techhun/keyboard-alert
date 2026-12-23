@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-22T07:50:36.724Z",
-  "checkedAt": "2026-12-23T00:50:43.852Z",
+  "updatedAt": "2026-12-23T01:00:57.217Z",
+  "checkedAt": "2026-12-23T01:00:57.217Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -21,8 +21,8 @@
       "type": "Keyboard",
       "manufacturer": "MACHINA",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 14",
-      "note": "일부 발송. 8K PCB 생산 대기 중. / Partial dispatch. Awaiting production of 8K PCBs."
+      "update": "2026. 12. 23",
+      "note": "8K PCB 생산 중 / 8K PCBs currently in production"
     },
     {
       "product": "Atelier Magnus Slate Zero",
@@ -41,7 +41,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 18",
+      "update": "2026. 12. 23",
       "note": "—"
     },
     {
@@ -56,7 +56,7 @@
       "thumbnailUrl": "https://cafe24img.poxo.com/geonworks/web/product/big/202611/f36ab9f231709330cbb1a53f0cee38ad.png",
       "productUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-draco-%ED%82%A4%EC%BA%A1/772/category/47/display/1/",
       "soldOut": true,
-      "saleEndCheckedAt": "2026-12-23T00:50:43.350Z"
+      "saleEndCheckedAt": "2026-12-23T01:01:00.650Z"
     },
     {
       "product": "MERISI Longhi",
@@ -631,12 +631,6 @@
     }
   ],
   "sentChanges": {
-    "daad504f7ed37b2e9cc1cc26": "2026-12-16T01:00:48.727Z",
-    "888d4482480c65cf5c5ba397": "2026-12-16T01:00:48.867Z",
-    "417c2847030f93a9b7d7379a": "2026-12-16T01:00:49.130Z",
-    "dfe216608f63cddc8bcf6eb5": "2026-12-16T01:00:49.368Z",
-    "20664c88cc1ec9057e84d581": "2026-12-16T01:00:49.520Z",
-    "123215764ebef8fc88101b31": "2026-12-16T01:00:49.706Z",
     "ed6e862755b20e75c1dac032": "2026-12-16T01:10:29.115Z",
     "e217218498feee4095d4e12f": "2026-12-16T01:50:34.834Z",
     "bd964336817a15841e36ecde": "2026-12-16T04:40:36.264Z",
@@ -667,6 +661,8 @@
     "6140867947548f9ae8149850": "2026-12-22T07:40:38.158Z",
     "39d5616903c3e55aaa6055c3": "2026-12-22T07:40:38.443Z",
     "ce7b09965e1589e52d348400": "2026-12-22T07:50:36.489Z",
-    "eb5d6ecdc57ec85451c9a8c4": "2026-12-22T07:50:36.723Z"
+    "eb5d6ecdc57ec85451c9a8c4": "2026-12-22T07:50:36.723Z",
+    "a7e33be683f0ab384b1ef548": "2026-12-23T01:00:56.987Z",
+    "27a466cf9748b9416a0ae6b4": "2026-12-23T01:00:57.216Z"
   }
 }
