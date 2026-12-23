@@ -1,11 +1,14 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-23T13:03:38.503Z",
+  "updatedAt": "2026-12-23T19:05:06.969Z",
   "sources": {
     "guheyo": {
       "status": "ok",
-      "changedAt": "2026-11-03T00:43:39.166Z"
+      "changedAt": "2026-11-03T00:43:39.166Z",
+      "consecutiveFailures": 1,
+      "lastFailureRunId": "51414128481",
+      "lastFailureAt": "2026-12-23T19:05:06.968Z"
     },
     "dcinside": {
       "status": "ok",
