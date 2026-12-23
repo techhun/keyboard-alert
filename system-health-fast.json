@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-23T10:59:52.121Z",
+  "updatedAt": "2026-12-23T11:01:12.001Z",
   "sources": {
     "guheyo": {
       "status": "ok",
@@ -9,10 +9,7 @@
     },
     "dcinside": {
       "status": "ok",
-      "changedAt": "2026-12-23T01:54:44.718Z",
-      "consecutiveFailures": 1,
-      "lastFailureRunId": "51315371304",
-      "lastFailureAt": "2026-12-23T10:59:52.120Z"
+      "changedAt": "2026-12-23T01:54:44.718Z"
     }
   }
 }
