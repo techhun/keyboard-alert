@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-23T15:13:06.114Z",
+  "updatedAt": "2026-12-23T19:42:46.053Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -244,8 +244,8 @@
     {
       "category": "Keycap",
       "product": "CYL Finer Things R2 Artisans",
-      "status": "Shipping to customers.",
-      "eta": "Q1 2027",
+      "status": "Fulfilled!",
+      "eta": "",
       "url": "https://novelkeys.com/products/finer-things-r2-artisans"
     },
     {
@@ -307,8 +307,8 @@
     {
       "category": "Deskpad",
       "product": "Finer Things R2 Deskpad",
-      "status": "Shipping to customers.",
-      "eta": "Q4 2026",
+      "status": "Fulfilled!",
+      "eta": "",
       "url": "https://novelkeys.com/products/finer-things-r2-deskpad"
     },
     {
@@ -364,6 +364,8 @@
     "606cd75e8627459f5e83cacd": "2026-12-23T13:52:46.196Z",
     "430dcf73340b1b4c54751cc1": "2026-12-23T14:03:24.326Z",
     "7f75e13ac3c21a4a64672f41": "2026-12-23T14:22:58.797Z",
-    "4babcc28420906cba370374a": "2026-12-23T14:32:52.480Z"
+    "4babcc28420906cba370374a": "2026-12-23T14:32:52.480Z",
+    "30eb1e4cc0921e6d4098e696": "2026-12-23T19:42:45.818Z",
+    "9b42debd7ac6e1cdc5ff4a42": "2026-12-23T19:42:46.053Z"
   }
 }
