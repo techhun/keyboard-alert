@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T07:50:36.724Z",
+  "updatedAt": "2026-12-23T00:37:14.536Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4837,6 +4837,23 @@
       "status": "제작 중 / In progress",
       "note": "메탈 아티산 통관중 / Metal Artisan is currently being cleared through customs",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "3286f9c7e24e7d7f7171d416604e2a4a",
+      "source": "SWAGKEYS",
+      "name": "GMK Liminal",
+      "eventType": "status_changed",
+      "before": "공제 중",
+      "after": "생산 중",
+      "occurredAt": "2026-12-23T00:37:14.536Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-11-16",
+      "saleEnd": "2026-12-22",
+      "status": "생산 중",
+      "note": "예약판매 2026-11-16 ~ 2026-12-22",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
     }
   ]
