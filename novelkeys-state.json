@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-23T12:23:44.296Z",
+  "updatedAt": "2026-12-23T13:52:46.196Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -28,7 +28,7 @@
       "category": "Keyboard",
       "product": "Artifact Stratum 80",
       "status": "In transit to NovelKeys.",
-      "eta": "Q1 2027",
+      "eta": "TBD",
       "url": "https://novelkeys.com/products/artifact-stratum-80-keyboard"
     },
     {
@@ -369,6 +369,7 @@
     "abd78d22691c7b04bd4c3e0f": "2026-12-21T13:23:14.587Z",
     "4eb690c4aee68a94f1f16329": "2026-12-21T14:03:55.004Z",
     "f47aa7311aa2ecaf3d9843ad": "2026-12-21T15:23:53.699Z",
-    "c10e48b658e5d5816ba9c2aa": "2026-12-23T12:23:44.295Z"
+    "c10e48b658e5d5816ba9c2aa": "2026-12-23T12:23:44.295Z",
+    "606cd75e8627459f5e83cacd": "2026-12-23T13:52:46.196Z"
   }
 }
