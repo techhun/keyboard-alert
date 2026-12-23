@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-23T19:42:46.053Z",
+  "updatedAt": "2026-12-23T19:53:06.671Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -37,13 +37,6 @@
       "status": "In transit to NovelKeys.",
       "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/hope-keyboard"
-    },
-    {
-      "category": "Keyboard",
-      "product": "NESON NoryTek70",
-      "status": "Fulfilled!",
-      "eta": "",
-      "url": "https://novelkeys.com/products/neson-norytek-70"
     },
     {
       "category": "Keyboard",
@@ -366,6 +359,7 @@
     "7f75e13ac3c21a4a64672f41": "2026-12-23T14:22:58.797Z",
     "4babcc28420906cba370374a": "2026-12-23T14:32:52.480Z",
     "30eb1e4cc0921e6d4098e696": "2026-12-23T19:42:45.818Z",
-    "9b42debd7ac6e1cdc5ff4a42": "2026-12-23T19:42:46.053Z"
+    "9b42debd7ac6e1cdc5ff4a42": "2026-12-23T19:42:46.053Z",
+    "aec9afd0ea8d3b4705b12701": "2026-12-23T19:53:06.671Z"
   }
 }
