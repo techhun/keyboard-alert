@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-23T00:44:24.068Z",
-  "checkedAt": "2026-12-23T00:44:24.068Z",
+  "updatedAt": "2026-12-23T07:37:29.949Z",
+  "checkedAt": "2026-12-23T07:37:29.949Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-23T00:44:23.871Z",
+    "updatedAt": "2026-12-23T07:37:26.690Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1033,7 +1033,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1240,7 +1240,7 @@
             "brands": [
               "HMX"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "26년 12월 말",
             "key": "스위치|센티폴리아 로즈"
           },
@@ -1309,7 +1309,7 @@
             "brands": [
               "HMX"
             ],
-            "status": "생산 중",
+            "status": "배송 중",
             "eta": "생산 지연중. 현지 발송 시 업데이트 예정",
             "key": "스위치|레인"
           },
@@ -1402,7 +1402,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1415,13 +1415,8 @@
       "키캡|gmk liminal|2026-12-22|1": "2026-12-21",
       "키캡|gmk liminal|2026-12-22|0": "2026-12-22"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-23T00:44:23.827Z",
-      "instock": "2026-12-23T00:44:23.871Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-23T00:43:44.454Z",
-    "status": "2026-12-23T00:44:23.745Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-23T07:37:26.793Z",
+  "fallbackSince": {}
 }
