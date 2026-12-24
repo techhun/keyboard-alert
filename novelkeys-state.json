@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-23T22:52:42.613Z",
+  "updatedAt": "2026-12-24T13:03:52.708Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -188,7 +188,7 @@
     {
       "category": "Keycap",
       "product": "MTNU Oblivion",
-      "status": "Order placed.",
+      "status": "In production.",
       "eta": "Q2 2027",
       "url": "https://novelkeys.com/products/mtnu-oblivion"
     },
@@ -202,7 +202,7 @@
     {
       "category": "Keycap",
       "product": "GMK CYL Mothman",
-      "status": "Order placed.",
+      "status": "In queue for production.",
       "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/gmk-cyl-mothman"
     },
@@ -216,7 +216,7 @@
     {
       "category": "Keycap",
       "product": "GMK MTNU JUST",
-      "status": "Order placed.",
+      "status": "In production.",
       "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/gmk-mtnu-just-keycaps"
     },
@@ -259,7 +259,7 @@
       "category": "Keycap",
       "product": "DCS Mudbeam",
       "status": "In production.",
-      "eta": "Q4 2026",
+      "eta": "Q1 2027",
       "url": "https://novelkeys.com/products/dcs-mudbeam-keycaps"
     },
     {
@@ -366,6 +366,10 @@
     "8aae864653512b28dc834d12": "2026-12-23T22:52:42.159Z",
     "12fbacc6a0468be2fe05fe65": "2026-12-23T22:52:42.357Z",
     "bfe64c76fb90c986f43424a3": "2026-12-23T22:52:42.479Z",
-    "444fc74172f7577db2851d83": "2026-12-23T22:52:42.613Z"
+    "444fc74172f7577db2851d83": "2026-12-23T22:52:42.613Z",
+    "802825454fefafeb7f9ec5e7": "2026-12-24T13:03:51.692Z",
+    "4706a390a12920338c9e1f2a": "2026-12-24T13:03:51.865Z",
+    "71566422ba04a3ff1d8f27b4": "2026-12-24T13:03:52.044Z",
+    "a243e273a602f3d392a4331a": "2026-12-24T13:03:52.708Z"
   }
 }
