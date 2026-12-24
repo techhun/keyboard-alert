@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-23T01:00:57.217Z",
-  "checkedAt": "2026-12-24T01:20:43.298Z",
+  "updatedAt": "2026-12-24T07:20:41.759Z",
+  "checkedAt": "2026-12-24T07:20:41.759Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -35,6 +35,16 @@
       "note": "QC 부적합으로 재생산 진행 중. / Reproduction is currently underway due to a QC non-conformity."
     },
     {
+      "product": "GMK Finer Things R2",
+      "gbStart": "2026. 7. 7",
+      "eta": "2026. 12. 31",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "검수 중 / Inspecting",
+      "update": "2026. 12. 24",
+      "note": "메탈 아티산 12/28 발송 예정 / Metal Artisan – Scheduled for dispatch on 28 December"
+    },
+    {
       "product": "GMK CYL Noire R2",
       "gbStart": "2026. 7. 20",
       "eta": "2026. 12. 31",
@@ -42,6 +52,36 @@
       "manufacturer": "GMK",
       "status": "검수 중 / Inspecting",
       "update": "2026. 12. 23",
+      "note": "—"
+    },
+    {
+      "product": "GMK ARCADE",
+      "gbStart": "2026. 8. 6",
+      "eta": "2027. 3. 31",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "검수 중 / Inspecting",
+      "update": "2026. 12. 24",
+      "note": "—"
+    },
+    {
+      "product": "GMK CYL Orange Alert",
+      "gbStart": "2026. 8. 24",
+      "eta": "2027. 3. 31",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "검수 중 / Inspecting",
+      "update": "2026. 12. 24",
+      "note": "—"
+    },
+    {
+      "product": "GMK Evil Dolch - The Split",
+      "gbStart": "2026. 10. 8",
+      "eta": "2027. 3. 31",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "검수 중 / Inspecting",
+      "update": "2026. 12. 24",
       "note": "—"
     },
     {
@@ -56,7 +96,7 @@
       "thumbnailUrl": "https://geonworks.kr/web/product/big/202611/f36ab9f231709330cbb1a53f0cee38ad.png",
       "productUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-draco-%ED%82%A4%EC%BA%A1/772/category/47/display/1/",
       "soldOut": true,
-      "saleEndCheckedAt": "2026-12-24T01:20:42.837Z"
+      "saleEndCheckedAt": "2026-12-24T07:20:44.664Z"
     },
     {
       "product": "MERISI Longhi",
@@ -115,7 +155,7 @@
       "type": "Keyboard",
       "manufacturer": "MACHINA",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
+      "update": "2026.12.01",
       "note": "PVD 코팅 제외 유닛 : 9월 21일 발송 PVD 코팅 제품 (Stainless Steel Black) : 전량 재생산 진행 (현지 생산 기준 약 30~45일 지연) /Units without PVD coating: Shipping on September 21. PVD-coated products (Stainless Steel Black): All units are being remanufactured (approximately 30–45 days delay based on local production schedules)."
     },
     {
@@ -155,7 +195,7 @@
       "type": "Keyboard",
       "manufacturer": "Omnitype",
       "status": "제작 중 / In progress",
-      "update": "2026.11.26",
+      "update": "2026. 11. 26",
       "note": "CASE 가공완료, 후처리 진행 중. PCB 양산 전 테스트 중 / CASE machining complete; post-processing in progress. Testing prior to PCB mass production."
     },
     {
@@ -195,7 +235,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 9",
+      "update": "2026.11.09",
       "note": "—"
     },
     {
@@ -205,7 +245,7 @@
       "type": "Keyboard",
       "manufacturer": "Nuxroskb",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 16",
+      "update": "2026.12.16",
       "note": "12월 4주 경 공장에서 지온웍스 배대지로 제품 발송 예정 / Products are scheduled to be dispatched from the factory to the Geonworks distribution centre around the fourth week of December."
     },
     {
@@ -235,7 +275,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026.06.24",
+      "update": "2026. 6. 24",
       "note": "—"
     },
     {
@@ -245,18 +285,8 @@
       "type": "Keyboard",
       "manufacturer": "",
       "status": "제작 중 / In progress",
-      "update": "2026.12.16",
-      "note": "도장 재작업으로 지연 예상. 27년 1분기 내 발송 예정 / Delays are expected due to re-stamping. Dispatch is scheduled for the first quarter of 27."
-    },
-    {
-      "product": "GMK Finer Things R2",
-      "gbStart": "2026. 7. 7",
-      "eta": "2026. 12. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "제작 중 / In progress",
-      "update": "2026. 12. 22",
-      "note": "메탈 아티산 통관중 / Metal Artisan is currently being cleared through customs"
+      "update": "2026. 12. 24",
+      "note": "—"
     },
     {
       "product": "Tofu TKL R2",
@@ -309,16 +339,6 @@
       "note": "—"
     },
     {
-      "product": "GMK ARCADE",
-      "gbStart": "2026. 8. 6",
-      "eta": "2027. 3. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
-      "note": "—"
-    },
-    {
       "product": "GMK MTNU JUST",
       "gbStart": "2026. 8. 7",
       "eta": "2026. 12. 31",
@@ -356,16 +376,6 @@
       "manufacturer": "SENSY",
       "status": "제작 중 / In progress",
       "update": "2026. 9. 21",
-      "note": "—"
-    },
-    {
-      "product": "GMK CYL Orange Alert",
-      "gbStart": "2026. 8. 24",
-      "eta": "2027. 3. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "제작 중 / In progress",
-      "update": "2026. 9. 14",
       "note": "—"
     },
     {
@@ -445,7 +455,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 4",
+      "update": "2026.11.04",
       "note": "—"
     },
     {
@@ -455,7 +465,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.03",
+      "update": "2026. 11. 3",
       "note": "—"
     },
     {
@@ -466,16 +476,6 @@
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
       "update": "2026. 12. 22",
-      "note": "—"
-    },
-    {
-      "product": "GMK Evil Dolch - The Split",
-      "gbStart": "2026. 10. 8",
-      "eta": "2027. 3. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "제작 중 / In progress",
-      "update": "2026. 11. 3",
       "note": "—"
     },
     {
@@ -631,8 +631,6 @@
     }
   ],
   "sentChanges": {
-    "6bdd6c48ba0b4407115e01b2": "2026-12-17T07:20:31.394Z",
-    "081aceb9ccfb1807fe72020a": "2026-12-17T07:20:31.605Z",
     "1b3bc828706410d0a6679de3": "2026-12-17T23:50:29.178Z",
     "928e393b125c2292c7102d5e": "2026-12-17T23:50:29.348Z",
     "055a5a5f26f203096b926d41": "2026-12-18T00:01:18.512Z",
@@ -656,6 +654,11 @@
     "ce7b09965e1589e52d348400": "2026-12-22T07:50:36.489Z",
     "eb5d6ecdc57ec85451c9a8c4": "2026-12-22T07:50:36.723Z",
     "a7e33be683f0ab384b1ef548": "2026-12-23T01:00:56.987Z",
-    "27a466cf9748b9416a0ae6b4": "2026-12-23T01:00:57.216Z"
+    "27a466cf9748b9416a0ae6b4": "2026-12-23T01:00:57.216Z",
+    "32b49cb98d8a4f3d0678d711": "2026-12-24T07:20:40.922Z",
+    "4c8b0293858f0480cfb703a4": "2026-12-24T07:20:41.147Z",
+    "340488d7a1028046c8362fa3": "2026-12-24T07:20:41.358Z",
+    "8a5c05f088067c40a0a74191": "2026-12-24T07:20:41.537Z",
+    "f49a0815c6c04c8b193cacd4": "2026-12-24T07:20:41.758Z"
   }
 }
