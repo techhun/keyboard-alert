@@ -2,7 +2,7 @@
   "version": 1,
   "initialized": true,
   "updatedAt": "2026-12-23T01:00:57.217Z",
-  "checkedAt": "2026-12-23T15:01:00.599Z",
+  "checkedAt": "2026-12-24T01:20:43.298Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -53,10 +53,10 @@
       "status": "판매 중 / GB on sale",
       "update": "2026. 12. 22",
       "note": "—",
-      "thumbnailUrl": "https://cafe24img.poxo.com/geonworks/web/product/big/202611/f36ab9f231709330cbb1a53f0cee38ad.png",
+      "thumbnailUrl": "https://geonworks.kr/web/product/big/202611/f36ab9f231709330cbb1a53f0cee38ad.png",
       "productUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-draco-%ED%82%A4%EC%BA%A1/772/category/47/display/1/",
       "soldOut": true,
-      "saleEndCheckedAt": "2026-12-23T15:01:00.104Z"
+      "saleEndCheckedAt": "2026-12-24T01:20:42.837Z"
     },
     {
       "product": "MERISI Longhi",
@@ -607,7 +607,7 @@
       "status": "제작 중 / In progress",
       "update": "2026. 12. 21",
       "note": "—",
-      "thumbnailUrl": "https://cafe24img.poxo.com/geonworks/web/product/big/202612/e72210ce825a6da60e136789889b437a.png"
+      "thumbnailUrl": "https://geonworks.kr/web/product/big/202612/e72210ce825a6da60e136789889b437a.png"
     },
     {
       "product": "SENSY Seal80 DCS Night Edition",
@@ -631,7 +631,6 @@
     }
   ],
   "sentChanges": {
-    "7f6add4c8a989ebe1372e92c": "2026-12-17T01:20:32.161Z",
     "6bdd6c48ba0b4407115e01b2": "2026-12-17T07:20:31.394Z",
     "081aceb9ccfb1807fe72020a": "2026-12-17T07:20:31.605Z",
     "1b3bc828706410d0a6679de3": "2026-12-17T23:50:29.178Z",
