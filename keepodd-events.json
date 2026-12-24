@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T07:20:41.759Z",
+  "updatedAt": "2026-12-24T09:37:16.227Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4967,6 +4967,23 @@
       "eta": "2027-03-31",
       "status": "검수 중 / Inspecting",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "39376aaa1689d5702b048c24c06679dd",
+      "source": "SWAGKEYS",
+      "name": "SWG Moomin",
+      "eventType": "status_changed",
+      "before": "공제 중",
+      "after": "생산 중",
+      "occurredAt": "2026-12-24T09:37:16.227Z",
+      "categoryHint": "키캡",
+      "maker": "Swagkeys",
+      "saleStart": "2026-11-24",
+      "saleEnd": "2026-12-23",
+      "status": "생산 중",
+      "note": "예약판매 2026-11-24 ~ 2026-12-23",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
     }
   ]
