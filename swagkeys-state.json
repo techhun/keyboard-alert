@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-24T02:43:15.528Z",
-  "checkedAt": "2026-12-24T02:43:15.528Z",
+  "updatedAt": "2026-12-24T04:37:07.075Z",
+  "checkedAt": "2026-12-24T04:37:07.075Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-24T02:43:15.302Z",
+    "updatedAt": "2026-12-24T04:37:06.088Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1033,19 +1033,19 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
           {
-            "product": "트랜지션87 HE",
+            "product": "QK100MK2 - Aquamarine Blue",
             "category": "키보드",
             "brands": [
-              "Swagkeys"
+              "Qwertykeys"
             ],
-            "status": "배송 중",
-            "eta": "26년 12월 말",
-            "key": "키보드|트랜지션87 he"
+            "status": "판매중",
+            "eta": "26년 12월 중순",
+            "key": "키보드|qk100mk2 - aquamarine blue"
           },
           {
             "product": "EVO80",
@@ -1058,14 +1058,44 @@
             "key": "키보드|evo80#3faf75d5"
           },
           {
-            "product": "트랜지션 87",
+            "product": "트랜지션87",
             "category": "키보드",
             "brands": [
               "Swagkeys"
             ],
             "status": "배송 중",
             "eta": "26년 12월 말",
-            "key": "키보드|트랜지션 87"
+            "key": "키보드|트랜지션87"
+          },
+          {
+            "product": "트랜지션87 투명/이온축",
+            "category": "키보드",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "생산 중",
+            "eta": "27년 1월",
+            "key": "키보드|트랜지션87 투명/이온축"
+          },
+          {
+            "product": "트랜지션87 HE",
+            "category": "키보드",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "키보드|트랜지션87 he"
+          },
+          {
+            "product": "트랜지션106",
+            "category": "키보드",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "키보드|트랜지션106#440f75d5"
           },
           {
             "product": "트랜지션106",
@@ -1076,16 +1106,6 @@
             "status": "생산 중",
             "eta": "27년 1월",
             "key": "키보드|트랜지션106#425f75d5"
-          },
-          {
-            "product": "QK100MK2 - Aquamarine Blue",
-            "category": "키보드",
-            "brands": [
-              "Qwertykeys"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월 중순",
-            "key": "키보드|qk100mk2 - aquamarine blue"
           },
           {
             "product": "Gradient",
@@ -1233,16 +1253,6 @@
             "status": "샘플링",
             "eta": "27년",
             "key": "키보드|트랜지션87 불투명 컬러"
-          },
-          {
-            "product": "트랜지션106",
-            "category": "키보드",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월 말",
-            "key": "키보드|트랜지션106#440f75d5"
           },
           {
             "product": "센티폴리아 로즈",
@@ -1412,7 +1422,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1425,13 +1435,8 @@
       "키캡|gmk liminal|2026-12-22|1": "2026-12-21",
       "키캡|gmk liminal|2026-12-22|0": "2026-12-22"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-24T02:43:15.248Z",
-      "instock": "2026-12-24T02:43:15.302Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-24T02:42:35.228Z",
-    "status": "2026-12-24T02:43:15.095Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-24T04:37:06.223Z",
+  "fallbackSince": {}
 }
