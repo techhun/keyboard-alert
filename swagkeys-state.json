@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-24T02:37:36.345Z",
-  "checkedAt": "2026-12-24T02:37:36.345Z",
+  "updatedAt": "2026-12-24T02:43:15.528Z",
+  "checkedAt": "2026-12-24T02:43:15.528Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-24T02:37:34.954Z",
+    "updatedAt": "2026-12-24T02:43:15.302Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1033,7 +1033,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": true
+        "fresh": false
       },
       "instock": {
         "items": [
@@ -1412,7 +1412,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": true
+        "fresh": false
       }
     },
     "closingsNotified": {
@@ -1425,8 +1425,13 @@
       "키캡|gmk liminal|2026-12-22|1": "2026-12-21",
       "키캡|gmk liminal|2026-12-22|0": "2026-12-22"
     },
-    "fallbackSince": {}
+    "fallbackSince": {
+      "reservations": "2026-12-24T02:43:15.248Z",
+      "instock": "2026-12-24T02:43:15.302Z"
+    }
   },
-  "keepoddScheduleSeededAt": "2026-12-24T02:37:35.111Z",
-  "fallbackSince": {}
+  "fallbackSince": {
+    "roadmap": "2026-12-24T02:42:35.228Z",
+    "status": "2026-12-24T02:43:15.095Z"
+  }
 }
