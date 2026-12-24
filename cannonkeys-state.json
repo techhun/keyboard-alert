@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-22T22:03:21.171Z",
+  "updatedAt": "2026-12-24T03:03:38.826Z",
   "rows": [
     {
       "id": 418,
@@ -382,10 +382,10 @@
       "status": "manufacturing",
       "startDate": "2026-02-05",
       "endDate": "2026-03-08",
-      "eta": "Q4 2026",
-      "latestUpdateId": 1989,
-      "latestUpdateDate": "2026-11-17",
-      "latestUpdateDescription": "Previously we had mentioned that PCBs were still in production. This delay was due to the discontinuation of a component used in the daughterboard, resulting in the need to redesign the Fly DB used in the Bullet Train. Since the last update, the redesigned daughterboard has been successfully designed, tested, and is now in production. We are constantly checking in with the manufacturer and once we have another update we will be sure to share it with you as soon as possible!"
+      "eta": "Q1 2027",
+      "latestUpdateId": 2070,
+      "latestUpdateDate": "2026-12-24",
+      "latestUpdateDescription": "The production of the new daughterboard has been completed, however upon final testing the manufacturer realized that they were not made to spec. This unfortunately means they need to be remade. We do not currently have an estimation for how long this will take, however we are pressuring the factory to get them done as soon as possible due to their mistake."
     },
     {
       "id": 256,
@@ -3469,6 +3469,7 @@
     "64bc6748055de771850ec508": "2026-12-18T21:13:48.184Z",
     "b4dbe1a9b8fa288907a98a2b": "2026-12-18T21:13:48.580Z",
     "471880d8fed7d2b63a0ec7a8": "2026-12-18T21:13:48.801Z",
-    "01184ffcee294ade4d831c30": "2026-12-22T22:03:21.170Z"
+    "01184ffcee294ade4d831c30": "2026-12-22T22:03:21.170Z",
+    "d97bbca60aad2fec2056a0d2": "2026-12-24T03:03:38.824Z"
   }
 }
