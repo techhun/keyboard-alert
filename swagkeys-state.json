@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-23T07:43:14.339Z",
-  "checkedAt": "2026-12-23T07:43:14.339Z",
+  "updatedAt": "2026-12-24T02:37:36.345Z",
+  "checkedAt": "2026-12-24T02:37:36.345Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-23T07:43:13.453Z",
+    "updatedAt": "2026-12-24T02:37:34.954Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1033,7 +1033,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1044,7 +1044,7 @@
               "Swagkeys"
             ],
             "status": "배송 중",
-            "eta": "26년 12월",
+            "eta": "26년 12월 말",
             "key": "키보드|트랜지션87 he"
           },
           {
@@ -1063,7 +1063,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "생산 중",
+            "status": "배송 중",
             "eta": "26년 12월 말",
             "key": "키보드|트랜지션 87"
           },
@@ -1074,8 +1074,8 @@
               "Swagkeys"
             ],
             "status": "생산 중",
-            "eta": "26년 12월 말",
-            "key": "키보드|트랜지션106"
+            "eta": "27년 1월",
+            "key": "키보드|트랜지션106#425f75d5"
           },
           {
             "product": "QK100MK2 - Aquamarine Blue",
@@ -1233,6 +1233,16 @@
             "status": "샘플링",
             "eta": "27년",
             "key": "키보드|트랜지션87 불투명 컬러"
+          },
+          {
+            "product": "트랜지션106",
+            "category": "키보드",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "키보드|트랜지션106#440f75d5"
           },
           {
             "product": "센티폴리아 로즈",
@@ -1402,7 +1412,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1415,13 +1425,8 @@
       "키캡|gmk liminal|2026-12-22|1": "2026-12-21",
       "키캡|gmk liminal|2026-12-22|0": "2026-12-22"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-23T07:43:13.389Z",
-      "instock": "2026-12-23T07:43:13.453Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-23T07:42:33.868Z",
-    "status": "2026-12-23T07:43:13.267Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-24T02:37:35.111Z",
+  "fallbackSince": {}
 }
