@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-25T08:11:47.660Z",
+  "updatedAt": "2026-12-25T08:21:48.088Z",
   "rows": [
     {
       "sourceId": "keyboard",
@@ -1756,7 +1756,7 @@
   ],
   "fallbackSince": {
     "keyset": "2026-12-25T08:02:06.748Z",
-    "keyboard": "2026-12-25T08:11:20.920Z",
-    "gmk": "2026-12-25T08:11:33.535Z"
+    "keyboard": "2026-12-25T08:21:21.358Z",
+    "gmk": "2026-12-25T08:21:33.942Z"
   }
 }
