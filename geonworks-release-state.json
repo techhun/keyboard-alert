@@ -1,32 +1,9 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-21T16:01:03.347Z",
-  "checkedAt": "2026-12-27T15:01:05.027Z",
+  "updatedAt": "2026-12-27T23:31:15.606Z",
+  "checkedAt": "2026-12-27T23:31:15.606Z",
   "rows": [
-    {
-      "product": "GMK CYL Draco",
-      "manufacturer": "GMK",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keycaps",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-11-27",
-      "end": "2026-12-27",
-      "thumbnailUrl": "https://geonworks.kr/web/product/big/202611/f36ab9f231709330cbb1a53f0cee38ad.png"
-    },
-    {
-      "product": "Tiga 2 Keyboard",
-      "manufacturer": "Machina",
-      "region": "KR/GLOBAL",
-      "saleType": "Group Buy",
-      "type": "Keyboard",
-      "status": "For Sale",
-      "fixed": "확정 / Fixed",
-      "start": "2026-12-09",
-      "end": "2026-12-27"
-    },
     {
       "product": "MERISI Longhi",
       "manufacturer": "Merisiworks",
@@ -69,6 +46,8 @@
     "a5f586d675b95e86164cea08": "2026-12-21T16:01:02.772Z",
     "bc7d89e56f27dddcdb6b3327": "2026-12-21T16:01:02.913Z",
     "36e2811d4bcaf8aa75a9dedf": "2026-12-21T16:01:03.083Z",
-    "dda82264c7eb423aac82463d": "2026-12-21T16:01:03.347Z"
+    "dda82264c7eb423aac82463d": "2026-12-21T16:01:03.347Z",
+    "c8c15e1415e87e6ffe96d085": "2026-12-27T23:31:15.412Z",
+    "80de1cadb2c23c5a46598581": "2026-12-27T23:31:15.606Z"
   }
 }
