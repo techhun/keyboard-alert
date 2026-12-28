@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-28T15:02:57.853Z",
+  "updatedAt": "2026-12-28T15:12:46.214Z",
   "sources": {
     "geonworks-gb": {
       "status": "ok",
@@ -26,20 +26,21 @@
         "reservations",
         "instock"
       ],
-      "consecutiveFailures": 70,
-      "lastFailureRunId": "52321018777",
-      "lastFailureAt": "2026-12-28T15:02:55.365Z"
+      "consecutiveFailures": 71,
+      "lastFailureRunId": "52322819777",
+      "lastFailureAt": "2026-12-28T15:12:43.488Z"
     },
     "oblotzky": {
       "status": "ok",
       "changedAt": "2026-09-27T21:41:35.874Z"
     },
     "novelkeys": {
-      "status": "ok",
-      "changedAt": "2026-09-27T23:11:41.525Z",
-      "consecutiveFailures": 2,
-      "lastFailureRunId": "52321018777",
-      "lastFailureAt": "2026-12-28T15:02:57.853Z"
+      "status": "fail",
+      "changedAt": "2026-12-28T15:12:45.791Z",
+      "consecutiveFailures": 3,
+      "lastFailureRunId": "52322819777",
+      "lastFailureAt": "2026-12-28T15:12:45.791Z",
+      "failureAlertedAt": "2026-12-28T15:12:45.791Z"
     },
     "kbdfans": {
       "status": "ok",
