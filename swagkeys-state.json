@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-28T02:02:45.219Z",
-  "checkedAt": "2026-12-28T02:02:45.219Z",
+  "updatedAt": "2026-12-28T02:13:42.494Z",
+  "checkedAt": "2026-12-28T02:13:42.494Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-28T02:02:43.625Z",
+    "updatedAt": "2026-12-28T02:13:42.030Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1045,7 +1045,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": true
+        "fresh": false
       },
       "instock": {
         "items": [
@@ -1451,9 +1451,12 @@
       "패드류|swg moomin 구름 장패드|2026-12-28|0": "2026-12-28"
     },
     "fallbackSince": {
-      "instock": "2026-12-27T17:53:34.275Z"
+      "instock": "2026-12-27T17:53:34.275Z",
+      "reservations": "2026-12-28T02:13:41.949Z"
     }
   },
-  "keepoddScheduleSeededAt": "2026-12-28T02:02:43.644Z",
-  "fallbackSince": {}
+  "fallbackSince": {
+    "roadmap": "2026-12-28T02:13:02.329Z",
+    "status": "2026-12-28T02:13:41.805Z"
+  }
 }

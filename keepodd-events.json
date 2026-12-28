@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T02:02:43.644Z",
+  "updatedAt": "2026-12-28T02:10:40.046Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -5015,6 +5015,39 @@
       "status": "공제 중",
       "note": "예약판매 2026-12-18 ~ 2026-12-28",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "771d018abe41224c9d794f3a5724d6d9",
+      "source": "GEONWORKS",
+      "name": "GMK CYL Draco",
+      "eventType": "status_changed",
+      "before": "판매 중 / GB on sale",
+      "after": "제작 중 / In progress",
+      "occurredAt": "2026-12-28T02:10:40.046Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-11-27",
+      "eta": "2027-06-30",
+      "status": "제작 중 / In progress",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "b21c9c94655fdbbc982c2bbfb5d61cd5",
+      "source": "GEONWORKS",
+      "name": "GMK Finer Things R2",
+      "eventType": "status_changed",
+      "before": "검수 중 / Inspecting",
+      "after": "완료 / DONE",
+      "occurredAt": "2026-12-28T02:10:40.046Z",
+      "categoryHint": "키캡",
+      "maker": "GMK",
+      "saleStart": "2026-07-07",
+      "eta": "2026-12-31",
+      "status": "완료 / DONE",
+      "note": "메탈 아티산 12/28 발송 예정 / Metal Artisan – Scheduled for dispatch on 28 December",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
   ]
