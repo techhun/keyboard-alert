@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-28T13:12:44.422Z",
+  "updatedAt": "2026-12-28T13:22:51.524Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -118,7 +118,7 @@
     {
       "category": "Keycap",
       "product": "GMK CYL Draco",
-      "status": "Open for orders",
+      "status": "Order placed.",
       "eta": "Q2 2027",
       "url": "https://novelkeys.com/products/gmk-cyl-draco"
     },
@@ -348,7 +348,6 @@
     }
   ],
   "sentChanges": {
-    "30cded6002b39629e7ae89c2": "2026-12-21T13:14:00.541Z",
     "abd78d22691c7b04bd4c3e0f": "2026-12-21T13:23:14.587Z",
     "4eb690c4aee68a94f1f16329": "2026-12-21T14:03:55.004Z",
     "f47aa7311aa2ecaf3d9843ad": "2026-12-21T15:23:53.699Z",
@@ -369,6 +368,7 @@
     "802825454fefafeb7f9ec5e7": "2026-12-24T13:03:51.692Z",
     "4706a390a12920338c9e1f2a": "2026-12-24T13:03:51.865Z",
     "71566422ba04a3ff1d8f27b4": "2026-12-24T13:03:52.044Z",
-    "a243e273a602f3d392a4331a": "2026-12-24T13:03:52.708Z"
+    "a243e273a602f3d392a4331a": "2026-12-24T13:03:52.708Z",
+    "378c35d2af261f4da14aab26": "2026-12-28T13:22:51.523Z"
   }
 }
