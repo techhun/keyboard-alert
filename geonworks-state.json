@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-28T02:10:40.046Z",
-  "checkedAt": "2026-12-28T02:10:40.046Z",
+  "updatedAt": "2026-12-28T02:20:43.938Z",
+  "checkedAt": "2026-12-28T02:20:43.938Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -25,6 +25,16 @@
       "note": "8K PCB 생산 중 / 8K PCBs currently in production"
     },
     {
+      "product": "PBS-Retro S.M AG",
+      "gbStart": "2026. 4. 17",
+      "eta": "2026. 9. 30",
+      "type": "Keycap",
+      "manufacturer": "Keyreative",
+      "status": "검수 중 / Inspecting",
+      "update": "2026. 12. 28",
+      "note": "—"
+    },
+    {
       "product": "Atelier Magnus Slate Zero",
       "gbStart": "2026. 4. 27",
       "eta": "2026. 12. 31",
@@ -35,13 +45,23 @@
       "note": "QC 부적합으로 재생산 진행 중. / Reproduction is currently underway due to a QC non-conformity."
     },
     {
-      "product": "GMK CYL Noire R2",
-      "gbStart": "2026. 7. 20",
+      "product": "GMK TA NEO",
+      "gbStart": "2026. 6. 19",
       "eta": "2026. 12. 31",
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 23",
+      "update": "2026. 12. 28",
+      "note": "—"
+    },
+    {
+      "product": "GMK CYL HYPERFUSE ORIGINS R3",
+      "gbStart": "2026. 7. 23",
+      "eta": "2026. 12. 31",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "검수 중 / Inspecting",
+      "update": "2026. 12. 28",
       "note": "—"
     },
     {
@@ -131,7 +151,7 @@
       "type": "Keyboard",
       "manufacturer": "MACHINA",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 1",
+      "update": "2026.12.01",
       "note": "PVD 코팅 제외 유닛 : 9월 21일 발송 PVD 코팅 제품 (Stainless Steel Black) : 전량 재생산 진행 (현지 생산 기준 약 30~45일 지연) /Units without PVD coating: Shipping on September 21. PVD-coated products (Stainless Steel Black): All units are being remanufactured (approximately 30–45 days delay based on local production schedules)."
     },
     {
@@ -151,7 +171,7 @@
       "type": "Keyboard",
       "manufacturer": "Novelkeys",
       "status": "제작 중 / In progress",
-      "update": "2026.11.17",
+      "update": "2026. 11. 17",
       "note": "PCB 제작 완료. 알루미늄 부품 생산 중 / PCB production completed. Aluminium components are currently being manufactured."
     },
     {
@@ -173,16 +193,6 @@
       "status": "제작 중 / In progress",
       "update": "2026. 11. 26",
       "note": "CASE 가공완료, 후처리 진행 중. PCB 양산 전 테스트 중 / CASE machining complete; post-processing in progress. Testing prior to PCB mass production."
-    },
-    {
-      "product": "PBS-Retro S.M AG",
-      "gbStart": "2026. 4. 17",
-      "eta": "2026. 9. 30",
-      "type": "Keycap",
-      "manufacturer": "Keyreative",
-      "status": "제작 중 / In progress",
-      "update": "2026. 12. 18",
-      "note": "지온웍스 배대지 도착 / Arrival at the Geonworks distribution centre"
     },
     {
       "product": "RF-8X",
@@ -221,18 +231,8 @@
       "type": "Keyboard",
       "manufacturer": "Nuxroskb",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 16",
+      "update": "2026.12.16",
       "note": "12월 4주 경 공장에서 지온웍스 배대지로 제품 발송 예정 / Products are scheduled to be dispatched from the factory to the Geonworks distribution centre around the fourth week of December."
-    },
-    {
-      "product": "GMK TA NEO",
-      "gbStart": "2026. 6. 19",
-      "eta": "2026. 12. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "제작 중 / In progress",
-      "update": "2026.12.22",
-      "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors"
     },
     {
       "product": "DCS Handarbeit",
@@ -283,16 +283,6 @@
       "status": "제작 중 / In progress",
       "update": "2026. 8. 19",
       "note": "—"
-    },
-    {
-      "product": "GMK CYL HYPERFUSE ORIGINS R3",
-      "gbStart": "2026. 7. 23",
-      "eta": "2026. 12. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "제작 중 / In progress",
-      "update": "2026. 12. 22",
-      "note": "DHL 배송오류 확인 중 / Checking for DHL delivery errors"
     },
     {
       "product": "GMK CYL Mini Orange Accent Pack",
@@ -451,7 +441,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.12.22",
+      "update": "2026. 12. 22",
       "note": "—"
     },
     {
@@ -461,7 +451,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 4",
+      "update": "2026.11.04",
       "note": "—"
     },
     {
@@ -581,7 +571,7 @@
       "type": "ETC",
       "manufacturer": "Nuxroskb",
       "status": "제작 중 / In progress",
-      "update": "2026.12.16",
+      "update": "2026. 12. 16",
       "note": "—"
     },
     {
@@ -601,7 +591,7 @@
       "type": "Keyboard",
       "manufacturer": "SENSY",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 21",
+      "update": "2026.12.21",
       "note": "—"
     },
     {
@@ -613,16 +603,6 @@
       "status": "제작 중 / In progress",
       "update": "2026. 12. 18",
       "note": "—"
-    },
-    {
-      "product": "GMK Finer Things R2",
-      "gbStart": "2026. 7. 7",
-      "eta": "2026. 12. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "완료 / DONE",
-      "update": "2026. 12. 28",
-      "note": "메탈 아티산 12/28 발송 예정 / Metal Artisan – Scheduled for dispatch on 28 December"
     }
   ],
   "sentChanges": {
@@ -643,6 +623,11 @@
     "8a5c05f088067c40a0a74191": "2026-12-24T07:20:41.537Z",
     "f49a0815c6c04c8b193cacd4": "2026-12-24T07:20:41.758Z",
     "f901ea47a6c42eb98de51a56": "2026-12-28T02:10:39.714Z",
-    "6e19dfc024962d652eca97fd": "2026-12-28T02:10:40.045Z"
+    "6e19dfc024962d652eca97fd": "2026-12-28T02:10:40.045Z",
+    "c4cf8816b8ad30c22a23059b": "2026-12-28T02:20:43.293Z",
+    "718d4b209f772e9e0df14f0a": "2026-12-28T02:20:43.501Z",
+    "a826831e3291c9bc6df20b83": "2026-12-28T02:20:43.655Z",
+    "6e19e74bd15750d0297ca138": "2026-12-28T02:20:43.808Z",
+    "61367ee1be52e8db0f2b40df": "2026-12-28T02:20:43.938Z"
   }
 }
