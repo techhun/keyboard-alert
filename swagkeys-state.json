@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-27T17:53:34.551Z",
-  "checkedAt": "2026-12-27T17:53:34.551Z",
+  "updatedAt": "2026-12-28T02:02:45.219Z",
+  "checkedAt": "2026-12-28T02:02:45.219Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-27T17:53:34.275Z",
+    "updatedAt": "2026-12-28T02:02:43.625Z",
     "sources": {
       "reservations": {
         "items": [
@@ -588,7 +588,7 @@
             "brands": [
               "Flatbrain"
             ],
-            "status": "배송 중",
+            "status": "드랍 예정",
             "saleStart": "2026-03-05",
             "saleEnd": "2026-04-01",
             "eta": "27년 1분기",
@@ -766,6 +766,18 @@
             "saleEnd": "2026-11-12",
             "eta": "27년 7월 말",
             "key": "키캡|swg cadet 4종"
+          },
+          {
+            "product": "SWG Moomin 구름 장패드",
+            "category": "패드류",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "공제 중",
+            "saleStart": "2026-12-18",
+            "saleEnd": "2026-12-28",
+            "eta": "27년 2월 초",
+            "key": "패드류|swg moomin 구름 장패드"
           },
           {
             "product": "SWG WoB",
@@ -1033,7 +1045,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1435,15 +1447,13 @@
       "키보드|[raffle] aria80|2026-11-29|0": "2026-11-29",
       "키캡|gmk liminal|2026-12-22|3": "2026-12-19",
       "키캡|gmk liminal|2026-12-22|1": "2026-12-21",
-      "키캡|gmk liminal|2026-12-22|0": "2026-12-22"
+      "키캡|gmk liminal|2026-12-22|0": "2026-12-22",
+      "패드류|swg moomin 구름 장패드|2026-12-28|0": "2026-12-28"
     },
     "fallbackSince": {
-      "reservations": "2026-12-27T17:53:34.217Z",
       "instock": "2026-12-27T17:53:34.275Z"
     }
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-27T14:52:43.850Z",
-    "status": "2026-12-27T17:53:34.129Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-28T02:02:43.644Z",
+  "fallbackSince": {}
 }

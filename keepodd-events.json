@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T09:37:16.227Z",
+  "updatedAt": "2026-12-28T02:02:43.644Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -4983,6 +4983,37 @@
       "saleEnd": "2026-12-23",
       "status": "생산 중",
       "note": "예약판매 2026-11-24 ~ 2026-12-23",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "3afc9b3db24ada33151f5a0bf14751da",
+      "source": "SWAGKEYS",
+      "name": "NP-R 넘패드",
+      "eventType": "status_changed",
+      "before": "배송 중",
+      "after": "드랍 예정",
+      "occurredAt": "2026-12-28T02:02:43.644Z",
+      "categoryHint": "키보드",
+      "maker": "Flatbrain",
+      "saleStart": "2026-03-05",
+      "saleEnd": "2026-04-01",
+      "status": "드랍 예정",
+      "note": "예약판매 2026-03-05 ~ 2026-04-01",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "9917ddfe85eae0e55fdbaac688840122",
+      "source": "SWAGKEYS",
+      "name": "SWG Moomin 구름 장패드",
+      "eventType": "new_gb",
+      "occurredAt": "2026-12-28T02:02:43.644Z",
+      "maker": "Swagkeys",
+      "saleStart": "2026-12-18",
+      "saleEnd": "2026-12-28",
+      "status": "공제 중",
+      "note": "예약판매 2026-12-18 ~ 2026-12-28",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
     }
