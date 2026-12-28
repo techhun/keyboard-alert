@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-28T02:13:42.494Z",
-  "checkedAt": "2026-12-28T02:13:42.494Z",
+  "updatedAt": "2026-12-28T02:37:24.669Z",
+  "checkedAt": "2026-12-28T02:37:24.669Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-28T02:13:42.030Z",
+    "updatedAt": "2026-12-28T02:37:20.789Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1045,30 +1045,10 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
-          {
-            "product": "QK100MK2 - Aquamarine Blue",
-            "category": "키보드",
-            "brands": [
-              "Qwertykeys"
-            ],
-            "status": "판매중",
-            "eta": "26년 12월 중순",
-            "key": "키보드|qk100mk2 - aquamarine blue"
-          },
-          {
-            "product": "EVO80",
-            "category": "키보드",
-            "brands": [
-              "Ticktype"
-            ],
-            "status": "판매중",
-            "eta": "27년 12월",
-            "key": "키보드|evo80#3faf75d5"
-          },
           {
             "product": "트랜지션87",
             "category": "키보드",
@@ -1187,7 +1167,7 @@
             ],
             "status": "생산 중",
             "eta": "27년 1월",
-            "key": "키보드|evo80#421f75d5"
+            "key": "키보드|evo80"
           },
           {
             "product": "60% 신제품 (GH60 기반)",
@@ -1269,28 +1249,41 @@
             "key": "키보드|트랜지션87 불투명 컬러"
           },
           {
-            "product": "센티폴리아 로즈",
+            "product": "이온",
             "category": "스위치",
             "brands": [
-              "HMX"
+              "SW,Keygeek"
             ],
-            "status": "판매중",
+            "status": "배송 중",
             "eta": "26년 12월 말",
-            "key": "스위치|센티폴리아 로즈"
+            "key": "스위치|이온"
+          },
+          {
+            "product": "Eave65 HE",
+            "category": "키보드",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "생산 중",
+            "eta": "27년 1월 중순",
+            "key": "키보드|eave65 he"
+          },
+          {
+            "product": "딸기모찌",
+            "category": "스위치",
+            "brands": [
+              "Wingtree"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "스위치|딸기모찌"
           },
           {
             "product": "Pandemonium 마우스패드",
             "category": "패드류",
-            "status": "판매 예정",
+            "status": "드랍 예정",
             "eta": "26년 12월 중순",
             "key": "패드류|pandemonium 마우스패드"
-          },
-          {
-            "product": "Aautopsy 마우스패드",
-            "category": "패드류",
-            "status": "판매 예정",
-            "eta": "26년 12월 중순",
-            "key": "패드류|aautopsy 마우스패드"
           },
           {
             "product": "SWG Salmon 장패드",
@@ -1344,7 +1337,7 @@
               "HMX"
             ],
             "status": "배송 중",
-            "eta": "생산 지연중. 현지 발송 시 업데이트 예정",
+            "eta": "26년 12월 말",
             "key": "스위치|레인"
           },
           {
@@ -1356,16 +1349,6 @@
             "status": "생산 중",
             "eta": "27년 2월",
             "key": "스위치|머랭"
-          },
-          {
-            "product": "화이트피치",
-            "category": "스위치",
-            "brands": [
-              "HMX"
-            ],
-            "status": "생산 중",
-            "eta": "26년 12월 말",
-            "key": "스위치|화이트피치"
           },
           {
             "product": "GMK 호환 트레이 (PC)",
@@ -1436,7 +1419,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1450,13 +1433,8 @@
       "키캡|gmk liminal|2026-12-22|0": "2026-12-22",
       "패드류|swg moomin 구름 장패드|2026-12-28|0": "2026-12-28"
     },
-    "fallbackSince": {
-      "instock": "2026-12-27T17:53:34.275Z",
-      "reservations": "2026-12-28T02:13:41.949Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-28T02:13:02.329Z",
-    "status": "2026-12-28T02:13:41.805Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-28T02:37:20.869Z",
+  "fallbackSince": {}
 }
