@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-25T21:22:30.081Z",
+  "updatedAt": "2026-12-28T22:03:07.766Z",
   "rows": [
     {
       "id": 418,
@@ -143,9 +143,9 @@
       "startDate": "2026-07-07",
       "endDate": "2026-07-07",
       "eta": "Dec 2026/Jan 2027",
-      "latestUpdateId": 2029,
-      "latestUpdateDate": "2026-12-08",
-      "latestUpdateDescription": "GMK Finer Things R2 Artisans have undergone an extra round of QC by Aiglatson Studio that has resulted in lower pass rates. Due to this lead times have been longer than originally projected. We want to ensure that customers receive their artisans that live up to our quality standards, so we are in constant communication with the manufacturer, and will provide any updates as soon as we receive them! Our current best estimation for these Artisans to be complete and ship to us is the end of the month."
+      "latestUpdateId": 2071,
+      "latestUpdateDate": "2026-12-28",
+      "latestUpdateDescription": "GMK Finer Things R2 Artisans have arrived at our facility. Our fulfillment team is now sorting, counting, and packing sets to prepare them for shipment."
     },
     {
       "id": 340,
@@ -3462,6 +3462,7 @@
   ],
   "sentChanges": {
     "01184ffcee294ade4d831c30": "2026-12-22T22:03:21.170Z",
-    "d97bbca60aad2fec2056a0d2": "2026-12-24T03:03:38.824Z"
+    "d97bbca60aad2fec2056a0d2": "2026-12-24T03:03:38.824Z",
+    "582d79245efb22ad583cd000": "2026-12-28T22:03:07.764Z"
   }
 }
