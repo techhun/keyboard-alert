@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-29T08:43:40.225Z",
-  "checkedAt": "2026-12-29T08:43:40.225Z",
+  "updatedAt": "2026-12-29T09:37:10.661Z",
+  "checkedAt": "2026-12-29T09:37:10.661Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-29T08:43:39.850Z",
+    "updatedAt": "2026-12-29T09:37:10.074Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1046,7 +1046,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1269,6 +1269,8 @@
             "brands": [
               "NEO STUDIO"
             ],
+            "saleStart": "2027-01-04",
+            "saleEnd": "2027-01-17",
             "eta": "27년 3월",
             "key": "키보드|neo108"
           },
@@ -1530,7 +1532,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1544,13 +1546,8 @@
       "키캡|gmk liminal|2026-12-22|0": "2026-12-22",
       "패드류|swg moomin 구름 장패드|2026-12-28|0": "2026-12-28"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-29T08:43:39.767Z",
-      "instock": "2026-12-29T08:43:39.850Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-29T08:43:00.166Z",
-    "status": "2026-12-29T08:43:39.623Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-29T09:37:10.138Z",
+  "fallbackSince": {}
 }
