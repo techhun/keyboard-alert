@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T00:37:31.291Z",
+  "updatedAt": "2026-12-29T02:20:44.336Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -5034,6 +5034,22 @@
       "sourceUrl": "https://swagkeys.com/products/group-buy-swg-skeletoon-사본",
       "sourceUrlType": "product",
       "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/8781.png?v=1779065118"
+    },
+    {
+      "id": "e657bfc1c06ff6c87816d73b01cd2421",
+      "source": "GEONWORKS",
+      "name": "MERISI Longhi",
+      "eventType": "eta_changed",
+      "before": "2027-12-31",
+      "after": "2028-01-07",
+      "occurredAt": "2026-12-29T02:20:44.336Z",
+      "categoryHint": "키보드",
+      "maker": "Merisi.Works",
+      "saleStart": "2026-12-15",
+      "eta": "2028-01-07",
+      "status": "판매 중 / GB on sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
     }
   ]
 }

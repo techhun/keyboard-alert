@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-29T00:50:43.228Z",
-  "checkedAt": "2026-12-29T00:50:43.228Z",
+  "updatedAt": "2026-12-29T02:20:44.336Z",
+  "checkedAt": "2026-12-29T02:20:44.336Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -57,11 +57,11 @@
     {
       "product": "MERISI Longhi",
       "gbStart": "2026. 12. 15",
-      "eta": "2027. 12. 31",
+      "eta": "2028. 1. 7",
       "type": "Keyboard",
       "manufacturer": "Merisi.Works",
       "status": "판매 중 / GB on sale",
-      "update": "2026. 12. 16",
+      "update": "2026. 12. 29",
       "note": "—"
     },
     {
@@ -588,6 +588,7 @@
     "3bed64abf531cc73a50d0733": "2026-12-29T00:50:42.085Z",
     "488bcbf6ecbce5a0c07b1787": "2026-12-29T00:50:42.302Z",
     "2b163fdad36646d3957277d0": "2026-12-29T00:50:42.994Z",
-    "0ed89a7bb28229b65a28d704": "2026-12-29T00:50:43.227Z"
+    "0ed89a7bb28229b65a28d704": "2026-12-29T00:50:43.227Z",
+    "74492745b2de98d2c4f58637": "2026-12-29T02:20:44.335Z"
   }
 }
