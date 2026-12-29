@@ -1,8 +1,19 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-29T01:53:52.916Z",
+  "updatedAt": "2026-12-29T02:03:37.478Z",
   "rows": [
+    {
+      "category": "KEYBOARDS",
+      "product": "GMK King of the Skies",
+      "status": "Group buy",
+      "eta": "TBD",
+      "progress": 60,
+      "summary": "GB date: December 28, 2026 - February 2, 2027",
+      "latestUpdateDate": "2026-12-29",
+      "latestUpdateTitle": "Project update",
+      "latestUpdateBody": "GB date: December 28, 2026 - February 2, 2027"
+    },
     {
       "category": "KEYBOARDS",
       "product": "Class60 V2",
@@ -104,21 +115,10 @@
     },
     {
       "category": "KEYBOARDS",
-      "product": "TOFU TKL x Lucy",
-      "status": "Shipping complete",
-      "eta": "Nov 2026",
-      "progress": 100,
-      "summary": "fulfilling orders",
-      "latestUpdateDate": "2026-09-07",
-      "latestUpdateTitle": "Project Progress",
-      "latestUpdateBody": "fulfilling orders"
-    },
-    {
-      "category": "KEYBOARDS",
       "product": "TOFU TKL x Gurokawa",
-      "status": "Promotion",
+      "status": "Group buy",
       "eta": "TBD",
-      "progress": 50,
+      "progress": 60,
       "summary": "Group Buy Date: Dec 29, 2026 - Jan 29, 2027",
       "latestUpdateDate": "2026-09-07",
       "latestUpdateTitle": "Project Progress",
@@ -632,9 +632,11 @@
     }
   ],
   "sentChanges": {
-    "9a957f6aaf68302f9f3a6b60": "2026-12-22T02:03:25.311Z",
     "912a221aa08b43b164c2a6c0": "2026-12-22T06:22:53.205Z",
     "5106fcb090c2559bfa194d3f": "2026-12-26T02:33:10.938Z",
-    "9e815c06e99c246e16232be3": "2026-12-29T01:53:52.915Z"
+    "9e815c06e99c246e16232be3": "2026-12-29T01:53:52.915Z",
+    "b1e0af01b9337dad6d4d1b34": "2026-12-29T02:03:37.035Z",
+    "b1d3eb6d58f5aeeed1886f48": "2026-12-29T02:03:37.242Z",
+    "45b37aa6d389dfe6f39375e0": "2026-12-29T02:03:37.478Z"
   }
 }
