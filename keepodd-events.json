@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T02:37:20.869Z",
+  "updatedAt": "2026-12-29T00:37:31.291Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -5016,6 +5016,24 @@
       "note": "예약판매 2026-12-18 ~ 2026-12-28",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
+    },
+    {
+      "id": "862d8535a2ada4ebd99ff151248d0551",
+      "source": "SWAGKEYS",
+      "name": "SWG Skeletoon",
+      "eventType": "eta_changed",
+      "before": "26년 9월 말",
+      "after": "26년 12월 말",
+      "occurredAt": "2026-12-29T00:37:31.291Z",
+      "categoryHint": "키캡",
+      "maker": "Swagkeys",
+      "saleStart": "2026-05-18",
+      "saleEnd": "2026-06-01",
+      "status": "배송 중",
+      "note": "예약판매 2026-05-18 ~ 2026-06-01",
+      "sourceUrl": "https://swagkeys.com/products/group-buy-swg-skeletoon-사본",
+      "sourceUrlType": "product",
+      "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/8781.png?v=1779065118"
     }
   ]
 }

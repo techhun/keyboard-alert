@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-28T02:43:38.994Z",
-  "checkedAt": "2026-12-28T02:43:38.994Z",
+  "updatedAt": "2026-12-29T00:37:35.526Z",
+  "checkedAt": "2026-12-29T00:37:35.526Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-28T02:43:38.687Z",
+    "updatedAt": "2026-12-29T00:37:31.225Z",
     "sources": {
       "reservations": {
         "items": [
@@ -747,15 +747,6 @@
             "key": "키보드|b60"
           },
           {
-            "product": "CODE SOLO",
-            "category": "키보드",
-            "brands": [
-              "Matrix Lab"
-            ],
-            "eta": "27년",
-            "key": "키보드|code solo"
-          },
-          {
             "product": "SWG Cadet 4종",
             "category": "키캡",
             "brands": [
@@ -766,6 +757,16 @@
             "saleEnd": "2026-11-12",
             "eta": "27년 7월 말",
             "key": "키캡|swg cadet 4종"
+          },
+          {
+            "product": "GMK CYL Materia",
+            "category": "키캡",
+            "brands": [
+              "GMK,Bowl Keyboards"
+            ],
+            "saleStart": "2026-12-31",
+            "saleEnd": "2027-02-01",
+            "key": "키캡|gmk cyl materia"
           },
           {
             "product": "SWG Moomin 구름 장패드",
@@ -1028,7 +1029,7 @@
             "status": "배송 중",
             "saleStart": "2026-05-18",
             "saleEnd": "2026-06-01",
-            "eta": "26년 9월 말",
+            "eta": "26년 12월 말",
             "key": "키캡|swg skeletoon",
             "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/8781.png?v=1779065118"
           },
@@ -1045,7 +1046,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1249,6 +1250,105 @@
             "key": "키보드|트랜지션87 불투명 컬러"
           },
           {
+            "product": "Shelby65 기판",
+            "category": "기판 및 보강판",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "기판 및 보강판|shelby65 기판"
+          },
+          {
+            "product": "빅럭키",
+            "category": "스위치",
+            "brands": [
+              "Wuque Studio"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "스위치|빅럭키"
+          },
+          {
+            "product": "AM Infinity .97 Neon Rosa",
+            "category": "마우스",
+            "brands": [
+              "Angrymiao"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "마우스|am infinity .97 neon rosa"
+          },
+          {
+            "product": "워큐 키캡 풀러 블랙",
+            "category": "툴",
+            "brands": [
+              "Wuque Studio"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "툴|워큐 키캡 풀러 블랙"
+          },
+          {
+            "product": "제로 사이다",
+            "category": "스위치",
+            "brands": [
+              "HMX"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "스위치|제로 사이다"
+          },
+          {
+            "product": "사이다",
+            "category": "스위치",
+            "brands": [
+              "HMX"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "스위치|사이다"
+          },
+          {
+            "product": "세라키 V4",
+            "category": "키캡",
+            "brands": [
+              "Cerakey"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "키캡|세라키 v4"
+          },
+          {
+            "product": "AM Relic80 R1.5 Raw",
+            "category": "키보드",
+            "brands": [
+              "Angrymiao"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "키보드|am relic80 r1.5 raw"
+          },
+          {
+            "product": "세라키 V2 퍼플 크레이즈",
+            "category": "키캡",
+            "brands": [
+              "Cerakey"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "키캡|세라키 v2 퍼플 크레이즈"
+          },
+          {
+            "product": "CODE SOLO",
+            "category": "키보드",
+            "brands": [
+              "Matrix Lab"
+            ],
+            "eta": "27년 1월",
+            "key": "키보드|code solo"
+          },
+          {
             "product": "이온",
             "category": "스위치",
             "brands": [
@@ -1336,7 +1436,7 @@
             "brands": [
               "HMX"
             ],
-            "status": "배송 중",
+            "status": "판매중",
             "eta": "26년 12월 말",
             "key": "스위치|레인"
           },
@@ -1419,7 +1519,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1433,13 +1533,8 @@
       "키캡|gmk liminal|2026-12-22|0": "2026-12-22",
       "패드류|swg moomin 구름 장패드|2026-12-28|0": "2026-12-28"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-28T02:43:38.640Z",
-      "instock": "2026-12-28T02:43:38.687Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-28T02:42:58.894Z",
-    "status": "2026-12-28T02:43:38.540Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-29T00:37:31.291Z",
+  "fallbackSince": {}
 }
