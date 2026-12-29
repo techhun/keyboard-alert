@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-29T02:03:37.478Z",
+  "updatedAt": "2026-12-29T02:13:36.266Z",
   "rows": [
     {
       "category": "KEYBOARDS",
@@ -335,17 +335,6 @@
     },
     {
       "category": "GMK",
-      "product": "GMK MTNU Welles",
-      "status": "In production",
-      "eta": "Q4 2026",
-      "progress": 80,
-      "summary": "in production",
-      "latestUpdateDate": "2026-08-18",
-      "latestUpdateTitle": "Project updates",
-      "latestUpdateBody": "in production"
-    },
-    {
-      "category": "GMK",
       "product": "GMK CLY Daifuku R2",
       "status": "Interest Check",
       "eta": "Interest Check",
@@ -414,8 +403,8 @@
       "category": "GMK",
       "product": "GMK CYL Shellshocked",
       "status": "Interest Check",
-      "eta": "Interest Check",
-      "progress": 20,
+      "eta": "Promotion",
+      "progress": 50,
       "summary": "Interest Check Stage",
       "latestUpdateDate": "2026-06-26",
       "latestUpdateTitle": "Project updates",
@@ -637,6 +626,8 @@
     "9e815c06e99c246e16232be3": "2026-12-29T01:53:52.915Z",
     "b1e0af01b9337dad6d4d1b34": "2026-12-29T02:03:37.035Z",
     "b1d3eb6d58f5aeeed1886f48": "2026-12-29T02:03:37.242Z",
-    "45b37aa6d389dfe6f39375e0": "2026-12-29T02:03:37.478Z"
+    "45b37aa6d389dfe6f39375e0": "2026-12-29T02:03:37.478Z",
+    "88a913e8accbf7b91a3898fa": "2026-12-29T02:13:36.019Z",
+    "18fc647750b5e3c472f74e21": "2026-12-29T02:13:36.265Z"
   }
 }
