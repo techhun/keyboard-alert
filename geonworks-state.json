@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-28T02:20:43.938Z",
-  "checkedAt": "2026-12-29T00:01:03.870Z",
+  "updatedAt": "2026-12-29T00:50:43.228Z",
+  "checkedAt": "2026-12-29T00:50:43.228Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -21,7 +21,7 @@
       "type": "Keyboard",
       "manufacturer": "MACHINA",
       "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 23",
+      "update": "2026. 12. 29",
       "note": "8K PCB 생산 중 / 8K PCBs currently in production"
     },
     {
@@ -45,48 +45,8 @@
       "note": "QC 부적합으로 재생산 진행 중. / Reproduction is currently underway due to a QC non-conformity."
     },
     {
-      "product": "GMK TA NEO",
-      "gbStart": "2026. 6. 19",
-      "eta": "2026. 12. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 28",
-      "note": "—"
-    },
-    {
-      "product": "GMK CYL HYPERFUSE ORIGINS R3",
-      "gbStart": "2026. 7. 23",
-      "eta": "2026. 12. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 28",
-      "note": "—"
-    },
-    {
       "product": "GMK ARCADE",
       "gbStart": "2026. 8. 6",
-      "eta": "2027. 3. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 24",
-      "note": "—"
-    },
-    {
-      "product": "GMK CYL Orange Alert",
-      "gbStart": "2026. 8. 24",
-      "eta": "2027. 3. 31",
-      "type": "Keycap",
-      "manufacturer": "GMK",
-      "status": "검수 중 / Inspecting",
-      "update": "2026. 12. 24",
-      "note": "—"
-    },
-    {
-      "product": "GMK Evil Dolch - The Split",
-      "gbStart": "2026. 10. 8",
       "eta": "2027. 3. 31",
       "type": "Keycap",
       "manufacturer": "GMK",
@@ -151,7 +111,7 @@
       "type": "Keyboard",
       "manufacturer": "MACHINA",
       "status": "제작 중 / In progress",
-      "update": "2026.12.01",
+      "update": "2026. 12. 1",
       "note": "PVD 코팅 제외 유닛 : 9월 21일 발송 PVD 코팅 제품 (Stainless Steel Black) : 전량 재생산 진행 (현지 생산 기준 약 30~45일 지연) /Units without PVD coating: Shipping on September 21. PVD-coated products (Stainless Steel Black): All units are being remanufactured (approximately 30–45 days delay based on local production schedules)."
     },
     {
@@ -191,7 +151,7 @@
       "type": "Keyboard",
       "manufacturer": "Omnitype",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 26",
+      "update": "2026.11.26",
       "note": "CASE 가공완료, 후처리 진행 중. PCB 양산 전 테스트 중 / CASE machining complete; post-processing in progress. Testing prior to PCB mass production."
     },
     {
@@ -231,7 +191,7 @@
       "type": "Keyboard",
       "manufacturer": "Nuxroskb",
       "status": "제작 중 / In progress",
-      "update": "2026.12.16",
+      "update": "2026. 12. 16",
       "note": "12월 4주 경 공장에서 지온웍스 배대지로 제품 발송 예정 / Products are scheduled to be dispatched from the factory to the Geonworks distribution centre around the fourth week of December."
     },
     {
@@ -241,7 +201,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026.07.22",
+      "update": "2026. 7. 22",
       "note": "—"
     },
     {
@@ -271,7 +231,7 @@
       "type": "Keyboard",
       "manufacturer": "KBDfans",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 6",
+      "update": "2026.11.06",
       "note": "—"
     },
     {
@@ -281,7 +241,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026. 8. 19",
+      "update": "2026.08.19",
       "note": "—"
     },
     {
@@ -451,7 +411,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.04",
+      "update": "2026. 11. 4",
       "note": "—"
     },
     {
@@ -491,7 +451,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 30",
+      "update": "2026.11.30",
       "note": "—"
     },
     {
@@ -581,7 +541,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.12.21",
+      "update": "2026. 12. 21",
       "note": "—"
     },
     {
@@ -591,7 +551,7 @@
       "type": "Keyboard",
       "manufacturer": "SENSY",
       "status": "제작 중 / In progress",
-      "update": "2026.12.21",
+      "update": "2026. 12. 21",
       "note": "—"
     },
     {
@@ -623,6 +583,11 @@
     "718d4b209f772e9e0df14f0a": "2026-12-28T02:20:43.501Z",
     "a826831e3291c9bc6df20b83": "2026-12-28T02:20:43.655Z",
     "6e19e74bd15750d0297ca138": "2026-12-28T02:20:43.808Z",
-    "61367ee1be52e8db0f2b40df": "2026-12-28T02:20:43.938Z"
+    "61367ee1be52e8db0f2b40df": "2026-12-28T02:20:43.938Z",
+    "d8a3ba35a16f9ef391cb4989": "2026-12-29T00:50:41.814Z",
+    "3bed64abf531cc73a50d0733": "2026-12-29T00:50:42.085Z",
+    "488bcbf6ecbce5a0c07b1787": "2026-12-29T00:50:42.302Z",
+    "2b163fdad36646d3957277d0": "2026-12-29T00:50:42.994Z",
+    "0ed89a7bb28229b65a28d704": "2026-12-29T00:50:43.227Z"
   }
 }
