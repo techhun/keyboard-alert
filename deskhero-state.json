@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-22T18:52:37.918Z",
+  "updatedAt": "2026-12-29T17:53:10.538Z",
   "rows": [
     {
       "category": "Keyboard",
@@ -3862,7 +3862,5 @@
       "sourceUrl": "https://help.deskhero.ca/en-US/group-buypreorder-accessories-updates-4856503"
     }
   ],
-  "sentChanges": {
-    "0b36e2a0d228093edb89df7f": "2026-12-22T17:42:55.248Z"
-  }
+  "sentChanges": {}
 }
