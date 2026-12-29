@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T02:40:43.574Z",
+  "updatedAt": "2026-12-29T06:20:42.257Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -5065,6 +5065,37 @@
       "saleEnd": "2027-01-07",
       "status": "For Sale",
       "sourceUrl": "https://geonworks.kr/customhtml/release/release.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "6a5f0b86538c505fe8d3d312ed7d0bbb",
+      "source": "GEONWORKS",
+      "name": "Stratum 80",
+      "eventType": "status_changed",
+      "before": "제작 중 / In progress",
+      "after": "통관 중 / In Customs Clearance",
+      "occurredAt": "2026-12-29T06:20:42.257Z",
+      "categoryHint": "키보드",
+      "maker": "Artifact Inderstry",
+      "saleStart": "2026-03-25",
+      "eta": "2026-12-31",
+      "status": "통관 중 / In Customs Clearance",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "dc620f183e51640221487bc8fad79358",
+      "source": "GEONWORKS",
+      "name": "Stratum 80",
+      "eventType": "note_changed",
+      "before": "노벨키에서 지온웍스 배대지로 출발 / Departure from Nobelkey to the Geonworks distribution centre",
+      "occurredAt": "2026-12-29T06:20:42.257Z",
+      "categoryHint": "키보드",
+      "maker": "Artifact Inderstry",
+      "saleStart": "2026-03-25",
+      "eta": "2026-12-31",
+      "status": "통관 중 / In Customs Clearance",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
   ]

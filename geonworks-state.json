@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-29T02:20:44.336Z",
-  "checkedAt": "2026-12-29T02:20:44.336Z",
+  "updatedAt": "2026-12-29T06:20:42.257Z",
+  "checkedAt": "2026-12-29T06:20:42.257Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -75,6 +75,16 @@
       "note": "—"
     },
     {
+      "product": "Stratum 80",
+      "gbStart": "2026. 3. 25",
+      "eta": "2026. 12. 31",
+      "type": "Keyboard",
+      "manufacturer": "Artifact Inderstry",
+      "status": "통관 중 / In Customs Clearance",
+      "update": "2026. 12. 29",
+      "note": "—"
+    },
+    {
       "product": "Seal 80 DCS DOLCH SPECIAL EDITION",
       "gbStart": "2026. 7. 22",
       "eta": "2027. 3. 31",
@@ -133,16 +143,6 @@
       "status": "제작 중 / In progress",
       "update": "2026. 11. 17",
       "note": "PCB 제작 완료. 알루미늄 부품 생산 중 / PCB production completed. Aluminium components are currently being manufactured."
-    },
-    {
-      "product": "Stratum 80",
-      "gbStart": "2026. 3. 25",
-      "eta": "2026. 12. 31",
-      "type": "Keyboard",
-      "manufacturer": "Artifact Inderstry",
-      "status": "제작 중 / In progress",
-      "update": "2026. 12. 18",
-      "note": "노벨키에서 지온웍스 배대지로 출발 / Departure from Nobelkey to the Geonworks distribution centre"
     },
     {
       "product": "BAUER 65",
@@ -589,6 +589,7 @@
     "488bcbf6ecbce5a0c07b1787": "2026-12-29T00:50:42.302Z",
     "2b163fdad36646d3957277d0": "2026-12-29T00:50:42.994Z",
     "0ed89a7bb28229b65a28d704": "2026-12-29T00:50:43.227Z",
-    "74492745b2de98d2c4f58637": "2026-12-29T02:20:44.335Z"
+    "74492745b2de98d2c4f58637": "2026-12-29T02:20:44.335Z",
+    "24fa50bd4d705914cc4c085a": "2026-12-29T06:20:42.257Z"
   }
 }
