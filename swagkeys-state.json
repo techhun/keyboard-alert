@@ -2,7 +2,7 @@
   "version": 1,
   "initialized": true,
   "updatedAt": "2026-12-29T09:53:13.627Z",
-  "checkedAt": "2026-12-29T09:53:13.627Z",
+  "checkedAt": "2026-12-29T15:03:41.720Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-29T09:53:13.356Z",
+    "updatedAt": "2026-12-29T15:03:41.127Z",
     "sources": {
       "reservations": {
         "items": [
