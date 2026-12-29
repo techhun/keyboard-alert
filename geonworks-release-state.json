@@ -1,9 +1,20 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-27T23:31:15.606Z",
-  "checkedAt": "2026-12-28T16:01:11.685Z",
+  "updatedAt": "2026-12-29T02:40:43.574Z",
+  "checkedAt": "2026-12-29T02:40:43.574Z",
   "rows": [
+    {
+      "product": "Tiga 2",
+      "manufacturer": "Machina",
+      "region": "KR/GLOBAL",
+      "saleType": "Group Buy",
+      "type": "Keyboard",
+      "status": "For Sale",
+      "fixed": "확정 / Fixed",
+      "start": "2026-12-09",
+      "end": "2027-01-03"
+    },
     {
       "product": "MERISI Longhi",
       "manufacturer": "Merisiworks",
@@ -13,7 +24,7 @@
       "status": "For Sale",
       "fixed": "확정 / Fixed",
       "start": "2026-12-15",
-      "end": "2026-12-31"
+      "end": "2027-01-07"
     },
     {
       "product": "Keycult Wrist Rests R2",
@@ -41,6 +52,8 @@
   ],
   "sentChanges": {
     "c8c15e1415e87e6ffe96d085": "2026-12-27T23:31:15.412Z",
-    "80de1cadb2c23c5a46598581": "2026-12-27T23:31:15.606Z"
+    "80de1cadb2c23c5a46598581": "2026-12-27T23:31:15.606Z",
+    "8dd05a053e44221d6d9206c5": "2026-12-29T02:40:43.422Z",
+    "1e1191ebf3ad479d5d765d15": "2026-12-29T02:40:43.574Z"
   }
 }

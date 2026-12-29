@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T02:20:44.336Z",
+  "updatedAt": "2026-12-29T02:40:43.574Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -5049,6 +5049,22 @@
       "eta": "2028-01-07",
       "status": "판매 중 / GB on sale",
       "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "9a62c67873477240776447416cb03a66",
+      "source": "GEONWORKS",
+      "name": "MERISI Longhi",
+      "eventType": "sale_end_changed",
+      "before": "2026-12-31",
+      "after": "2027-01-07",
+      "occurredAt": "2026-12-29T02:40:43.574Z",
+      "categoryHint": "키보드",
+      "maker": "Merisiworks",
+      "saleStart": "2026-12-15",
+      "saleEnd": "2027-01-07",
+      "status": "For Sale",
+      "sourceUrl": "https://geonworks.kr/customhtml/release/release.html",
       "sourceUrlType": "update"
     }
   ]
