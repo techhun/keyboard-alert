@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-29T00:43:26.161Z",
-  "checkedAt": "2026-12-29T00:43:26.161Z",
+  "updatedAt": "2026-12-29T01:37:16.753Z",
+  "checkedAt": "2026-12-29T01:37:16.753Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-29T00:43:25.771Z",
+    "updatedAt": "2026-12-29T01:37:16.179Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1046,7 +1046,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1059,16 +1059,6 @@
             "status": "배송 중",
             "eta": "26년 12월 말",
             "key": "키보드|트랜지션87"
-          },
-          {
-            "product": "트랜지션87 투명/이온축",
-            "category": "키보드",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "생산 중",
-            "eta": "27년 1월",
-            "key": "키보드|트랜지션87 투명/이온축"
           },
           {
             "product": "트랜지션87 HE",
@@ -1091,6 +1081,36 @@
             "key": "키보드|트랜지션106#440f75d5"
           },
           {
+            "product": "Shelby65 기판",
+            "category": "기판 및 보강판",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "기판 및 보강판|shelby65 기판"
+          },
+          {
+            "product": "AM Relic80 R1.5 Raw",
+            "category": "키보드",
+            "brands": [
+              "Angrymiao"
+            ],
+            "status": "배송 중",
+            "eta": "26년 12월 말",
+            "key": "키보드|am relic80 r1.5 raw"
+          },
+          {
+            "product": "트랜지션87 투명/이온축",
+            "category": "키보드",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "생산 중",
+            "eta": "27년 1월",
+            "key": "키보드|트랜지션87 투명/이온축"
+          },
+          {
             "product": "트랜지션106",
             "category": "키보드",
             "brands": [
@@ -1099,6 +1119,16 @@
             "status": "생산 중",
             "eta": "27년 1월",
             "key": "키보드|트랜지션106#425f75d5"
+          },
+          {
+            "product": "Eave65 HE",
+            "category": "키보드",
+            "brands": [
+              "Swagkeys"
+            ],
+            "status": "생산 중",
+            "eta": "27년 1월 중순",
+            "key": "키보드|eave65 he"
           },
           {
             "product": "Gradient",
@@ -1198,6 +1228,15 @@
             "key": "키보드|트랜지션87 ec (무접점)"
           },
           {
+            "product": "CODE SOLO",
+            "category": "키보드",
+            "brands": [
+              "Matrix Lab"
+            ],
+            "eta": "27년 1월",
+            "key": "키보드|code solo"
+          },
+          {
             "product": "NEO Ergo Cu",
             "category": "키보드",
             "brands": [
@@ -1250,14 +1289,13 @@
             "key": "키보드|트랜지션87 불투명 컬러"
           },
           {
-            "product": "Shelby65 기판",
-            "category": "기판 및 보강판",
+            "product": "CTRL60",
+            "category": "키보드",
             "brands": [
-              "Swagkeys"
+              "Focus Lab"
             ],
-            "status": "배송 중",
-            "eta": "26년 12월 말",
-            "key": "기판 및 보강판|shelby65 기판"
+            "eta": "27년 1분기",
+            "key": "키보드|ctrl60"
           },
           {
             "product": "빅럭키",
@@ -1320,16 +1358,6 @@
             "key": "키캡|세라키 v4"
           },
           {
-            "product": "AM Relic80 R1.5 Raw",
-            "category": "키보드",
-            "brands": [
-              "Angrymiao"
-            ],
-            "status": "배송 중",
-            "eta": "26년 12월 말",
-            "key": "키보드|am relic80 r1.5 raw"
-          },
-          {
             "product": "세라키 V2 퍼플 크레이즈",
             "category": "키캡",
             "brands": [
@@ -1340,15 +1368,6 @@
             "key": "키캡|세라키 v2 퍼플 크레이즈"
           },
           {
-            "product": "CODE SOLO",
-            "category": "키보드",
-            "brands": [
-              "Matrix Lab"
-            ],
-            "eta": "27년 1월",
-            "key": "키보드|code solo"
-          },
-          {
             "product": "이온",
             "category": "스위치",
             "brands": [
@@ -1357,16 +1376,6 @@
             "status": "배송 중",
             "eta": "26년 12월 말",
             "key": "스위치|이온"
-          },
-          {
-            "product": "Eave65 HE",
-            "category": "키보드",
-            "brands": [
-              "Swagkeys"
-            ],
-            "status": "생산 중",
-            "eta": "27년 1월 중순",
-            "key": "키보드|eave65 he"
           },
           {
             "product": "딸기모찌",
@@ -1519,7 +1528,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1533,13 +1542,8 @@
       "키캡|gmk liminal|2026-12-22|0": "2026-12-22",
       "패드류|swg moomin 구름 장패드|2026-12-28|0": "2026-12-28"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-29T00:43:25.723Z",
-      "instock": "2026-12-29T00:43:25.771Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-29T00:42:45.968Z",
-    "status": "2026-12-29T00:43:25.603Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-29T01:37:16.236Z",
+  "fallbackSince": {}
 }
