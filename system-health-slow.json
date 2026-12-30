@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-30T15:02:13.279Z",
+  "updatedAt": "2026-12-30T15:23:50.279Z",
   "sources": {
     "geonworks-gb": {
       "status": "ok",
@@ -35,10 +35,10 @@
       "status": "fail",
       "changedAt": "2026-12-28T15:12:45.791Z",
       "consecutiveFailures": 3,
-      "lastFailureRunId": "52670098924",
-      "lastFailureAt": "2026-12-30T03:23:20.765Z",
+      "lastFailureRunId": "52779438843",
+      "lastFailureAt": "2026-12-30T15:23:49.965Z",
       "failureAlertedAt": "2026-12-28T15:12:45.791Z",
-      "failureReminderAt": "2026-12-30T03:23:20.765Z"
+      "failureReminderAt": "2026-12-30T15:23:49.965Z"
     },
     "kbdfans": {
       "status": "ok",
