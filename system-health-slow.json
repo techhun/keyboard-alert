@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-30T11:53:23.508Z",
+  "updatedAt": "2026-12-30T12:03:34.075Z",
   "sources": {
     "geonworks-gb": {
       "status": "ok",
@@ -23,7 +23,8 @@
       "fallbackSources": [
         "roadmap",
         "status",
-        "reservations"
+        "reservations",
+        "instock"
       ]
     },
     "oblotzky": {

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-30T11:53:23.355Z",
-  "checkedAt": "2026-12-30T11:53:23.355Z",
+  "updatedAt": "2026-12-30T12:03:33.944Z",
+  "checkedAt": "2026-12-30T12:03:33.944Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-30T11:53:22.992Z",
+    "updatedAt": "2026-12-30T12:03:33.535Z",
     "sources": {
       "reservations": {
         "items": [
@@ -1442,7 +1442,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": true
+        "fresh": false
       }
     },
     "closingsNotified": {
@@ -1457,7 +1457,8 @@
       "패드류|swg moomin 구름 장패드|2026-12-28|0": "2026-12-28"
     },
     "fallbackSince": {
-      "reservations": "2026-12-30T10:33:04.772Z"
+      "reservations": "2026-12-30T10:33:04.772Z",
+      "instock": "2026-12-30T12:03:33.535Z"
     }
   },
   "fallbackSince": {
