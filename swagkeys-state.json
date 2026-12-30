@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-30T01:43:14.162Z",
-  "checkedAt": "2026-12-30T01:43:14.162Z",
+  "updatedAt": "2026-12-30T02:37:26.346Z",
+  "checkedAt": "2026-12-30T02:37:26.346Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-30T01:43:13.952Z",
+    "updatedAt": "2026-12-30T02:37:22.946Z",
     "sources": {
       "reservations": {
         "items": [
@@ -706,7 +706,7 @@
             "brands": [
               "Swagkeys"
             ],
-            "status": "공제 중",
+            "status": "생산 중",
             "eta": "27년 2월 초",
             "key": "패드류|swg moomin 구름 장패드"
           },
@@ -738,7 +738,7 @@
               "Swagkeys"
             ],
             "status": "생산 중",
-            "eta": "26년 12월 31일",
+            "eta": "27년 1월 초",
             "key": "키캡|sws beige"
           },
           {
@@ -878,7 +878,7 @@
               "Swagkeys"
             ],
             "status": "생산 중",
-            "eta": "27년 1월 말",
+            "eta": "27년 3월",
             "key": "키캡|swg nerve"
           },
           {
@@ -888,7 +888,7 @@
               "Swagkeys"
             ],
             "status": "생산 중",
-            "eta": "26년 11월 초",
+            "eta": "27년 2월",
             "key": "키캡|swg tars"
           },
           {
@@ -898,7 +898,7 @@
               "Swagkeys"
             ],
             "status": "생산 중",
-            "eta": "26년 12월 초",
+            "eta": "27년 1월",
             "key": "키캡|swg midnight rainbow"
           },
           {
@@ -908,7 +908,7 @@
               "Swagkeys"
             ],
             "status": "생산 중",
-            "eta": "26년 10월 말",
+            "eta": "27년 1월",
             "key": "키캡|swg rainbow alert",
             "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/03b2ef67e4b9a8841e5ab758d1bb459e.jpg?v=1787019806"
           },
@@ -919,7 +919,7 @@
               "Swagkeys"
             ],
             "status": "배송 중",
-            "eta": "26년 12월 말",
+            "eta": "26년 12월 말 ~ 27년 1월 초 (WoB Novelties 별도 발송)",
             "key": "키캡|swg skeletoon",
             "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0517/0482/3974/files/8781.png?v=1779065118"
           },
@@ -930,11 +930,11 @@
               "Swagkeys"
             ],
             "status": "생산 중",
-            "eta": "26년 12월 말",
+            "eta": "27년 2월",
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1432,7 +1432,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1446,13 +1446,8 @@
       "키캡|gmk liminal|2026-12-22|0": "2026-12-22",
       "패드류|swg moomin 구름 장패드|2026-12-28|0": "2026-12-28"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-30T01:43:13.913Z",
-      "instock": "2026-12-30T01:43:13.952Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-30T01:42:34.325Z",
-    "status": "2026-12-30T01:43:13.787Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-30T02:37:23.034Z",
+  "fallbackSince": {}
 }
