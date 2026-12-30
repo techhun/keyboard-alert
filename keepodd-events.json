@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T04:37:15.941Z",
+  "updatedAt": "2026-12-30T06:50:41.992Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -6396,6 +6396,22 @@
       "status": "생산 중",
       "note": "예약판매 미정",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "503118c5505caf2ee810e552c5f50517",
+      "source": "GEONWORKS",
+      "name": "Seal 80 DCS DOLCH SPECIAL EDITION",
+      "eventType": "status_changed",
+      "before": "통관 중 / In Customs Clearance",
+      "after": "검수 중 / Inspecting",
+      "occurredAt": "2026-12-30T06:50:41.992Z",
+      "categoryHint": "키보드",
+      "maker": "SENSY",
+      "saleStart": "2026-07-22",
+      "eta": "2027-03-31",
+      "status": "검수 중 / Inspecting",
+      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
       "sourceUrlType": "update"
     }
   ]

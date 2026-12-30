@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-29T06:20:42.257Z",
-  "checkedAt": "2026-12-30T01:01:15.819Z",
+  "updatedAt": "2026-12-30T06:50:41.992Z",
+  "checkedAt": "2026-12-30T06:50:41.992Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -45,6 +45,16 @@
       "note": "QC 부적합으로 재생산 진행 중. / Reproduction is currently underway due to a QC non-conformity."
     },
     {
+      "product": "Seal 80 DCS DOLCH SPECIAL EDITION",
+      "gbStart": "2026. 7. 22",
+      "eta": "2027. 3. 31",
+      "type": "Keyboard",
+      "manufacturer": "SENSY",
+      "status": "검수 중 / Inspecting",
+      "update": "2026. 12. 30",
+      "note": "—"
+    },
+    {
       "product": "GMK ARCADE",
       "gbStart": "2026. 8. 6",
       "eta": "2027. 3. 31",
@@ -82,16 +92,6 @@
       "manufacturer": "Artifact Inderstry",
       "status": "통관 중 / In Customs Clearance",
       "update": "2026. 12. 29",
-      "note": "—"
-    },
-    {
-      "product": "Seal 80 DCS DOLCH SPECIAL EDITION",
-      "gbStart": "2026. 7. 22",
-      "eta": "2027. 3. 31",
-      "type": "Keyboard",
-      "manufacturer": "SENSY",
-      "status": "통관 중 / In Customs Clearance",
-      "update": "2026. 12. 22",
       "note": "—"
     },
     {
@@ -584,6 +584,7 @@
     "2b163fdad36646d3957277d0": "2026-12-29T00:50:42.994Z",
     "0ed89a7bb28229b65a28d704": "2026-12-29T00:50:43.227Z",
     "74492745b2de98d2c4f58637": "2026-12-29T02:20:44.335Z",
-    "24fa50bd4d705914cc4c085a": "2026-12-29T06:20:42.257Z"
+    "24fa50bd4d705914cc4c085a": "2026-12-29T06:20:42.257Z",
+    "7cd06df21f609934661df0cf": "2026-12-30T06:50:41.991Z"
   }
 }
