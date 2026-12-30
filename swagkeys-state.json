@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-30T02:43:39.714Z",
-  "checkedAt": "2026-12-30T02:43:39.714Z",
+  "updatedAt": "2026-12-30T04:37:16.599Z",
+  "checkedAt": "2026-12-30T04:37:16.599Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -491,7 +491,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-30T02:43:39.403Z",
+    "updatedAt": "2026-12-30T04:37:15.866Z",
     "sources": {
       "reservations": {
         "items": [
@@ -552,7 +552,7 @@
               "Owlab"
             ],
             "status": "생산 중",
-            "eta": "27년 1월",
+            "eta": "27년 1월 중순",
             "key": "키보드|[raffle] aria80"
           },
           {
@@ -934,7 +934,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1432,7 +1432,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1446,13 +1446,8 @@
       "키캡|gmk liminal|2026-12-22|0": "2026-12-22",
       "패드류|swg moomin 구름 장패드|2026-12-28|0": "2026-12-28"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-30T02:43:39.333Z",
-      "instock": "2026-12-30T02:43:39.403Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-30T02:42:59.588Z",
-    "status": "2026-12-30T02:43:39.200Z"
-  }
+  "keepoddScheduleSeededAt": "2026-12-30T04:37:15.941Z",
+  "fallbackSince": {}
 }

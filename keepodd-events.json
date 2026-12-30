@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T02:37:23.034Z",
+  "updatedAt": "2026-12-30T04:37:15.941Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -6378,6 +6378,21 @@
       "occurredAt": "2026-12-30T02:37:23.034Z",
       "categoryHint": "키캡",
       "maker": "Swagkeys",
+      "status": "생산 중",
+      "note": "예약판매 미정",
+      "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
+      "sourceUrlType": "update"
+    },
+    {
+      "id": "5368735c445a6b714fd21357f827f3f0",
+      "source": "SWAGKEYS",
+      "name": "Aria80",
+      "eventType": "eta_changed",
+      "before": "27년 1월",
+      "after": "27년 1월 중순",
+      "occurredAt": "2026-12-30T04:37:15.941Z",
+      "categoryHint": "키보드",
+      "maker": "Owlab",
       "status": "생산 중",
       "note": "예약판매 미정",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
