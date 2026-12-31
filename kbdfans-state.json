@@ -1,10 +1,10 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-29T09:03:40.334Z",
+  "updatedAt": "2026-12-31T08:33:06.738Z",
   "rows": [
     {
-      "category": "KEYBOARDS",
+      "category": "KEYCAPS",
       "product": "GMK King of the Skies",
       "status": "Group buy",
       "eta": "TBD",
@@ -13,6 +13,17 @@
       "latestUpdateDate": "2026-12-29",
       "latestUpdateTitle": "Project update",
       "latestUpdateBody": "GB date: December 28, 2026 - February 2, 2027"
+    },
+    {
+      "category": "KEYCAPS",
+      "product": "KeyKobo Cross Impact",
+      "status": "In production",
+      "eta": "Jan 2027",
+      "progress": 80,
+      "summary": "In production",
+      "latestUpdateDate": "2026-11-20",
+      "latestUpdateTitle": "Project update",
+      "latestUpdateBody": "In production"
     },
     {
       "category": "KEYBOARDS",
@@ -596,17 +607,6 @@
       "latestUpdateDate": "2026-01-13",
       "latestUpdateTitle": "Project updates",
       "latestUpdateBody": "Interest check stage"
-    },
-    {
-      "category": "KEYCAPS",
-      "product": "KeyKobo Cross Impact",
-      "status": "In production",
-      "eta": "Jan 2027",
-      "progress": 80,
-      "summary": "In production",
-      "latestUpdateDate": "2026-11-20",
-      "latestUpdateTitle": "Project update",
-      "latestUpdateBody": "In production"
     }
   ],
   "sentChanges": {
@@ -617,6 +617,8 @@
     "45b37aa6d389dfe6f39375e0": "2026-12-29T02:03:37.478Z",
     "88a913e8accbf7b91a3898fa": "2026-12-29T02:13:36.019Z",
     "18fc647750b5e3c472f74e21": "2026-12-29T02:13:36.265Z",
-    "c921973971f9f40200ebd894": "2026-12-29T09:03:40.333Z"
+    "c921973971f9f40200ebd894": "2026-12-29T09:03:40.333Z",
+    "22faadd1a675a44bf6850471": "2026-12-31T08:33:06.449Z",
+    "036e7aa029cd3e9830766813": "2026-12-31T08:33:06.737Z"
   }
 }
