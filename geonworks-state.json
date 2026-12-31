@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-30T06:50:41.992Z",
-  "checkedAt": "2026-12-30T15:01:03.338Z",
+  "updatedAt": "2026-12-31T07:00:59.126Z",
+  "checkedAt": "2026-12-31T07:00:59.126Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -85,6 +85,30 @@
       "note": "—"
     },
     {
+      "product": "KBDfans Tofu TKL x GMK Gurokawa",
+      "gbStart": "2026. 12. 31",
+      "eta": "2027. 6. 30",
+      "type": "Keyboard",
+      "manufacturer": "KBDfans",
+      "status": "판매 중 / GB on sale",
+      "update": "2026. 12. 31",
+      "note": "—"
+    },
+    {
+      "product": "GMK CYL Darkskel",
+      "gbStart": "2026. 12. 31",
+      "eta": "2027. 9. 30",
+      "type": "Keycap",
+      "manufacturer": "GMK",
+      "status": "판매 중 / GB on sale",
+      "update": "2026. 12. 31",
+      "note": "—",
+      "thumbnailUrl": "https://geonworks.kr/web/product/big/202612/7b712a0be3fa58df3c17fc24d100550b.png",
+      "productUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-darkskel-%ED%82%A4%EC%BA%A1/791/category/47/display/1/",
+      "soldOut": true,
+      "saleEndCheckedAt": "2026-12-31T07:01:02.394Z"
+    },
+    {
       "product": "Stratum 80",
       "gbStart": "2026. 3. 25",
       "eta": "2026. 12. 31",
@@ -131,7 +155,7 @@
       "type": "Keyboard",
       "manufacturer": "Vida",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 14",
+      "update": "2026.12.14",
       "note": "—"
     },
     {
@@ -151,7 +175,7 @@
       "type": "Keyboard",
       "manufacturer": "Omnitype",
       "status": "제작 중 / In progress",
-      "update": "2026.11.26",
+      "update": "2026. 11. 26",
       "note": "CASE 가공완료, 후처리 진행 중. PCB 양산 전 테스트 중 / CASE machining complete; post-processing in progress. Testing prior to PCB mass production."
     },
     {
@@ -211,7 +235,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026. 6. 24",
+      "update": "2026.06.24",
       "note": "—"
     },
     {
@@ -221,7 +245,7 @@
       "type": "Keyboard",
       "manufacturer": "",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 24",
+      "update": "2026.12.24",
       "note": "—"
     },
     {
@@ -231,7 +255,7 @@
       "type": "Keyboard",
       "manufacturer": "KBDfans",
       "status": "제작 중 / In progress",
-      "update": "2026.11.06",
+      "update": "2026. 11. 6",
       "note": "—"
     },
     {
@@ -241,7 +265,7 @@
       "type": "Keycap",
       "manufacturer": "Signature Plastics",
       "status": "제작 중 / In progress",
-      "update": "2026.08.19",
+      "update": "2026. 8. 19",
       "note": "—"
     },
     {
@@ -431,7 +455,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 11. 27",
+      "update": "2026.11.27",
       "note": "—"
     },
     {
@@ -451,7 +475,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026.11.30",
+      "update": "2026. 11. 30",
       "note": "—"
     },
     {
@@ -551,7 +575,7 @@
       "type": "Keyboard",
       "manufacturer": "SENSY",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 21",
+      "update": "2026. 12. 31",
       "note": "—"
     },
     {
@@ -561,7 +585,7 @@
       "type": "Keycap",
       "manufacturer": "GMK",
       "status": "제작 중 / In progress",
-      "update": "2026. 12. 18",
+      "update": "2026.12.18",
       "note": "—"
     }
   ],
@@ -585,6 +609,9 @@
     "0ed89a7bb28229b65a28d704": "2026-12-29T00:50:43.227Z",
     "74492745b2de98d2c4f58637": "2026-12-29T02:20:44.335Z",
     "24fa50bd4d705914cc4c085a": "2026-12-29T06:20:42.257Z",
-    "7cd06df21f609934661df0cf": "2026-12-30T06:50:41.991Z"
+    "7cd06df21f609934661df0cf": "2026-12-30T06:50:41.991Z",
+    "53290ad31ce5940138e44a1f": "2026-12-31T07:00:58.695Z",
+    "b4cd0505efffe4502fa08100": "2026-12-31T07:00:58.905Z",
+    "115e4cc7549b57307045a88d": "2026-12-31T07:00:59.126Z"
   }
 }
