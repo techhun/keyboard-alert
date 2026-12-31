@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-31T15:33:40.326Z",
+  "updatedAt": "2026-12-31T15:43:03.981Z",
   "sources": {
     "geonworks-gb": {
       "status": "ok",
@@ -26,9 +26,9 @@
         "instock",
         "status"
       ],
-      "consecutiveFailures": 51,
-      "lastFailureRunId": "52991017560",
-      "lastFailureAt": "2026-12-31T15:33:38.769Z"
+      "consecutiveFailures": 52,
+      "lastFailureRunId": "52992494693",
+      "lastFailureAt": "2026-12-31T15:43:03.981Z"
     },
     "oblotzky": {
       "status": "ok",
