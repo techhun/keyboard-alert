@@ -2,7 +2,7 @@
   "version": 1,
   "initialized": true,
   "updatedAt": "2026-12-31T07:00:59.126Z",
-  "checkedAt": "2026-12-31T15:00:57.030Z",
+  "checkedAt": "2027-01-01T15:01:06.132Z",
   "rows": [
     {
       "product": "TYPFACE KAFKA Barebones Kit",
@@ -106,7 +106,7 @@
       "thumbnailUrl": "https://geonworks.kr/web/product/big/202612/7b712a0be3fa58df3c17fc24d100550b.png",
       "productUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-darkskel-%ED%82%A4%EC%BA%A1/791/category/47/display/1/",
       "soldOut": true,
-      "saleEndCheckedAt": "2026-12-31T15:00:56.472Z"
+      "saleEndCheckedAt": "2027-01-01T15:01:01.318Z"
     },
     {
       "product": "Stratum 80",
