@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T07:00:59.126Z",
+  "updatedAt": "2026-12-30T04:37:15.941Z",
   "events": [
     {
       "id": "54d42acc56c41bf5f67f4d3cc0389da7",
@@ -6397,51 +6397,6 @@
       "note": "예약판매 미정",
       "sourceUrl": "https://swagkeys.notion.site/35df75d536018082bac3f5697dd4bfd0",
       "sourceUrlType": "update"
-    },
-    {
-      "id": "503118c5505caf2ee810e552c5f50517",
-      "source": "GEONWORKS",
-      "name": "Seal 80 DCS DOLCH SPECIAL EDITION",
-      "eventType": "status_changed",
-      "before": "통관 중 / In Customs Clearance",
-      "after": "검수 중 / Inspecting",
-      "occurredAt": "2026-12-30T06:50:41.992Z",
-      "categoryHint": "키보드",
-      "maker": "SENSY",
-      "saleStart": "2026-07-22",
-      "eta": "2027-03-31",
-      "status": "검수 중 / Inspecting",
-      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
-      "sourceUrlType": "update"
-    },
-    {
-      "id": "06e3bef5aefaa09e4954d2a4e5bd521e",
-      "source": "GEONWORKS",
-      "name": "KBDfans Tofu TKL x GMK Gurokawa",
-      "eventType": "new_gb",
-      "occurredAt": "2026-12-31T07:00:59.126Z",
-      "categoryHint": "키보드",
-      "maker": "KBDfans",
-      "saleStart": "2026-12-31",
-      "eta": "2027-06-30",
-      "status": "판매 중 / GB on sale",
-      "sourceUrl": "https://geonworks.kr/customhtml/GB_schedule.html",
-      "sourceUrlType": "update"
-    },
-    {
-      "id": "3bff90c02a18c390cf1c90b0ff235b5d",
-      "source": "GEONWORKS",
-      "name": "GMK CYL Darkskel",
-      "eventType": "new_gb",
-      "occurredAt": "2026-12-31T07:00:59.126Z",
-      "categoryHint": "키캡",
-      "maker": "GMK",
-      "saleStart": "2026-12-31",
-      "eta": "2027-09-30",
-      "status": "판매 중 / GB on sale",
-      "sourceUrl": "https://geonworks.kr/product/%EC%98%88%EC%95%BD%ED%8C%90%EB%A7%A4-gmk-cyl-darkskel-%ED%82%A4%EC%BA%A1/791/category/47/display/1/",
-      "sourceUrlType": "product",
-      "thumbnailUrl": "https://geonworks.kr/web/product/big/202612/7b712a0be3fa58df3c17fc24d100550b.png"
     }
   ]
 }

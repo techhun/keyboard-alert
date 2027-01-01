@@ -1,8 +1,8 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-31T03:43:44.345Z",
-  "checkedAt": "2026-12-31T03:43:44.345Z",
+  "updatedAt": "2027-01-01T13:37:17.683Z",
+  "checkedAt": "2027-01-01T13:37:17.683Z",
   "roadmapLayoutVersion": 2,
   "gbStartsNotified": {
     "nightshift": "2026-10-30",
@@ -30,7 +30,6 @@
       "SWG Skeletoon",
       "SWG Rainbow Alert",
       "SWG TARS",
-      "스크린샷 2026-12-16 오전 11.15.41",
       "SWG Midnight Rainbow"
     ],
     "Q3": [
@@ -116,11 +115,6 @@
       "product": "SWG TARS",
       "saleStart": "2026-06-15",
       "saleEnd": "2026-06-29"
-    },
-    "스크린샷20261216오전111541": {
-      "product": "스크린샷 2026-12-16 오전 11.15.41",
-      "saleStart": "",
-      "saleEnd": ""
     },
     "midnightrainbow": {
       "product": "SWG Midnight Rainbow",
@@ -491,7 +485,7 @@
   "schedule": {
     "version": 1,
     "initialized": true,
-    "updatedAt": "2026-12-31T03:43:43.652Z",
+    "updatedAt": "2027-01-01T13:37:16.733Z",
     "sources": {
       "reservations": {
         "items": [
@@ -934,7 +928,7 @@
             "key": "키캡|swg neowell"
           }
         ],
-        "fresh": false
+        "fresh": true
       },
       "instock": {
         "items": [
@@ -1442,7 +1436,7 @@
             "key": "스위치|지음 v3"
           }
         ],
-        "fresh": false
+        "fresh": true
       }
     },
     "closingsNotified": {
@@ -1456,13 +1450,7 @@
       "키캡|gmk liminal|2026-12-22|0": "2026-12-22",
       "패드류|swg moomin 구름 장패드|2026-12-28|0": "2026-12-28"
     },
-    "fallbackSince": {
-      "reservations": "2026-12-31T01:03:58.600Z",
-      "instock": "2026-12-31T01:03:58.661Z"
-    }
+    "fallbackSince": {}
   },
-  "fallbackSince": {
-    "roadmap": "2026-12-31T01:03:18.949Z",
-    "status": "2026-12-31T03:43:43.478Z"
-  }
+  "fallbackSince": {}
 }
