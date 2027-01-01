@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2026-12-31T03:03:42.746Z",
+  "updatedAt": "2027-01-01T01:22:43.923Z",
   "rows": [
     {
       "id": 418,
@@ -35,9 +35,9 @@
       "startDate": "2026-10-16",
       "endDate": "2026-11-16",
       "eta": "Late Q1 2027",
-      "latestUpdateId": 1988,
-      "latestUpdateDate": "2026-11-17",
-      "latestUpdateDescription": "GB has concluded."
+      "latestUpdateId": 2072,
+      "latestUpdateDate": "2027-01-01",
+      "latestUpdateDescription": "GMK Blanks was submitted shortly after the GB concluded, and is now in the production queue."
     },
     {
       "id": 383,
@@ -251,9 +251,9 @@
       "startDate": "2026-04-17",
       "endDate": "2026-05-17",
       "eta": "Q1 2027",
-      "latestUpdateId": 1994,
-      "latestUpdateDate": "2026-11-25",
-      "latestUpdateDescription": "Nyawice has entered the anodization process!"
+      "latestUpdateId": 2075,
+      "latestUpdateDate": "2027-01-01",
+      "latestUpdateDescription": "Nyawice has finished anodizing and is now in the keyboard assembly process at the factory. Once that is complete, it will be sent to the next facility where it will be boxed up with the rest of the contents that come with the keyboard."
     },
     {
       "id": 337,
@@ -335,9 +335,9 @@
       "startDate": "2026-03-13",
       "endDate": "2026-04-13",
       "eta": "Q1 2027",
-      "latestUpdateId": 1997,
-      "latestUpdateDate": "2026-11-25",
-      "latestUpdateDescription": "Touchstone has entered the anodization process!"
+      "latestUpdateId": 2073,
+      "latestUpdateDate": "2027-01-01",
+      "latestUpdateDescription": "Touchstone has finished anodizing and is now in the keyboard assembly process at the factory. Once that is complete, it will be sent to the next facility where it will be boxed up with the rest of the contents that come with the keyboard."
     },
     {
       "id": 265,
@@ -658,10 +658,10 @@
       "status": "manufacturing",
       "startDate": "2025-10-11",
       "endDate": "2025-11-12",
-      "eta": "Q3 2026",
-      "latestUpdateId": 1987,
-      "latestUpdateDate": "2026-11-17",
-      "latestUpdateDescription": "The keyboard manufacturer Hongtu has finished the production of all necessary parts for the Soleil and that they are currently in the assembly process. The previous ETA given to us was the end of October. Since that has passed we are currently working on getting an updated timeline from them. Once they share it with us, we will be sure to pass along the info to you!"
+      "eta": "Q1/Q2 2027",
+      "latestUpdateId": 2074,
+      "latestUpdateDate": "2027-01-01",
+      "latestUpdateDescription": "Our manufacturing partner is expected to complete assembly shortly. Following assembly, your order will move into the packaging phase, where each board will be boxed along with its accompanying accessories. Due to the natural variations and added complexity of working with wood, assembly took longer than initially anticipated. The new ETA for Soleil is Q1/Q2 2027."
     },
     {
       "id": 235,
@@ -3461,6 +3461,10 @@
     }
   ],
   "sentChanges": {
-    "582d79245efb22ad583cd000": "2026-12-28T22:03:07.764Z"
+    "582d79245efb22ad583cd000": "2026-12-28T22:03:07.764Z",
+    "64f5539ce088e17a017a4313": "2027-01-01T01:22:42.927Z",
+    "1ed011843c720837939c766d": "2027-01-01T01:22:43.348Z",
+    "ca5e892f1361a307a2de6f52": "2027-01-01T01:22:43.601Z",
+    "ab0880a90907915739e9e51d": "2027-01-01T01:22:43.921Z"
   }
 }
