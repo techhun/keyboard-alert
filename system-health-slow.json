@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2027-01-01T03:33:10.789Z",
+  "updatedAt": "2027-01-01T03:42:34.207Z",
   "sources": {
     "geonworks-gb": {
       "status": "ok",
@@ -13,7 +13,10 @@
     },
     "prototypist": {
       "status": "ok",
-      "changedAt": "2026-12-20T00:32:27.500Z"
+      "changedAt": "2026-12-20T00:32:27.500Z",
+      "consecutiveFailures": 1,
+      "lastFailureRunId": "53083548338",
+      "lastFailureAt": "2027-01-01T03:41:38.317Z"
     },
     "swagkeys": {
       "status": "ok",
@@ -26,9 +29,9 @@
         "instock",
         "status"
       ],
-      "consecutiveFailures": 123,
-      "lastFailureRunId": "53082504021",
-      "lastFailureAt": "2027-01-01T03:33:10.789Z"
+      "consecutiveFailures": 124,
+      "lastFailureRunId": "53083548338",
+      "lastFailureAt": "2027-01-01T03:42:31.061Z"
     },
     "oblotzky": {
       "status": "ok",
@@ -38,10 +41,10 @@
       "status": "fail",
       "changedAt": "2026-12-28T15:12:45.791Z",
       "consecutiveFailures": 3,
-      "lastFailureRunId": "52991017560",
-      "lastFailureAt": "2026-12-31T15:33:40.019Z",
+      "lastFailureRunId": "53083548338",
+      "lastFailureAt": "2027-01-01T03:42:33.625Z",
       "failureAlertedAt": "2026-12-28T15:12:45.791Z",
-      "failureReminderAt": "2026-12-31T15:33:40.019Z"
+      "failureReminderAt": "2027-01-01T03:42:33.625Z"
     },
     "kbdfans": {
       "status": "ok",
