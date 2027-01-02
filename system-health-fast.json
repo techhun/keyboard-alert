@@ -1,7 +1,7 @@
 {
   "version": 1,
   "initialized": true,
-  "updatedAt": "2027-01-02T03:08:40.145Z",
+  "updatedAt": "2027-01-02T15:09:25.132Z",
   "sources": {
     "guheyo": {
       "status": "ok",
@@ -11,10 +11,10 @@
       "status": "fail",
       "changedAt": "2026-12-28T03:03:25.865Z",
       "consecutiveFailures": 3,
-      "lastFailureRunId": "53239985426",
-      "lastFailureAt": "2027-01-02T03:08:39.755Z",
+      "lastFailureRunId": "53315314187",
+      "lastFailureAt": "2027-01-02T15:09:24.942Z",
       "failureAlertedAt": "2026-12-28T03:03:25.865Z",
-      "failureReminderAt": "2027-01-02T03:08:39.755Z"
+      "failureReminderAt": "2027-01-02T15:09:24.942Z"
     }
   }
 }
